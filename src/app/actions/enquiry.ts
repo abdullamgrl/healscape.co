@@ -1,0 +1,57 @@
+"use server";
+
+import { createHash } from "node:crypto";
+import { headers } from "next/headers";
+import { getDb } from "@/lib/db";
+import { enquirySchema, type EnquiryInput } from "@/lib/enquiry-schema";
+
+export type SaveEnquiryResult = { ok: true } | { ok: false; reason: "invalid" | "rate_limited" | "error"; message: string };
+
+const RATE_LIMIT = { max: 5, windowMinutes: 10 };
+
+function hashIp(ip: string | null) {
+  if (!ip) return null;
+  const salt = process.env.ENQUIRY_IP_SALT ?? "";
+  return createHash("sha256").update(`${salt}:${ip}`).digest("hex");
+}
+
+/**
+ * Saves an enquiry from the public form. No login is needed (anyone may enquire), so the
+ * input is validated here, bots are filtered by a honeypot field, and each IP address
+ * is limited to a few enquiries every 10 minutes.
+ */
+export async function saveEnquiry(input: EnquiryInput): Promise<SaveEnquiryResult> {
+  const parsed = enquirySchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, reason: "invalid", message: parsed.error.issues[0]?.message ?? "Please check the form." };
+  }
+  const { website, consent, ...data } = parsed.data;
+  void consent;
+  // A filled honeypot means a bot. Report success so it learns nothing, but store nothing.
+  if (website) return { ok: true };
+
+  try {
+    const h = await headers();
+    const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip");
+    const ipHash = hashIp(ip);
+    const db = getDb();
+
+    if (ipHash) {
+      const since = new Date(Date.now() - RATE_LIMIT.windowMinutes * 60_000);
+      const recent = await db.enquiry.count({ where: { ipHash, createdAt: { gte: since } } });
+      if (recent >= RATE_LIMIT.max) {
+        return {
+          ok: false,
+          reason: "rate_limited",
+          message: "You've sent several enquiries in a short time. Please wait a few minutes, or contact us on WhatsApp.",
+        };
+      }
+    }
+
+    await db.enquiry.create({ data: { ...data, consentAt: new Date(), ipHash } });
+    return { ok: true };
+  } catch (err) {
+    console.error("saveEnquiry failed", err);
+    return { ok: false, reason: "error", message: "We couldn't save your enquiry just now." };
+  }
+}

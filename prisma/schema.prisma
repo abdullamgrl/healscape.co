@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  CLOSED
+  SPAM
+}
+
+/// One enquiry sent from the website form.
+model Enquiry {
+  id         String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  status     EnquiryStatus @default(NEW)
+  name       String
+  country    String
+  contact    String
+  topic      String
+  speciality String?
+  language   String?
+  message    String?
+  /// "whatsapp" or "email": which button the patient used.
+  channel    String
+  /// Page the form was sent from, e.g. "/" or "/enquiry".
+  pagePath   String?       @map("page_path")
+  /// Consent to the Privacy Policy was ticked; stored with the time.
+  consentAt  DateTime      @map("consent_at") @db.Timestamptz
+  /// Salted hash of the sender's IP address, only for rate limiting. Never the raw IP.
+  ipHash     String?       @map("ip_hash")
+
+  @@index([createdAt])
+  @@index([ipHash, createdAt])
+  @@map("enquiries")
+}
