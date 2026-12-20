@@ -35,6 +35,10 @@ model Enquiry {
   consentAt  DateTime      @map("consent_at") @db.Timestamptz
   /// Salted hash of the sender's IP address, only for rate limiting. Never the raw IP.
   ipHash     String?       @map("ip_hash")
+  /// When the team alert email was sent. Empty means it failed or email isn't set up: check these.
+  notifiedAt DateTime?     @map("notified_at") @db.Timestamptz
+  /// When the confirmation email went to the patient (only if they gave an email address).
+  confirmedAt DateTime?    @map("confirmed_at") @db.Timestamptz
 
   @@index([createdAt])
   @@index([ipHash, createdAt])

@@ -3,7 +3,9 @@
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { getDb } from "@/lib/db";
+import { emailConfigured, sendPatientConfirmation, sendTeamAlert } from "@/lib/email";
 import { enquirySchema, type EnquiryInput } from "@/lib/enquiry-schema";
+import type { EnquiryEmailData } from "@/lib/email";
 
 export type SaveEnquiryResult = { ok: true } | { ok: false; reason: "invalid" | "rate_limited" | "error"; message: string };
 
@@ -48,10 +50,36 @@ export async function saveEnquiry(input: EnquiryInput): Promise<SaveEnquiryResul
       }
     }
 
-    await db.enquiry.create({ data: { ...data, consentAt: new Date(), ipHash } });
+    const enquiry = await db.enquiry.create({ data: { ...data, consentAt: new Date(), ipHash } });
+    await sendEmails(enquiry.id, data);
     return { ok: true };
   } catch (err) {
     console.error("saveEnquiry failed", err);
     return { ok: false, reason: "error", message: "We couldn't save your enquiry just now." };
+  }
+}
+
+/**
+ * Emails the team and the patient. Awaited (not run after the response) so the work isn't cut
+ * short on Vercel; the patient is already in WhatsApp/email by now. A failed email never
+ * fails the enquiry: it is saved, and notified_at stays empty so the team can spot it.
+ */
+async function sendEmails(id: string, data: Omit<EnquiryEmailData, "id">) {
+  if (!emailConfigured()) {
+    console.warn("Enquiry emails skipped: SMTP_USER / SMTP_APP_PASSWORD not set");
+    return;
+  }
+  const db = getDb();
+  const enquiry = { id, ...data };
+  const [alert, confirmation] = await Promise.allSettled([sendTeamAlert(enquiry), sendPatientConfirmation(enquiry)]);
+  const now = new Date();
+  if (alert.status === "rejected") console.error("Team alert email failed", alert.reason);
+  if (confirmation.status === "rejected") console.error("Patient confirmation email failed", confirmation.reason);
+  const update = {
+    ...(alert.status === "fulfilled" ? { notifiedAt: now } : {}),
+    ...(confirmation.status === "fulfilled" && confirmation.value ? { confirmedAt: now } : {}),
+  };
+  if (Object.keys(update).length) {
+    await db.enquiry.update({ where: { id }, data: update }).catch((err) => console.error("Could not record email status", err));
   }
 }
