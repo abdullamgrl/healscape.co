@@ -494,8 +494,6 @@ export const en = {
       "Travel, visa & stay support",
       "Something else",
     ],
-    /** Suggestions in the language box. */
-    languages: ["English", "Arabic", "Hindi", "Bengali", "Urdu", "Swahili", "French", "Russian", "Malayalam"],
     section: {
       title: "Start your enquiry",
       intro:
@@ -518,8 +516,6 @@ export const en = {
       topic: "I'm enquiring about",
       speciality: "Speciality",
       notSure: "Not sure yet",
-      language: "Your preferred language",
-      languagePlaceholder: "e.g. Arabic, Swahili, Bengali",
       message: "Brief description",
       messagePlaceholder: "e.g. Diagnosis so far, treatment you're considering, preferred travel dates",
       consentBefore:

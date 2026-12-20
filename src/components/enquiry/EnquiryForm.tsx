@@ -16,7 +16,6 @@ export type EnquiryFormText = {
   t: Messages["enquiry"]["form"];
   topics: Option[];
   specialities: Option[];
-  languages: string[];
   privacyHref: string;
   email: string;
   reviewTime: string;
@@ -45,7 +44,6 @@ export function EnquiryForm({
   t,
   topics,
   specialities,
-  languages,
   privacyHref,
   email,
   reviewTime,
@@ -76,7 +74,6 @@ export function EnquiryForm({
       phone: value("phone") || undefined,
       topic: value("topic") as EnquiryTopic,
       speciality: value("speciality") || undefined,
-      language: value("language") || undefined,
       message: value("message") || undefined,
       pagePath: window.location.pathname,
       consent: true,
@@ -165,21 +162,6 @@ export function EnquiryForm({
             </option>
           ))}
         </select>
-      </div>
-      <div className="field sm:col-span-2">
-        <label htmlFor="f-language">{t.language}</label>
-        <input
-          id="f-language"
-          name="language"
-          type="text"
-          list="lang-list"
-          placeholder={t.languagePlaceholder}
-        />
-        <datalist id="lang-list">
-          {languages.map((l) => (
-            <option key={l} value={l} />
-          ))}
-        </datalist>
       </div>
       <div className="field sm:col-span-2">
         <label htmlFor="f-message">

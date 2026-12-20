@@ -17,7 +17,6 @@ export async function EnquirySection({ headingLevel = "h2" }: { headingLevel?: "
     t: m.enquiry.form,
     topics: enquiryTopics.map((value, i) => ({ value, label: m.enquiry.topics[i] })),
     specialities: getSpecialities(m).map((s) => ({ value: s.value, label: s.name })),
-    languages: m.enquiry.languages,
     privacyHref: "/privacy",
     email: site.email,
     reviewTime: m.site.reviewTime,
