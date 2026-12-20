@@ -22,13 +22,14 @@ model Enquiry {
   status     EnquiryStatus @default(NEW)
   name       String
   country    String
-  contact    String
+  /// Required on the form since Dec 2026; empty only on a few older enquiries.
+  email      String?
+  /// Phone or WhatsApp number, optional.
+  phone      String?
   topic      String
   speciality String?
   language   String?
   message    String?
-  /// "whatsapp" or "email": which button the patient used.
-  channel    String
   /// Page the form was sent from, e.g. "/" or "/enquiry".
   pagePath   String?       @map("page_path")
   /// Consent to the Privacy Policy was ticked; stored with the time.

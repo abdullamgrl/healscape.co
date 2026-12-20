@@ -61,7 +61,7 @@ export async function saveEnquiry(input: EnquiryInput): Promise<SaveEnquiryResul
 
 /**
  * Emails the team and the patient. Awaited (not run after the response) so the work isn't cut
- * short on Vercel; the patient is already in WhatsApp/email by now. A failed email never
+ * short on Vercel; the form shows "Sending…" meanwhile. A failed email never
  * fails the enquiry: it is saved, and notified_at stays empty so the team can spot it.
  */
 async function sendEmails(id: string, data: Omit<EnquiryEmailData, "id">) {

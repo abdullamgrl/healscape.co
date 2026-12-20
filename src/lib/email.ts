@@ -16,12 +16,12 @@ export type EnquiryEmailData = {
   id: string;
   name: string;
   country: string;
-  contact: string;
+  email: string;
+  phone?: string;
   topic: string;
   speciality?: string;
   language?: string;
   message?: string;
-  channel: string;
   pagePath?: string;
 };
 
@@ -59,11 +59,11 @@ export async function sendTeamAlert(e: EnquiryEmailData) {
   const rows: [string, string | undefined][] = [
     ["Name", e.name],
     ["Country", e.country],
-    ["Phone / email", e.contact],
+    ["Email", e.email],
+    ["Phone / WhatsApp", e.phone],
     ["Enquiring about", e.topic],
     ["Speciality", e.speciality ?? "Not sure yet"],
     ["Preferred language", e.language],
-    ["Sent with", e.channel === "email" ? "Email button" : "WhatsApp button"],
     ["Page", e.pagePath],
     ["Enquiry ID", e.id],
   ];
@@ -77,7 +77,7 @@ export async function sendTeamAlert(e: EnquiryEmailData) {
     e.message ?? "(none)",
     "",
     `All enquiries: ${SUPABASE_TABLE_URL}`,
-    "The patient was also shown WhatsApp/email with this message, so it may arrive there too.",
+    "Reply to this email to answer the patient directly.",
   ].join("\n");
   const html = `
     <div style="font-family:Arial,sans-serif;font-size:15px;color:#0b332d;line-height:1.5">
@@ -93,7 +93,7 @@ export async function sendTeamAlert(e: EnquiryEmailData) {
       <p style="margin:16px 0 4px;color:#5c6b67">Message</p>
       <p style="margin:0;white-space:pre-wrap;background:#eef5f1;padding:12px;border-radius:8px">${escapeHtml(e.message ?? "(none)")}</p>
       <p style="margin:16px 0 0;font-size:13px;color:#5c6b67">
-        <a href="${SUPABASE_TABLE_URL}">Open all enquiries in Supabase</a>. The patient was also shown WhatsApp or email with this message, so it may arrive there too.
+        Reply to this email to answer the patient directly. <a href="${SUPABASE_TABLE_URL}">Open all enquiries in Supabase</a>.
       </p>
     </div>`;
 
@@ -101,8 +101,8 @@ export async function sendTeamAlert(e: EnquiryEmailData) {
   await transport().sendMail({
     from: sender(),
     to,
-    // "Reply" in Gmail goes straight to the patient when they gave an email address.
-    ...(isEmail(e.contact) ? { replyTo: { name: oneLine(e.name), address: e.contact.trim() } } : {}),
+    // "Reply" in Gmail goes straight to the patient.
+    replyTo: { name: oneLine(e.name), address: e.email.trim() },
     subject: `New enquiry: ${oneLine(e.name, 60)} (${oneLine(e.country, 40)}), ${oneLine(e.topic, 60)}`,
     text,
     html,
@@ -110,12 +110,12 @@ export async function sendTeamAlert(e: EnquiryEmailData) {
 }
 
 /*
- * Short confirmation to the patient, only when they gave an email address. It deliberately
+ * Short confirmation to the patient's email address. It deliberately
  * repeats none of the text typed into the form, so the form can't be used to send
  * someone else a message of the sender's choosing.
  */
 export async function sendPatientConfirmation(e: EnquiryEmailData) {
-  if (!isEmail(e.contact)) return false;
+  if (!isEmail(e.email)) return false;
   const text = [
     "Hello,",
     "",
@@ -142,7 +142,7 @@ export async function sendPatientConfirmation(e: EnquiryEmailData) {
     </div>`;
   await transport().sendMail({
     from: sender(),
-    to: e.contact.trim(),
+    to: e.email.trim(),
     replyTo: process.env.ENQUIRY_NOTIFY_TO?.split(",")[0]?.trim() || site.email,
     subject: "We've received your enquiry - HealScape",
     text,

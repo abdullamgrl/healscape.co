@@ -14,7 +14,8 @@ const optionalText = (max: number) =>
 export const enquirySchema = z.object({
   name: text(120).min(1, "Please add your name."),
   country: text(80).min(1, "Please add your country."),
-  contact: text(160).min(3, "Please add a phone number or email."),
+  email: text(160).min(1, "Please add your email address.").pipe(z.email("Please check your email address.")),
+  phone: optionalText(40).refine((v) => !v || /^\+?[\d\s()./-]{6,}$/.test(v), "Please check your phone number."),
   topic: z.enum(enquiryTopics),
   speciality: z
     .enum([NOT_SURE, ...specialityNames] as [string, ...string[]])
@@ -22,7 +23,6 @@ export const enquirySchema = z.object({
     .transform((v) => (v && v !== NOT_SURE ? v : undefined)),
   language: optionalText(60),
   message: optionalText(3000),
-  channel: z.enum(["whatsapp", "email"]),
   pagePath: optionalText(200),
   consent: z.literal(true, { error: "Please tick the consent box to continue." }),
   /** Honeypot: hidden from people, so only bots fill it in. */

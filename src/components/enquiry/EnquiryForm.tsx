@@ -3,96 +3,104 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { saveEnquiry } from "@/app/actions/enquiry";
 import { enquiryTopics, suggestedLanguages } from "@/content/enquiry";
+import { site } from "@/content/site";
 import { specialityNames } from "@/content/specialities";
 import { NOT_SURE } from "@/lib/enquiry-schema";
-import { mailtoLink, whatsappLink } from "@/lib/links";
-
-type Channel = "whatsapp" | "email";
-type SaveState = { kind: "idle" } | { kind: "saving"; channel: Channel } | { kind: "saved"; channel: Channel } | { kind: "failed"; channel: Channel; message: string };
 
 type EnquiryFormProps = {
   defaultSpeciality?: string;
   defaultTopic?: string;
 };
 
+type Status =
+  | { kind: "idle" }
+  | { kind: "sending" }
+  | { kind: "sent"; name: string; email: string }
+  | { kind: "failed"; message: string };
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 /*
- * The form saves the enquiry to the database and, in the same click, opens WhatsApp or the
- * patient's email app with the message ready to send (so the team is told, and reports can
- * be attached). WhatsApp/email opens first: browsers block pop-ups opened after a wait, and
- * the enquiry still reaches us if saving fails.
+ * One "Send enquiry" button: the enquiry is saved to the database, the team gets an email
+ * alert, and the patient gets a confirmation at the email address they enter (required).
  */
 export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProps) {
-  const [error, setError] = useState("");
-  const [save, setSave] = useState<SaveState>({ kind: "idle" });
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
-    const channel: Channel = submitter?.value === "email" ? "email" : "whatsapp";
+    if (status.kind === "sending") return;
     const data = new FormData(e.currentTarget);
     const value = (key: string) => String(data.get(key) ?? "").trim();
 
     const missing: string[] = [];
     if (!value("name")) missing.push("your name");
     if (!value("country")) missing.push("your country");
-    if (!value("contact")) missing.push("a phone number or email");
-    if (missing.length) {
-      setError(`Please add ${missing.join(", ")}.`);
-      return;
-    }
-    if (data.get("consent") !== "on") {
-      setError("Please tick the consent box to continue.");
-      return;
-    }
-    setError("");
+    if (!value("email")) missing.push("your email address");
+    if (missing.length) return setStatus({ kind: "failed", message: `Please add ${missing.join(", ")}.` });
+    if (!EMAIL_RE.test(value("email"))) return setStatus({ kind: "failed", message: "Please check your email address." });
+    if (data.get("consent") !== "on") return setStatus({ kind: "failed", message: "Please tick the consent box to continue." });
 
-    const lines = [
-      "Hello HealScape, I would like to make an enquiry.",
-      "",
-      `Name: ${value("name")}`,
-      `Country: ${value("country")}`,
-      `Contact: ${value("contact")}`,
-      `Enquiry about: ${value("topic")}`,
-    ];
-    if (value("speciality") && value("speciality") !== NOT_SURE) lines.push(`Speciality: ${value("speciality")}`);
-    if (value("language")) lines.push(`Preferred language: ${value("language")}`);
-    if (value("message")) lines.push("", `Details: ${value("message")}`);
-    const text = lines.join("\n");
-
-    // Start saving before opening WhatsApp/email, then open it straight away (still inside the click).
-    setSave({ kind: "saving", channel });
-    const saving = saveEnquiry({
+    setStatus({ kind: "sending" });
+    const result = await saveEnquiry({
       name: value("name"),
       country: value("country"),
-      contact: value("contact"),
+      email: value("email"),
+      phone: value("phone") || undefined,
       topic: value("topic") as (typeof enquiryTopics)[number],
       speciality: value("speciality") || undefined,
       language: value("language") || undefined,
       message: value("message") || undefined,
-      channel,
       pagePath: window.location.pathname,
       consent: true,
       website: value("website") || undefined,
-    }).catch(() => ({ ok: false as const, reason: "error" as const, message: "We couldn't save your enquiry just now." }));
+    }).catch(() => ({ ok: false as const, message: "" }));
 
-    if (channel === "email") {
-      window.location.href = mailtoLink(`Enquiry from ${value("name")} (${value("country")})`, text);
-    } else {
-      window.open(whatsappLink(text), "_blank", "noopener,noreferrer");
-    }
-
-    const result = await saving;
-    setSave(result.ok ? { kind: "saved", channel } : { kind: "failed", channel, message: result.message });
+    setStatus(
+      result.ok
+        ? { kind: "sent", name: value("name"), email: value("email") }
+        : {
+            kind: "failed",
+            message: `${result.message || "We couldn't send your enquiry just now."} Please try again, or email us at ${site.email}.`,
+          },
+    );
   }
 
-  const appName = (c: Channel) => (c === "email" ? "your email app" : "WhatsApp");
+  if (status.kind === "sent") {
+    return (
+      <div
+        role="status"
+        className="grid justify-items-start gap-3 rounded-[var(--radius-card)] bg-white p-[18px] text-ink sm:p-6"
+      >
+        <span className="icon-tile">
+          <CheckCircle2 size={22} aria-hidden="true" />
+        </span>
+        <h3 className="text-[20px] font-bold text-forest">Thank you, {status.name}. We&apos;ve received your enquiry.</h3>
+        <p className="text-[15px] text-ink-2">
+          We&apos;ve sent a confirmation to <strong className="text-forest">{status.email}</strong>. A coordinator will
+          reply with next steps, usually within {site.reviewTime}.
+        </p>
+        <p className="text-[15px] text-ink-2">
+          If you have medical reports, you can reply to that email and attach them. Can&apos;t see it? Please check your
+          spam folder.
+        </p>
+        <button type="button" onClick={() => setStatus({ kind: "idle" })} className="text-link mt-1 font-semibold">
+          Send another enquiry
+        </button>
+      </div>
+    );
+  }
+
+  const sending = status.kind === "sending";
 
   return (
     <form
       noValidate
       onSubmit={handleSubmit}
+      aria-busy={sending}
       className="relative grid gap-3.5 rounded-[var(--radius-card)] bg-white p-[18px] text-ink sm:grid-cols-2 sm:p-6"
     >
       <div className="field">
@@ -104,8 +112,14 @@ export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProp
         <input id="f-country" name="country" type="text" autoComplete="country-name" required />
       </div>
       <div className="field">
-        <label htmlFor="f-contact">Phone or email</label>
-        <input id="f-contact" name="contact" type="text" autoComplete="email" required />
+        <label htmlFor="f-email">Email address</label>
+        <input id="f-email" name="email" type="email" autoComplete="email" inputMode="email" required />
+      </div>
+      <div className="field">
+        <label htmlFor="f-phone">
+          Phone or WhatsApp <span className="font-normal text-ink-muted">(optional)</span>
+        </label>
+        <input id="f-phone" name="phone" type="tel" autoComplete="tel" placeholder="With country code, e.g. +968" />
       </div>
       <div className="field">
         <label htmlFor="f-topic">I&apos;m enquiring about</label>
@@ -124,7 +138,7 @@ export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProp
           ))}
         </select>
       </div>
-      <div className="field">
+      <div className="field sm:col-span-2">
         <label htmlFor="f-language">Your preferred language</label>
         <input
           id="f-language"
@@ -166,34 +180,18 @@ export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProp
         <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <p role="alert" className="text-sm text-[#a2321f] empty:hidden sm:col-span-2">
-        {error}
+        {status.kind === "failed" ? status.message : ""}
       </p>
-      <div aria-live="polite" className="empty:hidden sm:col-span-2">
-        {save.kind === "saved" && (
-          <p className="rounded-[10px] bg-strip px-3.5 py-3 text-sm text-forest">
-            <strong>Thank you, we&apos;ve received your enquiry.</strong> Please also press send in{" "}
-            {appName(save.channel)} so your message and any reports reach our team.
-          </p>
-        )}
-        {save.kind === "failed" && (
-          <p className="rounded-[10px] bg-[#fdf1ec] px-3.5 py-3 text-sm text-[#7a2a16]">
-            {save.message} Your message is ready in {appName(save.channel)}: please press send there, or contact us
-            directly.
-          </p>
-        )}
-      </div>
-      <div className="flex flex-wrap gap-2.5 sm:col-span-2 [&_.btn]:flex-[1_1_200px]">
-        <button type="submit" name="channel" value="whatsapp" className="btn btn-whatsapp" disabled={save.kind === "saving"}>
-          Send via WhatsApp
-        </button>
-        <button type="submit" name="channel" value="email" className="btn btn-outline" disabled={save.kind === "saving"}>
-          Send via Email
+      <div className="sm:col-span-2">
+        <button type="submit" className="btn btn-primary w-full sm:w-auto sm:min-w-[220px]" disabled={sending}>
+          {sending ? "Sending…" : "Send enquiry"}
         </button>
       </div>
       <p className="text-[13px] text-ink-muted sm:col-span-2">
-        We save your enquiry and open WhatsApp or your email app with your message ready to send. You can attach
-        reports there.
-        <strong className="mt-1 block font-semibold text-ink-2">Not for emergencies: please contact your local emergency services.</strong>
+        We&apos;ll email you a confirmation. You can reply to it with your medical reports.
+        <strong className="mt-1 block font-semibold text-ink-2">
+          Not for emergencies: please contact your local emergency services.
+        </strong>
       </p>
     </form>
   );
