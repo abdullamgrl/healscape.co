@@ -10,14 +10,23 @@ import type { Messages } from "@/i18n/messages";
 import { switchLocalePath, type Locale } from "@/i18n/config";
 import { Logo } from "@/components/ui/Logo";
 import { SpecialityIcon } from "@/components/ui/icons";
-import { ButtonLink, ForwardArrow, WhatsAppButton } from "@/components/ui/buttons";
+import {
+  ButtonLink,
+  ForwardArrow,
+  WhatsAppButton,
+} from "@/components/ui/buttons";
 import { rememberLanguageChoice } from "./LanguageSuggestion";
 
 export type HeaderProps = {
   t: Messages["header"];
   common: Messages["common"];
   nav: NavItem[];
-  specialities: { id: SpecialityId; kind: "medical" | "wellness"; name: string; covers: string }[];
+  specialities: {
+    id: SpecialityId;
+    kind: "medical" | "wellness";
+    name: string;
+    covers: string;
+  }[];
   homeHref: string;
   specialitiesHref: string;
   enquiryHref: string;
@@ -46,7 +55,8 @@ export function SiteHeader({
   useEffect(() => {
     if (!ddOpen) return;
     function onClick(e: MouseEvent) {
-      if (ddRef.current && !ddRef.current.contains(e.target as Node)) setDdOpen(false);
+      if (ddRef.current && !ddRef.current.contains(e.target as Node))
+        setDdOpen(false);
     }
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setDdOpen(false);
@@ -64,12 +74,29 @@ export function SiteHeader({
     setDdOpen(false);
   }
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  // On the home page the header is see-through over the dawn sky until the visitor scrolls.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  const clear = pathname === homeHref && !scrolled && !menuOpen;
+
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
   const navLink =
     "whitespace-nowrap border-b border-[#eef2f0] py-3 text-base font-medium text-ink-2 no-underline hover:text-forest lg:border-0 lg:py-0 lg:text-[14.5px] aria-[current=page]:font-semibold aria-[current=page]:text-forest";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-[6px] backdrop-saturate-[1.4]">
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+        clear
+          ? "border-transparent bg-transparent"
+          : "border-line bg-white/95 backdrop-blur-[6px] backdrop-saturate-[1.4]"
+      }`}
+    >
       <a
         href="#main"
         className="absolute -start-[9999px] top-2 z-[100] rounded-lg bg-forest px-3.5 py-2.5 text-white focus:start-2"
@@ -96,11 +123,18 @@ export function SiteHeader({
               aria-controls="spec-menu"
               onClick={() => setDdOpen((o) => !o)}
               className={`flex w-full items-center justify-between gap-1.5 whitespace-nowrap py-3 text-base font-medium hover:text-forest lg:w-auto lg:py-2 lg:text-[14.5px] ${
-                isActive(specialitiesHref) ? "font-semibold text-forest" : "text-ink-2"
+                isActive(specialitiesHref)
+                  ? "font-semibold text-forest"
+                  : "text-ink-2"
               }`}
             >
               {t.specialities}
-              <ChevronDown size={14} strokeWidth={2.5} aria-hidden="true" className={`transition-transform lg:group-hover:rotate-180 ${ddOpen ? "rotate-180" : ""}`} />
+              <ChevronDown
+                size={14}
+                strokeWidth={2.5}
+                aria-hidden="true"
+                className={`transition-transform lg:group-hover:rotate-180 ${ddOpen ? "rotate-180" : ""}`}
+              />
             </button>
             <div
               id="spec-menu"
@@ -122,8 +156,12 @@ export function SiteHeader({
                       <SpecialityIcon id={s.id} />
                     </span>
                     <span>
-                      <strong className="block text-[15px] font-semibold text-forest lg:text-[14.5px]">{s.name}</strong>
-                      <small className="hidden text-[13px] text-ink-muted lg:block">{s.covers}</small>
+                      <strong className="block text-[15px] font-semibold text-forest lg:text-[14.5px]">
+                        {s.name}
+                      </strong>
+                      <small className="hidden text-[13px] text-ink-muted lg:block">
+                        {s.covers}
+                      </small>
                     </span>
                   </Link>
                 ))}
@@ -191,10 +229,19 @@ export function SiteHeader({
               <span className="sr-only xl:not-sr-only">{t.switchLanguage}</span>
             </Link>
           )}
-          <WhatsAppButton message={whatsappMessage} size="sm" className="hidden whitespace-nowrap 2xl:inline-flex" srText={common.opensWhatsApp}>
+          <WhatsAppButton
+            message={whatsappMessage}
+            size="sm"
+            className="hidden whitespace-nowrap 2xl:inline-flex"
+            srText={common.opensWhatsApp}
+          >
             {common.whatsApp}
           </WhatsAppButton>
-          <ButtonLink href={enquiryHref} size="sm" className="hidden whitespace-nowrap sm:inline-flex">
+          <ButtonLink
+            href={enquiryHref}
+            size="sm"
+            className="hidden whitespace-nowrap sm:inline-flex"
+          >
             {common.startEnquiry}
           </ButtonLink>
           <button
@@ -205,7 +252,11 @@ export function SiteHeader({
             onClick={() => setMenuOpen((o) => !o)}
             className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-forest lg:hidden"
           >
-            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            {menuOpen ? (
+              <X size={22} aria-hidden="true" />
+            ) : (
+              <Menu size={22} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>

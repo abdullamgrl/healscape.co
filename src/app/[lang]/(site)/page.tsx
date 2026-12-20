@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hospital, Luggage } from "lucide-react";
 import { getHomeFaqs } from "@/content/faqs";
 import { site } from "@/content/site";
@@ -19,6 +19,9 @@ import { WhyKeralaSection } from "@/components/home/WhyKeralaSection";
 import { JourneyRiver } from "@/components/home/JourneyRiver";
 import { DawnScene } from "@/components/scenery/Scenery";
 
+// Phone browsers tint their toolbar to match the dawn sky at the top of the home page.
+export const viewport: Viewport = { themeColor: "#e4f0e9" };
+
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/", undefined, undefined);
 }
@@ -33,13 +36,13 @@ export default async function HomePage() {
       {/* Hero: dawn on the Kerala backwaters */}
       <section
         aria-labelledby="hero-heading"
-        className="relative -mt-8 overflow-hidden bg-[linear-gradient(#e4f0e9,#fbeacb_75%,#fae4bf)] md:-mt-12 lg:min-h-[780px]"
+        className="relative -mt-[calc(var(--header-h)+2rem)] overflow-hidden bg-[linear-gradient(#e4f0e9,#fbeacb_75%,#fae4bf)] md:-mt-[calc(var(--header-h)+3rem)] lg:min-h-[850px]"
       >
         <DawnScene
           variant="wide"
           className="absolute inset-0 hidden h-full w-full lg:block"
         />
-        <div className="wrap relative pb-2 pt-10 md:pt-14 lg:pt-16">
+        <div className="wrap relative pb-2 pt-[calc(var(--header-h)+2.5rem)] md:pt-[calc(var(--header-h)+3.5rem)] lg:pt-[calc(var(--header-h)+4rem)]">
           <div className="max-w-[680px]">
             <div className="badge border-transparent bg-white/75">
               {t.badge}
