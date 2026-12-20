@@ -5,7 +5,8 @@
  */
 export const en = {
   meta: {
-    defaultTitle: "HealScape — Medical Navigation & Coordination in Kerala, India",
+    defaultTitle:
+      "HealScape — Medical Navigation & Coordination in Kerala, India",
     titleTemplate: "%s — HealScape",
     description:
       "HealScape helps international patients plan treatment and Ayurveda wellness in Kerala, India: specialist review, video consultation and one complete package covering hospital, medical visa, travel and accommodation.",
@@ -39,7 +40,8 @@ export const en = {
     consultation: "Hello HealScape, I'd like to request a video consultation.",
     journey: "Hello HealScape, I'd like to start my patient journey.",
     specialist: "Hello HealScape, I'd like help finding the right specialist.",
-    partner: "Hello HealScape, I'm contacting you about a hospital or specialist partnership.",
+    partner:
+      "Hello HealScape, I'm contacting you about a hospital or specialist partnership.",
     speciality: "Hello HealScape, I'd like to enquire about {name} in Kerala.",
   },
 
@@ -79,9 +81,9 @@ export const en = {
     navLabel: "Footer",
     tagline: "Right care. Clear plan. Before you travel.",
     basedIn: "Based in:",
-    whatsApp: "WhatsApp / Phone:",
-    help: "Help",
-    rights: "HealScape · Medical navigation & coordination",
+    whatsApp: "Phone:",
+    rights: "HealScape. All rights reserved.",
+    emergency: "Not an emergency service. For urgent medical help, call local emergency services.",
   },
 
   floatingWhatsApp: "Chat with HealScape on WhatsApp",
@@ -219,7 +221,8 @@ export const en = {
       name: "Dr. P. K. Prem Ravi Varma",
       eyebrow: "Our consulting oncologist",
       role: "First opinions & online consultations — oncology & complex care",
-      summary: "Our consulting medical oncologist, available for first opinions and online consultations.",
+      summary:
+        "Our consulting medical oncologist, available for first opinions and online consultations.",
       credentials: [
         "Senior Medical Oncologist, Cochin Cancer Research Centre",
         "MBBS (Calicut); Clinical Oncology, Royal Cancer Hospital, London",
@@ -237,8 +240,18 @@ export const en = {
 
   journey: {
     phases: {
-      "phase-1": { label: "Phase 1", title: "Share your case", summary: "Before you decide anything", stepRange: "Steps 01–03" },
-      "phase-2": { label: "Phase 2", title: "Get a clear plan", summary: "Options and costs, explained", stepRange: "Steps 04–06" },
+      "phase-1": {
+        label: "Phase 1",
+        title: "Share your case",
+        summary: "Before you decide anything",
+        stepRange: "Steps 01–03",
+      },
+      "phase-2": {
+        label: "Phase 2",
+        title: "Get a clear plan",
+        summary: "Options and costs, explained",
+        stepRange: "Steps 04–06",
+      },
       "phase-3": {
         label: "Phase 3",
         title: "Travel & treatment",
@@ -312,10 +325,22 @@ export const en = {
       },
     },
     howItWorks: {
-      send: { title: "Send Your Enquiry", text: "Use our form, email or WhatsApp" },
-      video: { title: "Review & Consultation", text: "Specialist review, then a video consultation" },
-      plan: { title: "Plan & Package Quote", text: "Treatment options, hospital estimate, visa, travel & stay" },
-      plane: { title: "Visa, Travel & Stay", text: "Visa, flights, transfers & accommodation, handled for you" },
+      send: {
+        title: "Send Your Enquiry",
+        text: "Use our form, email or WhatsApp",
+      },
+      video: {
+        title: "Review & Consultation",
+        text: "Specialist review, then a video consultation",
+      },
+      plan: {
+        title: "Plan & Package Quote",
+        text: "Treatment options, hospital estimate, visa, travel & stay",
+      },
+      plane: {
+        title: "Visa, Travel & Stay",
+        text: "Visa, flights, transfers & accommodation, handled for you",
+      },
     },
     prepare: {
       passport: {
@@ -386,7 +411,8 @@ export const en = {
       links: ["Wellness & Ayurveda"],
     },
     "which-records": {
-      question: "What medical records should I share, and how long does a review take?",
+      question:
+        "What medical records should I share, and how long does a review take?",
       answer:
         "Doctor summaries, lab results, biopsy reports, ECGs and imaging reports, plus CD/DICOM files where available. Once we have complete records, an initial review and proposal usually takes {reviewTime}, depending on case complexity and specialist availability.",
       links: ["What to prepare"],
@@ -404,7 +430,8 @@ export const en = {
       links: [] as string[],
     },
     "fees-guaranteed": {
-      question: "Are online consultations free, and are cost estimates guaranteed?",
+      question:
+        "Are online consultations free, and are cost estimates guaranteed?",
       answer:
         "Online specialist consultations depend on availability and carry a fee, which we share before you book. Our coordination fees are explained in advance. Cost estimates are preliminary; the treating hospital confirms the final cost after an in-person examination.",
       links: ["Fees & transparency"],
@@ -422,7 +449,8 @@ export const en = {
       links: ["Privacy Policy"],
     },
     "fertility-eligibility": {
-      question: "Are all fertility treatments available to international patients?",
+      question:
+        "Are all fertility treatments available to international patients?",
       answer:
         "Not all. Some fertility treatments are restricted for foreign nationals under Indian regulations, so we confirm eligibility case by case before you make any plans.",
       links: [] as string[],
@@ -437,8 +465,14 @@ export const en = {
 
   fees: {
     policies: [
-      { area: "Coordination fees", how: "Explained to you in advance, before you commit to anything." },
-      { area: "Consultation fees", how: "Shared with you before you book a video consultation." },
+      {
+        area: "Coordination fees",
+        how: "Explained to you in advance, before you commit to anything.",
+      },
+      {
+        area: "Consultation fees",
+        how: "Shared with you before you book a video consultation.",
+      },
       {
         area: "Package quote",
         how: "One quote for visa assistance, flights, transfers, accommodation and coordination, alongside the hospital's preliminary treatment estimate.",
@@ -455,10 +489,22 @@ export const en = {
         area: "Translation",
         how: "You're told before AI translation is used. We recommend a human interpreter for consent and major decisions.",
       },
-      { area: "Clinical decisions", how: "Made only by qualified specialists and hospitals, never by HealScape." },
-      { area: "Visas", how: "We prepare and support your application. Visa decisions are made by the Indian authorities." },
-      { area: "Emergencies", how: "Out of scope. Please contact your local emergency services." },
-      { area: "Pressure to travel", how: "None. You can stop at any point before travel." },
+      {
+        area: "Clinical decisions",
+        how: "Made only by qualified specialists and hospitals, never by HealScape.",
+      },
+      {
+        area: "Visas",
+        how: "We prepare and support your application. Visa decisions are made by the Indian authorities.",
+      },
+      {
+        area: "Emergencies",
+        how: "Out of scope. Please contact your local emergency services.",
+      },
+      {
+        area: "Pressure to travel",
+        how: "None. You can stop at any point before travel.",
+      },
     ],
     weDo: [
       "Review your enquiry and tell you which reports to send",
@@ -499,7 +545,7 @@ export const en = {
         "Your records shared only with the doctors involved",
       ],
       email: "Email:",
-      phone: "WhatsApp / Phone:",
+      phone: "Phone:",
     },
     form: {
       name: "Full name",
@@ -512,15 +558,18 @@ export const en = {
       speciality: "Speciality",
       notSure: "Not sure yet",
       message: "Brief description",
-      messagePlaceholder: "e.g. Diagnosis so far, treatment you're considering, preferred travel dates",
+      messagePlaceholder:
+        "e.g. Diagnosis so far, treatment you're considering, preferred travel dates",
       consentBefore:
         "I agree that HealScape may use these details, and any medical reports I send, to coordinate my enquiry, as described in the",
       consentLink: "Privacy Policy",
       consentAfter: ".",
       send: "Send enquiry",
       sending: "Sending…",
-      footer: "We'll email you a confirmation. You can reply to it with your medical reports.",
-      emergency: "Not for emergencies: please contact your local emergency services.",
+      footer:
+        "We'll email you a confirmation. You can reply to it with your medical reports.",
+      emergency:
+        "Not for emergencies: please contact your local emergency services.",
       missingPrefix: "Please add ",
       missingName: "your name",
       missingCountry: "your country",
@@ -533,7 +582,8 @@ export const en = {
       retry: "Please try again, or email us at {email}.",
       thanksTitle: "Thank you, {name}. We've received your enquiry.",
       thanksSentTo: "We've sent a confirmation to",
-      thanksReply: "A coordinator will reply with next steps, usually within {reviewTime}.",
+      thanksReply:
+        "A coordinator will reply with next steps, usually within {reviewTime}.",
       thanksReports:
         "If you have medical reports, you can reply to that email and attach them. Can't see it? Please check your spam folder.",
       sendAnother: "Send another enquiry",
@@ -552,7 +602,7 @@ export const en = {
       trust: [
         "JCI & NABH accredited hospitals",
         "Video consultations with specialists",
-        "One package: treatment, visa, stay",
+        "One package: Visa, Stay & Treatment",
         "No obligation to travel",
       ],
       fullJourney: "See the full 9-step patient journey",
@@ -577,7 +627,8 @@ export const en = {
       demoDoctorSays: "“How long have you had this pain?”",
       demoExample: "Example conversation",
       specTitle: "Specialities and wellness we coordinate",
-      specText: "Six major medical specialities, plus Kerala’s world-renowned Ayurveda and wellness.",
+      specText:
+        "Six major medical specialities, plus Kerala’s world-renowned Ayurveda and wellness.",
       viewAllSpecialities: "View all specialities",
       helpTitle: "How we help",
       hospitalTitle: "Hospital & Specialist Coordination",
@@ -601,24 +652,36 @@ export const en = {
           title: "Specialist review & consultation",
           text: "Your reports reviewed by a specialist, and a video consultation.",
         },
-        { title: "Hospital & treatment coordination", text: "Hospital choice, admission and appointments arranged for you." },
+        {
+          title: "Hospital & treatment coordination",
+          text: "Hospital choice, admission and appointments arranged for you.",
+        },
         {
           title: "Medical visa assistance",
           text: "Help with your e-Medical or e-Ayush visa application, for you and your attendants.",
         },
-        { title: "Flights & airport transfers", text: "Flight bookings, plus pickup and drop at Kochi airport." },
+        {
+          title: "Flights & airport transfers",
+          text: "Flight bookings, plus pickup and drop at Kochi airport.",
+        },
         {
           title: "Accommodation",
           text: "Hotels, serviced apartments or recovery stays near your hospital, for you and your family.",
         },
-        { title: "On-ground support", text: "A coordinator throughout your stay, plus optional Ayurveda recovery programmes." },
+        {
+          title: "On-ground support",
+          text: "A coordinator throughout your stay, plus optional Ayurveda recovery programmes.",
+        },
       ],
       note: "Package quotes include the treating hospital’s preliminary estimate; the hospital confirms final treatment costs after examining you. Visa decisions are made by the Indian authorities.",
     },
     keralaSection: {
       title: "Why Kerala",
       /** The second part is set in italics. */
-      careTitle: ["Where modern medicine meets Kerala’s ", "healing traditions"],
+      careTitle: [
+        "Where modern medicine meets Kerala’s ",
+        "healing traditions",
+      ],
       bannerAlt:
         "Illustration: a hospital’s heartbeat line flows into a river and ends in a brass uruli of floating flowers.",
       more: "More about Kerala",
@@ -627,8 +690,14 @@ export const en = {
         "Kerala is known worldwide for authentic Ayurveda and wellness, with healing traditions passed down for centuries and Ayurveda centres classified by Kerala Tourism.",
       ayurvedaLink: "Explore Wellness & Ayurveda",
       cards: [
-        { title: "Accredited hospitals", text: "JCI- and NABH-accredited hospitals with experienced specialists." },
-        { title: "Skilled nursing", text: "A deep, highly trained nursing workforce known around the world." },
+        {
+          title: "Accredited hospitals",
+          text: "JCI- and NABH-accredited hospitals with experienced specialists.",
+        },
+        {
+          title: "Skilled nursing",
+          text: "A deep, highly trained nursing workforce known around the world.",
+        },
         {
           title: "Calm recovery, easy access",
           text: "Coastal and backwater surroundings for recovery, and direct flights from the Gulf.",
@@ -651,7 +720,8 @@ export const en = {
       footnote:
         "Lists show examples, not every condition or procedure. Suitability for any treatment is decided by the treating specialist after reviewing your case. Organ transplants are not currently offered.",
       ctaTitle: "Not sure which speciality you need?",
-      ctaText: "Send us your reports and we'll work out the right specialist for your case, with no obligation to travel.",
+      ctaText:
+        "Send us your reports and we'll work out the right specialist for your case, with no obligation to travel.",
     },
     journey: {
       metaTitle: "Patient Journey",
@@ -668,7 +738,8 @@ export const en = {
         ["1", "coordinator for your case"],
       ],
       stopTitle: "You can stop at any point before travel.",
-      stopText: "Phases 1 and 2 happen from home, and there's no obligation to continue.",
+      stopText:
+        "Phases 1 and 2 happen from home, and there's no obligation to continue.",
       stepLabel: "Step {number}: ",
       you: "You",
       us: "HealScape",
@@ -676,7 +747,8 @@ export const en = {
       prepareText:
         "Having these ready speeds up your review and makes travel smoother. Don't worry if something's missing; we'll tell you what matters for your case.",
       ctaTitle: "Ready to start with step 01?",
-      ctaText: "Send us a message and your reports. We'll take it from there, with no obligation to travel.",
+      ctaText:
+        "Send us a message and your reports. We'll take it from there, with no obligation to travel.",
     },
     specialists: {
       metaTitle: "Our Specialists",
@@ -691,7 +763,8 @@ export const en = {
       noteText:
         "We are finalising agreements with leading specialists across all six of our specialities. For other specialities today, we match your case to specialists at accredited hospitals in Kerala and confirm the doctor with you before anything is booked.",
       ctaTitle: "Want a specialist's opinion?",
-      ctaText: "Send us your reports and we'll arrange a review by the right specialist, with no obligation to travel.",
+      ctaText:
+        "Send us your reports and we'll arrange a review by the right specialist, with no obligation to travel.",
     },
     whyKerala: {
       metaTitle: "Why Kerala",
@@ -736,7 +809,8 @@ export const en = {
         "A coordinator who supports you and your family throughout",
       ],
       ctaTitle: "Considering treatment in Kerala?",
-      ctaText: "Get a specialist review, a clear plan and a package quote from home, before you decide to travel.",
+      ctaText:
+        "Get a specialist review, a clear plan and a package quote from home, before you decide to travel.",
     },
     fees: {
       metaTitle: "Fees & Transparency",
@@ -750,14 +824,16 @@ export const en = {
       tableTitle: "How we handle fees, records and decisions",
       colArea: "Area",
       colHow: "How HealScape handles it",
-      tableNote: "The treating hospital confirms the final plan and cost after examining you in person.",
+      tableNote:
+        "The treating hospital confirms the final plan and cost after examining you in person.",
       scopeTitle: "What HealScape does, and does not do",
       scopeText:
         "HealScape coordinates care; doctors and hospitals provide it. Every clinical decision is made by qualified specialists and accredited hospitals.",
       does: "HealScape does",
       doesNot: "HealScape does not",
       ctaTitle: "Questions about fees?",
-      ctaText: "Ask us anything before you commit. We'll explain the fees that apply to your case in advance.",
+      ctaText:
+        "Ask us anything before you commit. We'll explain the fees that apply to your case in advance.",
     },
     faq: {
       metaTitle: "Frequently Asked Questions",
@@ -785,7 +861,8 @@ export const en = {
       crumb: "Contact",
       badge: "Contact",
       title: "Talk to a HealScape coordinator.",
-      intro: "Patients and partners reach us the same way: a written enquiry first, then a call once the case is clear.",
+      intro:
+        "Patients and partners reach us the same way: a written enquiry first, then a call once the case is clear.",
       whatsApp: "WhatsApp",
       whatsAppNote: "Fastest for messages and sending reports",
       email: "Email",
@@ -822,7 +899,8 @@ export const en = {
       note: "HealScape coordinates care and never makes clinical decisions. Every diagnosis, treatment decision and final cost is confirmed by the treating specialist and hospital.",
       ctaTitle: "Interested in working with us?",
       ctaEmail: "Email {email}",
-      ctaText: "We're formalising agreements with leading specialists and accredited hospitals across six specialities.",
+      ctaText:
+        "We're formalising agreements with leading specialists and accredited hospitals across six specialities.",
     },
     notFound: {
       badge: "Page not found",

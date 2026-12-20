@@ -81,9 +81,9 @@ export const ar: Messages = {
     navLabel: "روابط الموقع",
     tagline: "الرعاية المناسبة. خطة واضحة. قبل أن تسافر.",
     basedIn: "مقرّنا:",
-    whatsApp: "واتساب / هاتف:",
-    help: "مساعدة",
-    rights: "HealScape · تنسيق وإرشاد طبي",
+    whatsApp: "الهاتف:",
+    rights: "HealScape. جميع الحقوق محفوظة.",
+    emergency: "ليست خدمة طوارئ. للمساعدة الطبية العاجلة، اتصل بخدمات الطوارئ المحلية.",
   },
 
   floatingWhatsApp: "تواصل مع HealScape عبر واتساب",

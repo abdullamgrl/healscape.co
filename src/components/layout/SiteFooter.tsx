@@ -20,9 +20,9 @@ export async function SiteFooter() {
     // Night on the backwaters. Desktop: the scene fills the whole footer. Phones and tablets:
     // a band at the bottom whose sky starts in the footer's own colour, so there is no seam.
     <footer className="relative mt-12 overflow-hidden bg-[#0a2430] text-[#cfe3da] lg:min-h-[470px]">
-      <NightScene className="absolute inset-x-0 bottom-0 h-[300px] w-full lg:top-0 lg:h-full" />
+      <NightScene className="absolute inset-x-0 bottom-0 h-[420px] w-full sm:h-[300px] lg:top-0 lg:h-full" />
       <div className="wrap relative flex flex-col pb-6 pt-14 lg:min-h-[470px]">
-        <div className="grid gap-10 sm:grid-cols-[auto_auto] sm:justify-start sm:gap-20 lg:gap-28">
+        <div>
           <div className="grid content-start justify-items-start gap-3.5">
             <Logo href={l("/")} label={m.common.homeLink} light />
             <p className="font-[family-name:var(--font-display)] text-lg italic text-[#cfe3da] rtl:font-sans rtl:not-italic">
@@ -56,13 +56,13 @@ export async function SiteFooter() {
               {m.common.startEnquiry}
             </Link>
           </div>
+        </div>
+        {/* Phones and tablets leave room for the scene band; links and fine print sit on the water. */}
+        <div className="mt-[230px] [text-shadow:0_1px_8px_rgba(4,22,26,0.9)] lg:mt-auto">
           <nav
             aria-label={t.navLabel}
-            className="grid content-start gap-2.5 text-[14.5px]"
+            className="flex flex-wrap gap-x-7 gap-y-2 pb-4 text-[14.5px]"
           >
-            <p className="mb-0.5 text-[13px] font-bold uppercase tracking-[0.12em] text-white">
-              {t.help}
-            </p>
             {footerNav(m).map((item) => (
               <Link key={item.href} href={l(item.href)} className={linkClass}>
                 {item.label}
@@ -80,11 +80,13 @@ export async function SiteFooter() {
               </Link>
             ))}
           </nav>
+          <div className="flex flex-col gap-1.5 border-t border-[#cfe3da]/15 pb-16 pt-4 text-[13px] text-[#8fb1a4] md:flex-row md:justify-between md:gap-6 lg:pb-0">
+            <p className="md:shrink-0">
+              &copy; {year} {t.rights}
+            </p>
+            <p className="md:text-end">{t.emergency}</p>
+          </div>
         </div>
-        {/* Phones and tablets leave room for the scene band; the copyright sits on the water. */}
-        <p className="mt-[230px] border-t border-[#cfe3da]/15 pb-16 pt-4 text-[13px] text-[#8fb1a4] lg:mt-auto lg:pb-0">
-          &copy; {year} {t.rights}
-        </p>
       </div>
     </footer>
   );
