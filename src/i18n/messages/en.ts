@@ -67,6 +67,12 @@ export const en = {
     /** Shown on the link to the other language. */
     switchLanguage: "العربية",
     switchLanguageLabel: "اقرأ هذه الصفحة بالعربية",
+    /** Offered to visitors whose browser is set to Arabic; written in Arabic on purpose. */
+    suggest: {
+      text: "هذه الصفحة متوفرة باللغة العربية.",
+      action: "اقرأها بالعربية",
+      dismiss: "لا، شكرًا",
+    },
   },
 
   footer: {
@@ -270,7 +276,7 @@ export const en = {
       "04": {
         title: "Video consultation in your language",
         chip: "Live translation • fee shared first",
-        text: "Speak with the specialist on Google Meet with live speech translation: you talk in your language and hear the doctor in it too. Any fee is shared with you before you book.",
+        text: "Speak with the specialist by video call, with live speech translation: you talk in your language and hear the doctor in it too. Any fee is shared with you before you book.",
         you: "Choose whether you want a consultation, join from your phone or computer, and ask your questions.",
         us: "Book the time, join the call to help it go smoothly, and send you a written summary afterwards.",
       },
@@ -399,7 +405,7 @@ export const en = {
     "own-language": {
       question: "Can I speak to the doctor in my own language?",
       answer:
-        "Yes. Video consultations take place on Google Meet with live speech translation, so you can speak in your language and hear the doctor translated, and the doctor hears you in English. A HealScape coordinator joins every call, and we send you a written summary of the key points afterwards. Automatic translation can make mistakes, so for important decisions such as consent to treatment we recommend a professional interpreter and can help arrange one. We always tell you before translation is used.",
+        "Yes. Video consultations take place by video call with live speech translation, so you can speak in your language and hear the doctor translated, and the doctor hears you in English. A HealScape coordinator joins every call, and we send you a written summary of the key points afterwards. Automatic translation can make mistakes, so for important decisions such as consent to treatment we recommend a professional interpreter and can help arrange one. We always tell you before translation is used.",
       links: [] as string[],
     },
     software: {
@@ -556,7 +562,7 @@ export const en = {
       consultBadge: "Live translation",
       consultTitle: "Talk to the doctor in your own language",
       consultText:
-        "Your video consultation runs on Google Meet with live speech translation. You speak in your language, the doctor speaks in English, and each of you hears the other translated in near real time.",
+        "Your video consultation is a video call with live speech translation. You speak in your language, the doctor speaks in English, and each of you hears the other translated in near real time.",
       consultPoints: [
         "After your reports are reviewed, we schedule the call with the specialist and send you the link.",
         "Join from your phone or computer. No special software needed.",

@@ -11,6 +11,7 @@ import { switchLocalePath, type Locale } from "@/i18n/config";
 import { Logo } from "@/components/ui/Logo";
 import { SpecialityIcon } from "@/components/ui/icons";
 import { ButtonLink, ForwardArrow, WhatsAppButton } from "@/components/ui/buttons";
+import { rememberLanguageChoice } from "./LanguageSuggestion";
 
 export type HeaderProps = {
   t: Messages["header"];
@@ -157,7 +158,10 @@ export function SiteHeader({
               href={switchLocalePath(pathname, otherLocale)}
               hrefLang={otherLocale}
               lang={otherLocale}
-              onClick={closeAll}
+              onClick={() => {
+                rememberLanguageChoice();
+                closeAll();
+              }}
               className={`${navLink} inline-flex items-center gap-1.5 lg:hidden`}
             >
               <Languages size={17} aria-hidden="true" />
@@ -178,6 +182,7 @@ export function SiteHeader({
               href={switchLocalePath(pathname, otherLocale)}
               hrefLang={otherLocale}
               lang={otherLocale}
+              onClick={rememberLanguageChoice}
               title={t.switchLanguageLabel}
               className="hidden items-center gap-1.5 whitespace-nowrap rounded-[10px] px-2 py-2 text-[14.5px] font-semibold text-forest no-underline hover:bg-strip lg:inline-flex"
             >

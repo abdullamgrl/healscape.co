@@ -4,7 +4,7 @@ import type { Messages } from "./en";
  * Arabic (Modern Standard Arabic, written for Gulf readers).
  * DRAFT by Claude: a native Arabic speaker must review it before it goes public
  * (set ARABIC_PUBLIC=true in Vercel only after that review).
- * Brand names (HealScape, Google Meet, WhatsApp) stay in Latin letters, as do
+ * Brand names (HealScape, WhatsApp) stay in Latin letters, as do
  * phone numbers and email addresses. \u2066…\u2069 keeps them left-to-right inside Arabic text.
  */
 export const ar: Messages = {
@@ -69,6 +69,12 @@ export const ar: Messages = {
     closeMenu: "إغلاق القائمة",
     switchLanguage: "English",
     switchLanguageLabel: "Read this page in English",
+    // Offered to visitors whose browser is not set to Arabic; in English on purpose.
+    suggest: {
+      text: "This page is also available in English.",
+      action: "Read in English",
+      dismiss: "No thanks",
+    },
   },
 
   footer: {
@@ -259,7 +265,7 @@ export const ar: Messages = {
       "04": {
         title: "استشارة عبر الفيديو بلغتك",
         chip: "ترجمة فورية • الرسوم تُعرض أولًا",
-        text: "تحدّث مع الطبيب المختص عبر Google Meet مع ترجمة فورية للكلام: تتحدث بلغتك وتسمع كلام الطبيب بها أيضًا. نُطلعك على أي رسوم قبل الحجز.",
+        text: "تحدّث مع الطبيب المختص عبر مكالمة فيديو مع ترجمة فورية للكلام: تتحدث بلغتك وتسمع كلام الطبيب بها أيضًا. نُطلعك على أي رسوم قبل الحجز.",
         you: "قرّر إن كنت تريد الاستشارة، وانضم من هاتفك أو حاسوبك، واطرح أسئلتك.",
         us: "نحجز الموعد، ونحضر المكالمة لضمان سيرها بسلاسة، ونرسل لك ملخصًا مكتوبًا بعدها.",
       },
@@ -387,7 +393,7 @@ export const ar: Messages = {
     "own-language": {
       question: "هل يمكنني التحدث مع الطبيب بلغتي؟",
       answer:
-        "نعم. تُجرى الاستشارات عبر الفيديو على Google Meet مع ترجمة فورية للكلام، فتتحدث بلغتك وتسمع كلام الطبيب مترجمًا، ويسمعك الطبيب بالإنجليزية. يحضر منسّق من HealScape كل مكالمة، ونرسل لك بعدها ملخصًا مكتوبًا لأهم النقاط. الترجمة الآلية قد تخطئ، لذلك ننصح في القرارات المهمة، مثل الموافقة على العلاج، بالاستعانة بمترجم محترف، ويمكننا المساعدة في ترتيب ذلك. نُعلمك دائمًا قبل استخدام الترجمة.",
+        "نعم. تُجرى الاستشارات عبر مكالمة فيديو مع ترجمة فورية للكلام، فتتحدث بلغتك وتسمع كلام الطبيب مترجمًا، ويسمعك الطبيب بالإنجليزية. يحضر منسّق من HealScape كل مكالمة، ونرسل لك بعدها ملخصًا مكتوبًا لأهم النقاط. الترجمة الآلية قد تخطئ، لذلك ننصح في القرارات المهمة، مثل الموافقة على العلاج، بالاستعانة بمترجم محترف، ويمكننا المساعدة في ترتيب ذلك. نُعلمك دائمًا قبل استخدام الترجمة.",
       links: [],
     },
     software: {
@@ -528,7 +534,7 @@ export const ar: Messages = {
       consultBadge: "ترجمة فورية",
       consultTitle: "تحدّث مع الطبيب بلغتك",
       consultText:
-        "تُجرى استشارتك عبر الفيديو على Google Meet مع ترجمة فورية للكلام. تتحدث أنت بلغتك، ويتحدث الطبيب بالإنجليزية، ويسمع كلٌّ منكما الآخر مترجمًا في الوقت نفسه تقريبًا.",
+        "تُجرى استشارتك عبر مكالمة فيديو مع ترجمة فورية للكلام. تتحدث أنت بلغتك، ويتحدث الطبيب بالإنجليزية، ويسمع كلٌّ منكما الآخر مترجمًا في الوقت نفسه تقريبًا.",
       consultPoints: [
         "بعد مراجعة تقاريرك، نحدد موعد المكالمة مع الطبيب المختص ونرسل لك الرابط.",
         "انضم من هاتفك أو حاسوبك، دون الحاجة إلى برامج خاصة.",

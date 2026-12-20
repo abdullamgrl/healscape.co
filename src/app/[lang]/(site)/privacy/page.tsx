@@ -68,13 +68,13 @@ export default function PrivacyPage() {
       </p>
       <p>
         We also use trusted service providers to run our service, such as email, messaging (WhatsApp), video calls
-        (Google Meet) and secure storage. They process information on our behalf and only for these purposes. We may
+        and secure storage. They process information on our behalf and only for these purposes. We may
         disclose information if the law requires it.
       </p>
 
       <h2>4. Video consultations and translation</h2>
       <p>
-        Video consultations run on Google Meet and may use automatic live speech translation. We always tell you before
+        Video consultations take place by video call and may use automatic live speech translation. We always tell you before
         translation is used. Automatic translation can make mistakes, so for important decisions such as consent to
         treatment we recommend a professional interpreter and can help arrange one. A HealScape coordinator joins each
         call.
