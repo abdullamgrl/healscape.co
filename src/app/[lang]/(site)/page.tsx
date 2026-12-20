@@ -3,7 +3,6 @@ import { Hospital, Luggage } from "lucide-react";
 import { getHomeFaqs } from "@/content/faqs";
 import { site } from "@/content/site";
 import { getSpecialist } from "@/content/specialists";
-import { fmt } from "@/i18n/messages";
 import { pageMetadata } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 import { enquiryLink } from "@/lib/links";
@@ -63,9 +62,6 @@ export default async function HomePage() {
               </ButtonLink>
               <WhatsAppCta message={m.whatsappMessages.general} />
             </div>
-            <p className="mt-3.5 inline-block rounded-2xl bg-white/75 px-3 py-1 text-sm text-[#435752]">
-              {fmt(t.heroNote, { reviewTime: m.site.reviewTime })}
-            </p>
           </div>
         </div>
         <DawnScene
@@ -113,7 +109,7 @@ export default async function HomePage() {
 
         <WhyKeralaSection />
 
-        {/* Consult in your language */}
+        {/* Video consultation with live translation */}
         <section
           id="consult"
           aria-labelledby="consult-heading"

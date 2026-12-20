@@ -274,9 +274,9 @@ export const en = {
         us: "Coordinate the review and keep you updated.",
       },
       "04": {
-        title: "Video consultation in your language",
+        title: "Video consultation with the specialist",
         chip: "Live translation • fee shared first",
-        text: "Speak with the specialist by video call, with live speech translation: you talk in your language and hear the doctor in it too. Any fee is shared with you before you book.",
+        text: "Speak with the specialist by video call, with live speech translation if you need it. Any fee is shared with you before you book.",
         you: "Choose whether you want a consultation, join from your phone or computer, and ask your questions.",
         us: "Book the time, join the call to help it go smoothly, and send you a written summary afterwards.",
       },
@@ -318,7 +318,7 @@ export const en = {
     },
     howItWorks: {
       send: { title: "Send Your Enquiry", text: "Use our form, email or WhatsApp" },
-      video: { title: "Review & Consultation", text: "Specialist review, then a video consultation in your language" },
+      video: { title: "Review & Consultation", text: "Specialist review, then a video consultation" },
       plan: { title: "Plan & Package Quote", text: "Treatment options, hospital estimate, visa, travel & stay" },
       plane: { title: "Visa, Travel & Stay", text: "Visa, flights, transfers & accommodation, handled for you" },
     },
@@ -369,7 +369,7 @@ export const en = {
     "how-to-start": {
       question: "How do I start, and do I have to travel?",
       answer:
-        "Message us on WhatsApp ({phone}), email {email} or use the enquiry form. We'll reply with next steps and tell you which reports to send. After a specialist review, you can have a video consultation in your language and receive a preliminary cost estimate. There is no obligation to travel.",
+        "Message us on WhatsApp ({phone}), email {email} or use the enquiry form. We'll reply with next steps and tell you which reports to send. After a specialist review, you can have a video consultation with the specialist and receive a preliminary cost estimate. There is no obligation to travel.",
       links: ["Start your enquiry"],
     },
     emergencies: {
@@ -556,20 +556,19 @@ export const en = {
       badge: "Kerala, India • Medical Navigation & Coordination",
       titleLines: ["Right Care.", "Clear Plan.", "Before You Travel."],
       lede: "Share your reports, review specialist options and receive a preliminary cost estimate before you decide. Then we take care of everything else: medical visa, travel and accommodation, in one complete package.",
-      heroNote: "Video consultations in your language • Initial review usually within {reviewTime}",
       howItWorks: "How It Works",
       /** Heading over the river of steps; the second part is set in italics. */
       journeyTitle: ["Your journey, as calm as ", "the backwaters"],
       trustLabel: "Why patients choose HealScape",
       trust: [
         "JCI & NABH accredited hospitals",
-        "Video consultations in your language",
+        "Video consultations with specialists",
         "One package: treatment, visa, stay",
         "No obligation to travel",
       ],
       fullJourney: "See the full 9-step patient journey",
       consultBadge: "Live translation",
-      consultTitle: "Talk to the doctor in your own language",
+      consultTitle: "Talk to the doctor by video call",
       consultText:
         "Your video consultation is a video call with live speech translation. You speak in your language, the doctor speaks in English, and each of you hears the other translated in near real time.",
       consultPoints: [
@@ -611,7 +610,7 @@ export const en = {
       items: [
         {
           title: "Specialist review & consultation",
-          text: "Your reports reviewed by a specialist, and a video consultation in your language.",
+          text: "Your reports reviewed by a specialist, and a video consultation.",
         },
         { title: "Hospital & treatment coordination", text: "Hospital choice, admission and appointments arranged for you." },
         {
@@ -774,7 +773,7 @@ export const en = {
     faq: {
       metaTitle: "Frequently Asked Questions",
       metaDescription:
-        "Answers about HealScape: how coordination works, which reports to send, consultations in your language, fees, travel, family support and privacy.",
+        "Answers about HealScape: how coordination works, which reports to send, video consultations, fees, travel, family support and privacy.",
       crumb: "FAQ",
       badge: "FAQ",
       title: "Frequently asked questions.",
