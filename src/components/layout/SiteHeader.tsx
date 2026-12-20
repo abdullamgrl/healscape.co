@@ -94,7 +94,10 @@ export function SiteHeader({
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
         clear
           ? "border-transparent bg-transparent"
-          : "border-line bg-white/95 backdrop-blur-[6px] backdrop-saturate-[1.4]"
+          : menuOpen
+            ? "border-white/60 bg-white/90 backdrop-blur-xl backdrop-saturate-[1.8]"
+            : // Frosted "liquid glass": the page shows through, softly blurred, with a light top edge.
+              "border-white/50 bg-white/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.75),inset_0_-1px_0_rgba(13,59,52,0.06),0_8px_28px_rgba(13,59,52,0.10)] backdrop-blur-xl backdrop-saturate-[1.8]"
       }`}
     >
       <a
