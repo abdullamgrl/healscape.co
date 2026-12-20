@@ -77,16 +77,11 @@ export const en = {
 
   footer: {
     navLabel: "Footer",
-    blurb: "Medical navigation and coordination for international patients seeking care in {base}.",
+    tagline: "Right care. Clear plan. Before you travel.",
     basedIn: "Based in:",
-    email: "Email:",
-    whatsApp: "WhatsApp:",
-    notForEmergencies: "Not for emergencies.",
-    emergencyText: "If you need urgent medical help, contact your local emergency services.",
-    disclaimer:
-      "HealScape provides medical navigation and coordination services, not medical diagnosis or treatment. All clinical decisions are made by qualified healthcare professionals. Treatment availability and outcomes depend on individual medical assessment and the treating provider.",
-    rights: "HealScape. All rights reserved.",
-    englishOnly: "",
+    whatsApp: "WhatsApp / Phone:",
+    help: "Help",
+    rights: "HealScape · Medical navigation & coordination",
   },
 
   floatingWhatsApp: "Chat with HealScape on WhatsApp",
