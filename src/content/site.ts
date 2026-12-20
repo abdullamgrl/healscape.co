@@ -34,10 +34,11 @@ export function mainNav(m: Messages): NavItem[] {
     { label: m.nav.specialists, href: "/specialists" },
     { label: m.nav.whyKerala, href: "/why-kerala" },
     { label: m.nav.fees, href: "/fees" },
+    { label: m.nav.faq, href: "/faq" },
   ];
 }
 
-/** FAQ and Contact live in the footer (with the legal links), not in the header. */
+/** Footer links: FAQ and Contact, then the legal links. */
 export function footerNav(m: Messages): NavItem[] {
   return [
     { label: m.nav.faq, href: "/faq" },
