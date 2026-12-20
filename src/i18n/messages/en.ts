@@ -36,7 +36,7 @@ export const en = {
 
   whatsappMessages: {
     general: "Hello HealScape, I'd like to enquire about treatment in Kerala.",
-    consultation: "Hello HealScape, I'd like to request a video consultation in my language.",
+    consultation: "Hello HealScape, I'd like to request a video consultation.",
     journey: "Hello HealScape, I'd like to start my patient journey.",
     specialist: "Hello HealScape, I'd like help finding the right specialist.",
     partner: "Hello HealScape, I'm contacting you about a hospital or specialist partnership.",
@@ -255,8 +255,8 @@ export const en = {
       "01": {
         title: "Send your enquiry",
         chip: "",
-        text: "Fill in the enquiry form, email us or send a WhatsApp message. Tell us about the condition, what you're looking for and your preferred language.",
-        you: "Share your contact details, a short summary of your situation and your preferred language.",
+        text: "Fill in the enquiry form, email us or send a WhatsApp message. Tell us about the condition, and what you're looking for.",
+        you: "Share your contact details, and a short summary of your situation.",
         us: "Reply, explain how we work and tell you exactly which reports we need.",
       },
       "02": {
@@ -353,7 +353,7 @@ export const en = {
   faqGroups: {
     about: "About HealScape",
     reports: "Reports & review",
-    consultations: "Consultations & language",
+    consultations: "Consultations",
     fees: "Fees & costs",
     travel: "Travel, family & privacy",
   },
@@ -400,12 +400,6 @@ export const en = {
       question: "Which doctor and hospital will I be matched with?",
       answer:
         "We match your case to suitable specialists at JCI- and NABH-accredited hospitals in Kerala. The doctor and hospital are always confirmed with you before anything is booked.",
-      links: [] as string[],
-    },
-    "own-language": {
-      question: "Can I speak to the doctor in my own language?",
-      answer:
-        "Yes. Video consultations take place by video call with live speech translation, so you can speak in your language and hear the doctor translated, and the doctor hears you in English. A HealScape coordinator joins every call, and we send you a written summary of the key points afterwards. Automatic translation can make mistakes, so for important decisions such as consent to treatment we recommend a professional interpreter and can help arrange one. We always tell you before translation is used.",
       links: [] as string[],
     },
     software: {
@@ -503,7 +497,7 @@ export const en = {
     section: {
       title: "Start your enquiry",
       intro:
-        "Tell us a little about your concerns and your preferred language. We'll reply with next steps and let you know which reports to send.",
+        "Tell us a little about your concerns. We'll reply with next steps and let you know which reports to send.",
       points: [
         "No obligation to travel",
         "Fees explained before you book anything",
@@ -570,7 +564,7 @@ export const en = {
       consultBadge: "Live translation",
       consultTitle: "Talk to the doctor by video call",
       consultText:
-        "Your video consultation is a video call with live speech translation. You speak in your language, the doctor speaks in English, and each of you hears the other translated in near real time.",
+        "Your video consultation is a video call with the specialist, with live speech translation if you need it.",
       consultPoints: [
         "After your reports are reviewed, we schedule the call with the specialist and send you the link.",
         "Join from your phone or computer. No special software needed.",
@@ -786,7 +780,7 @@ export const en = {
     enquiry: {
       metaTitle: "Start Your Enquiry",
       metaDescription:
-        "Tell HealScape about your case and preferred language. We'll reply with next steps and which reports to send, with no obligation to travel.",
+        "Tell HealScape about your case. We'll reply with next steps and which reports to send, with no obligation to travel.",
       crumb: "Start Your Enquiry",
     },
     contact: {

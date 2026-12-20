@@ -24,7 +24,7 @@ const linkHrefs: Partial<Record<FaqId, string[]>> = {
 const groups: { id: GroupId; faqs: FaqId[] }[] = [
   { id: "about", faqs: ["what-is-healscape", "how-to-start", "emergencies", "not-listed", "ayurveda"] },
   { id: "reports", faqs: ["which-records", "which-hospital"] },
-  { id: "consultations", faqs: ["own-language", "software"] },
+  { id: "consultations", faqs: ["software"] },
   { id: "fees", faqs: ["fees-guaranteed"] },
   { id: "travel", faqs: ["package", "travel-support", "fertility-eligibility", "companion"] },
 ];
@@ -36,7 +36,6 @@ const homeFaqIds: FaqId[] = [
   "which-records",
   "fees-guaranteed",
   "package",
-  "own-language",
   "travel-support",
 ];
 

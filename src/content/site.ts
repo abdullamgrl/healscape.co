@@ -39,17 +39,9 @@ export function mainNav(m: Messages): NavItem[] {
   ];
 }
 
+/** The footer keeps only FAQ plus the legal links; everything else is in the header. */
 export function footerNav(m: Messages): NavItem[] {
-  return [
-    { label: m.nav.specialities, href: "/specialities" },
-    { label: m.nav.patientJourney, href: "/patient-journey" },
-    { label: m.nav.specialists, href: "/specialists" },
-    { label: m.nav.whyKerala, href: "/why-kerala" },
-    { label: m.nav.feesLong, href: "/fees" },
-    { label: m.nav.partners, href: "/partners" },
-    { label: m.nav.faq, href: "/faq" },
-    { label: m.nav.contact, href: "/contact" },
-  ];
+  return [{ label: m.nav.faq, href: "/faq" }];
 }
 
 /** Privacy and Terms are English-only for now (legal review), so these keep English addresses. */
