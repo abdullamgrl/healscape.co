@@ -23,8 +23,8 @@
   --color-mint: #74d3a8;
   --color-amber: #f2b441;
   --color-amber-text: #b7801a;
-  --color-whatsapp: #128c4a;
-  --color-whatsapp-dark: #0f7a40;
+  --color-whatsapp: #107f43; /* 5.1:1 with white text (WCAG AA) */
+  --color-whatsapp-dark: #0e7340;
   --color-line: #dce6e1;
   --color-line-strong: #c9d8d1;
   --color-mist: #cfe3da;
