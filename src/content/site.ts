@@ -34,14 +34,15 @@ export function mainNav(m: Messages): NavItem[] {
     { label: m.nav.specialists, href: "/specialists" },
     { label: m.nav.whyKerala, href: "/why-kerala" },
     { label: m.nav.fees, href: "/fees" },
-    { label: m.nav.faq, href: "/faq" },
-    { label: m.nav.contact, href: "/contact" },
   ];
 }
 
-/** The footer keeps only FAQ plus the legal links; everything else is in the header. */
+/** FAQ and Contact live in the footer (with the legal links), not in the header. */
 export function footerNav(m: Messages): NavItem[] {
-  return [{ label: m.nav.faq, href: "/faq" }];
+  return [
+    { label: m.nav.faq, href: "/faq" },
+    { label: m.nav.contact, href: "/contact" },
+  ];
 }
 
 /** Privacy and Terms are English-only for now (legal review), so these keep English addresses. */
