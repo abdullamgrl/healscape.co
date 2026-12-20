@@ -117,9 +117,9 @@ export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProp
       </div>
       <div className="field">
         <label htmlFor="f-phone">
-          Phone or WhatsApp <span className="font-normal text-ink-muted">(optional)</span>
+          Phone <span className="font-normal text-ink-muted">(optional)</span>
         </label>
-        <input id="f-phone" name="phone" type="tel" autoComplete="tel" placeholder="With country code, e.g. +968" />
+        <input id="f-phone" name="phone" type="tel" autoComplete="tel" placeholder="WhatsApp number, e.g. +968 9123 4567" />
       </div>
       <div className="field">
         <label htmlFor="f-topic">I&apos;m enquiring about</label>
