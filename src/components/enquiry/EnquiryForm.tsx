@@ -5,12 +5,24 @@ import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { saveEnquiry } from "@/app/actions/enquiry";
-import { enquiryTopics, suggestedLanguages } from "@/content/enquiry";
-import { site } from "@/content/site";
-import { specialityNames } from "@/content/specialities";
+import { enquiryTopics, type EnquiryTopic } from "@/content/enquiry";
+import { fmt, type Messages } from "@/i18n/messages";
 import { NOT_SURE } from "@/lib/enquiry-schema";
 
-type EnquiryFormProps = {
+type Option = { value: string; label: string };
+
+/** Text and choices in the page's language, prepared by EnquirySection (a Server Component). */
+export type EnquiryFormText = {
+  t: Messages["enquiry"]["form"];
+  topics: Option[];
+  specialities: Option[];
+  languages: string[];
+  privacyHref: string;
+  email: string;
+  reviewTime: string;
+};
+
+type EnquiryFormProps = EnquiryFormText & {
   defaultSpeciality?: string;
   defaultTopic?: string;
 };
@@ -27,7 +39,17 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  * One "Send enquiry" button: the enquiry is saved to the database, the team gets an email
  * alert, and the patient gets a confirmation at the email address they enter (required).
  */
-export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProps) {
+export function EnquiryForm({
+  defaultSpeciality,
+  defaultTopic,
+  t,
+  topics,
+  specialities,
+  languages,
+  privacyHref,
+  email,
+  reviewTime,
+}: EnquiryFormProps) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -37,12 +59,14 @@ export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProp
     const value = (key: string) => String(data.get(key) ?? "").trim();
 
     const missing: string[] = [];
-    if (!value("name")) missing.push("your name");
-    if (!value("country")) missing.push("your country");
-    if (!value("email")) missing.push("your email address");
-    if (missing.length) return setStatus({ kind: "failed", message: `Please add ${missing.join(", ")}.` });
-    if (!EMAIL_RE.test(value("email"))) return setStatus({ kind: "failed", message: "Please check your email address." });
-    if (data.get("consent") !== "on") return setStatus({ kind: "failed", message: "Please tick the consent box to continue." });
+    if (!value("name")) missing.push(t.missingName);
+    if (!value("country")) missing.push(t.missingCountry);
+    if (!value("email")) missing.push(t.missingEmail);
+    if (missing.length) {
+      return setStatus({ kind: "failed", message: `${t.missingPrefix}${missing.join(t.listJoin)}${t.missingSuffix}` });
+    }
+    if (!EMAIL_RE.test(value("email"))) return setStatus({ kind: "failed", message: t.badEmail });
+    if (data.get("consent") !== "on") return setStatus({ kind: "failed", message: t.needConsent });
 
     setStatus({ kind: "sending" });
     const result = await saveEnquiry({
@@ -50,7 +74,7 @@ export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProp
       country: value("country"),
       email: value("email"),
       phone: value("phone") || undefined,
-      topic: value("topic") as (typeof enquiryTopics)[number],
+      topic: value("topic") as EnquiryTopic,
       speciality: value("speciality") || undefined,
       language: value("language") || undefined,
       message: value("message") || undefined,
@@ -64,7 +88,7 @@ export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProp
         ? { kind: "sent", name: value("name"), email: value("email") }
         : {
             kind: "failed",
-            message: `${result.message || "We couldn't send your enquiry just now."} Please try again, or email us at ${site.email}.`,
+            message: `${result.message || t.failed} ${fmt(t.retry, { email })}`,
           },
     );
   }
@@ -78,17 +102,17 @@ export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProp
         <span className="icon-tile">
           <CheckCircle2 size={22} aria-hidden="true" />
         </span>
-        <h3 className="text-[20px] font-bold text-forest">Thank you, {status.name}. We&apos;ve received your enquiry.</h3>
+        <h3 className="text-[20px] font-bold text-forest">{fmt(t.thanksTitle, { name: status.name })}</h3>
         <p className="text-[15px] text-ink-2">
-          We&apos;ve sent a confirmation to <strong className="text-forest">{status.email}</strong>. A coordinator will
-          reply with next steps, usually within {site.reviewTime}.
+          {t.thanksSentTo}{" "}
+          <strong className="text-forest" dir="ltr">
+            {status.email}
+          </strong>
+          . {fmt(t.thanksReply, { reviewTime })}
         </p>
-        <p className="text-[15px] text-ink-2">
-          If you have medical reports, you can reply to that email and attach them. Can&apos;t see it? Please check your
-          spam folder.
-        </p>
+        <p className="text-[15px] text-ink-2">{t.thanksReports}</p>
         <button type="button" onClick={() => setStatus({ kind: "idle" })} className="text-link mt-1 font-semibold">
-          Send another enquiry
+          {t.sendAnother}
         </button>
       </div>
     );
@@ -104,78 +128,77 @@ export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProp
       className="relative grid gap-3.5 rounded-[var(--radius-card)] bg-white p-[18px] text-ink sm:grid-cols-2 sm:p-6"
     >
       <div className="field">
-        <label htmlFor="f-name">Full name</label>
+        <label htmlFor="f-name">{t.name}</label>
         <input id="f-name" name="name" type="text" autoComplete="name" required />
       </div>
       <div className="field">
-        <label htmlFor="f-country">Country of residence</label>
+        <label htmlFor="f-country">{t.country}</label>
         <input id="f-country" name="country" type="text" autoComplete="country-name" required />
       </div>
       <div className="field">
-        <label htmlFor="f-email">Email address</label>
-        <input id="f-email" name="email" type="email" autoComplete="email" inputMode="email" required />
+        <label htmlFor="f-email">{t.email}</label>
+        <input id="f-email" name="email" type="email" autoComplete="email" inputMode="email" dir="ltr" required />
       </div>
       <div className="field">
         <label htmlFor="f-phone">
-          Phone <span className="font-normal text-ink-muted">(optional)</span>
+          {t.phone} <span className="font-normal text-ink-muted">{t.optional}</span>
         </label>
-        <input id="f-phone" name="phone" type="tel" autoComplete="tel" placeholder="WhatsApp number, e.g. +968 9123 4567" />
+        <input id="f-phone" name="phone" type="tel" autoComplete="tel" dir="ltr" placeholder={t.phonePlaceholder} />
       </div>
       <div className="field">
-        <label htmlFor="f-topic">I&apos;m enquiring about</label>
+        <label htmlFor="f-topic">{t.topic}</label>
         <select id="f-topic" name="topic" defaultValue={defaultTopic ?? enquiryTopics[0]}>
-          {enquiryTopics.map((t) => (
-            <option key={t}>{t}</option>
+          {topics.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
           ))}
         </select>
       </div>
       <div className="field">
-        <label htmlFor="f-speciality">Speciality</label>
+        <label htmlFor="f-speciality">{t.speciality}</label>
         <select id="f-speciality" name="speciality" defaultValue={defaultSpeciality ?? NOT_SURE}>
-          <option>{NOT_SURE}</option>
-          {specialityNames.map((s) => (
-            <option key={s}>{s}</option>
+          <option value={NOT_SURE}>{t.notSure}</option>
+          {specialities.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
           ))}
         </select>
       </div>
       <div className="field sm:col-span-2">
-        <label htmlFor="f-language">Your preferred language</label>
+        <label htmlFor="f-language">{t.language}</label>
         <input
           id="f-language"
           name="language"
           type="text"
           list="lang-list"
-          placeholder="e.g. Arabic, Swahili, Bengali"
+          placeholder={t.languagePlaceholder}
         />
         <datalist id="lang-list">
-          {suggestedLanguages.map((l) => (
+          {languages.map((l) => (
             <option key={l} value={l} />
           ))}
         </datalist>
       </div>
       <div className="field sm:col-span-2">
         <label htmlFor="f-message">
-          Brief description <span className="font-normal text-ink-muted">(optional)</span>
+          {t.message} <span className="font-normal text-ink-muted">{t.optional}</span>
         </label>
-        <textarea
-          id="f-message"
-          name="message"
-          placeholder="e.g. Diagnosis so far, treatment you're considering, preferred travel dates"
-        />
+        <textarea id="f-message" name="message" placeholder={t.messagePlaceholder} />
       </div>
       <label className="flex items-start gap-2.5 text-[13.5px] text-ink-2 sm:col-span-2">
         <input type="checkbox" name="consent" required className="mt-[3px] h-[18px] w-[18px] shrink-0 accent-forest" />
         <span>
-          I agree that HealScape may use these details, and any medical reports I send, to coordinate my enquiry, as
-          described in the{" "}
-          <Link href="/privacy" className="inline-link">
-            Privacy Policy
+          {t.consentBefore}{" "}
+          <Link href={privacyHref} className="inline-link">
+            {t.consentLink}
           </Link>
-          .
+          {t.consentAfter}
         </span>
       </label>
       {/* Honeypot for bots: hidden from people and screen readers. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="f-website">Website</label>
         <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
@@ -184,29 +207,28 @@ export function EnquiryForm({ defaultSpeciality, defaultTopic }: EnquiryFormProp
       </p>
       <div className="sm:col-span-2">
         <button type="submit" className="btn btn-primary w-full sm:w-auto sm:min-w-[220px]" disabled={sending}>
-          {sending ? "Sending…" : "Send enquiry"}
+          {sending ? t.sending : t.send}
         </button>
       </div>
       <p className="text-[13px] text-ink-muted sm:col-span-2">
-        We&apos;ll email you a confirmation. You can reply to it with your medical reports.
-        <strong className="mt-1 block font-semibold text-ink-2">
-          Not for emergencies: please contact your local emergency services.
-        </strong>
+        {t.footer}
+        <strong className="mt-1 block font-semibold text-ink-2">{t.emergency}</strong>
       </p>
     </form>
   );
 }
 
 /** Reads ?speciality= and ?topic= from the URL and pre-selects them. */
-export function EnquiryFormFromUrl() {
+export function EnquiryFormFromUrl(text: EnquiryFormText) {
   const params = useSearchParams();
   const speciality = params.get("speciality") ?? undefined;
   const topic = params.get("topic") ?? undefined;
-  const validSpeciality = speciality && specialityNames.includes(speciality) ? speciality : undefined;
+  const validSpeciality = speciality && text.specialities.some((s) => s.value === speciality) ? speciality : undefined;
   const validTopic = topic && (enquiryTopics as readonly string[]).includes(topic) ? topic : undefined;
   // The key remounts the form when the presets change, so the new defaults apply.
   return (
     <EnquiryForm
+      {...text}
       key={`${validSpeciality ?? ""}|${validTopic ?? ""}`}
       defaultSpeciality={validSpeciality}
       defaultTopic={validTopic}

@@ -1,9 +1,13 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import { site } from "@/content/site";
+import { enquiryTopics } from "@/content/enquiry";
+import { getSpecialities } from "@/content/specialities";
+import { getMessages } from "@/i18n/messages";
 import { enquiryReference } from "@/lib/admin/labels";
 import {
   confirmationEmailHtml,
+  confirmationEmailSubject,
   confirmationEmailText,
   signInEmailHtml,
   teamAlertHtml,
@@ -68,6 +72,9 @@ export function safeFirstName(name: string) {
   return /^[\p{L}\p{M}][\p{L}\p{M}'’.-]{0,39}$/u.test(first) ? first : undefined;
 }
 
+/** The site language an enquiry was sent from, from its page address (/ar/… is Arabic). */
+const localeOf = (pagePath?: string) => (pagePath && /^\/ar(\/|$)/.test(pagePath) ? "ar" : "en");
+
 function sender() {
   return { name: site.name, address: process.env.SMTP_USER! };
 }
@@ -97,6 +104,7 @@ export async function sendTeamAlert(e: EnquiryEmailData) {
     language: e.language,
     message: e.message,
     pagePath: e.pagePath,
+    siteLanguage: localeOf(e.pagePath) === "ar" ? "Arabic (patient sees Arabic emails)" : undefined,
     siteUrl: site.url,
     enquiryUrl: `${site.url}/admin/enquiries/${e.id}`,
     adminUrl: `${site.url}/admin`,
@@ -122,23 +130,29 @@ export async function sendTeamAlert(e: EnquiryEmailData) {
 export async function sendPatientConfirmation(e: EnquiryEmailData) {
   if (!isEmail(e.email)) return false;
   const reference = enquiryReference(e.id);
+  const locale = localeOf(e.pagePath);
+  const m = getMessages(locale);
+  // Saved values are English; show the patient the labels in their language.
+  const topicIndex = (enquiryTopics as readonly string[]).indexOf(e.topic);
+  const speciality = getSpecialities(m).find((s) => s.value === e.speciality);
   const data: ConfirmationEmailData = {
+    locale,
     firstName: safeFirstName(e.name),
     reference,
-    topic: e.topic,
-    speciality: e.speciality,
-    reviewTime: site.reviewTime,
+    topic: topicIndex >= 0 ? m.enquiry.topics[topicIndex] : e.topic,
+    speciality: speciality?.name ?? e.speciality,
+    reviewTime: m.site.reviewTime,
     siteUrl: site.url,
     siteEmail: process.env.ENQUIRY_NOTIFY_TO?.split(",")[0]?.trim() || site.email,
     phoneDisplay: site.phoneDisplay,
     whatsappNumber: site.whatsappNumber,
-    location: site.location,
+    location: m.site.location,
   };
   await transport().sendMail({
     from: sender(),
     to: e.email.trim(),
     replyTo: data.siteEmail,
-    subject: `We've received your enquiry (${reference})`,
+    subject: confirmationEmailSubject(data),
     text: confirmationEmailText(data),
     html: confirmationEmailHtml(data),
   });

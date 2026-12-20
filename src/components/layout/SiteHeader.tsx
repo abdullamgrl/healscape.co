@@ -3,14 +3,40 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { mainNav, whatsappMessages } from "@/content/site";
-import { specialities } from "@/content/specialities";
+import { ChevronDown, Languages, Menu, X } from "lucide-react";
+import type { NavItem } from "@/content/site";
+import type { SpecialityId } from "@/content/specialities";
+import type { Messages } from "@/i18n/messages";
+import { switchLocalePath, type Locale } from "@/i18n/config";
 import { Logo } from "@/components/ui/Logo";
 import { SpecialityIcon } from "@/components/ui/icons";
-import { ButtonLink, WhatsAppButton } from "@/components/ui/buttons";
+import { ButtonLink, ForwardArrow, WhatsAppButton } from "@/components/ui/buttons";
 
-export function SiteHeader() {
+export type HeaderProps = {
+  t: Messages["header"];
+  common: Messages["common"];
+  nav: NavItem[];
+  specialities: { id: SpecialityId; kind: "medical" | "wellness"; name: string; covers: string }[];
+  homeHref: string;
+  specialitiesHref: string;
+  enquiryHref: string;
+  whatsappMessage: string;
+  /** The other language, when a link to it should be shown. */
+  otherLocale?: Locale;
+};
+
+/** Text comes in as props (this is a Client Component, for the menus), already in the page's language. */
+export function SiteHeader({
+  t,
+  common,
+  nav,
+  specialities,
+  homeHref,
+  specialitiesHref,
+  enquiryHref,
+  whatsappMessage,
+  otherLocale,
+}: HeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [ddOpen, setDdOpen] = useState(false);
@@ -45,16 +71,16 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-[6px] backdrop-saturate-[1.4]">
       <a
         href="#main"
-        className="absolute -left-[9999px] top-2 z-[100] rounded-lg bg-forest px-3.5 py-2.5 text-white focus:left-2"
+        className="absolute -start-[9999px] top-2 z-[100] rounded-lg bg-forest px-3.5 py-2.5 text-white focus:start-2"
       >
-        Skip to content
+        {common.skipToContent}
       </a>
       <div className="wrap flex min-h-[var(--header-h)] items-center justify-between gap-5">
-        <Logo />
+        <Logo href={homeHref} label={common.homeLink} />
 
         <nav
           id="primary-nav"
-          aria-label="Primary"
+          aria-label={t.primaryNav}
           className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-line bg-white px-5 pb-3.5 pt-1.5 shadow-[0_12px_24px_rgba(11,51,45,0.08)] lg:static lg:flex lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
         >
           {/* Specialities dropdown */}
@@ -69,21 +95,21 @@ export function SiteHeader() {
               aria-controls="spec-menu"
               onClick={() => setDdOpen((o) => !o)}
               className={`flex w-full items-center justify-between gap-1.5 py-3 text-base font-medium hover:text-forest lg:w-auto lg:py-2 lg:text-[14.5px] ${
-                isActive("/specialities") ? "font-semibold text-forest" : "text-ink-2"
+                isActive(specialitiesHref) ? "font-semibold text-forest" : "text-ink-2"
               }`}
             >
-              Specialities
+              {t.specialities}
               <ChevronDown size={14} strokeWidth={2.5} aria-hidden="true" className={`transition-transform lg:group-hover:rotate-180 ${ddOpen ? "rotate-180" : ""}`} />
             </button>
             <div
               id="spec-menu"
-              className={`${ddOpen ? "block" : "hidden"} pb-2.5 lg:group-hover:block lg:absolute lg:-left-6 lg:top-[calc(100%+14px)] lg:w-[640px] lg:rounded-2xl lg:border lg:border-line lg:bg-white lg:p-3.5 lg:shadow-[0_24px_48px_rgba(11,51,45,0.14)] lg:before:absolute lg:before:inset-x-0 lg:before:-top-4 lg:before:h-4`}
+              className={`${ddOpen ? "block" : "hidden"} pb-2.5 lg:group-hover:block lg:absolute lg:-start-6 lg:top-[calc(100%+14px)] lg:w-[640px] lg:rounded-2xl lg:border lg:border-line lg:bg-white lg:p-3.5 lg:shadow-[0_24px_48px_rgba(11,51,45,0.14)] lg:before:absolute lg:before:inset-x-0 lg:before:-top-4 lg:before:h-4`}
             >
               <div className="grid gap-1 lg:grid-cols-2">
                 {specialities.map((s) => (
                   <Link
                     key={s.id}
-                    href={`/specialities#${s.id}`}
+                    href={`${specialitiesHref}#${s.id}`}
                     onClick={closeAll}
                     className={`flex items-center gap-3 rounded-[10px] px-1.5 py-2 no-underline hover:bg-strip lg:p-2.5 ${
                       s.kind === "wellness" ? "lg:col-span-2" : ""
@@ -103,18 +129,18 @@ export function SiteHeader() {
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-line px-1.5 pt-3 text-[13px] text-ink-muted lg:px-2.5">
                 <Link
-                  href="/specialities"
+                  href={specialitiesHref}
                   onClick={closeAll}
                   className="inline-flex items-center gap-1 text-sm font-semibold text-forest no-underline hover:underline"
                 >
-                  View all specialities <ArrowRight size={15} aria-hidden="true" />
+                  {t.viewAllSpecialities} <ForwardArrow size={15} />
                 </Link>
-                <span className="hidden lg:inline">Coordinated with accredited hospitals in Kerala</span>
+                <span className="hidden lg:inline">{t.coordinatedWith}</span>
               </div>
             </div>
           </div>
 
-          {mainNav.map((item) => (
+          {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -126,25 +152,50 @@ export function SiteHeader() {
             </Link>
           ))}
 
+          {otherLocale && (
+            <Link
+              href={switchLocalePath(pathname, otherLocale)}
+              hrefLang={otherLocale}
+              lang={otherLocale}
+              onClick={closeAll}
+              className={`${navLink} inline-flex items-center gap-1.5 lg:hidden`}
+            >
+              <Languages size={17} aria-hidden="true" />
+              {t.switchLanguage}
+            </Link>
+          )}
+
           <div className="mt-3 grid gap-2 sm:hidden">
-            <ButtonLink href="/enquiry" arrow>
-              Start Your Enquiry
+            <ButtonLink href={enquiryHref} arrow>
+              {common.startEnquiry}
             </ButtonLink>
           </div>
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <WhatsAppButton message={whatsappMessages.general} size="sm" className="hidden xl:inline-flex">
-            WhatsApp
+          {otherLocale && (
+            <Link
+              href={switchLocalePath(pathname, otherLocale)}
+              hrefLang={otherLocale}
+              lang={otherLocale}
+              title={t.switchLanguageLabel}
+              className="hidden items-center gap-1.5 rounded-[10px] px-2 py-2 text-[14.5px] font-semibold text-forest no-underline hover:bg-strip lg:inline-flex"
+            >
+              <Languages size={17} aria-hidden="true" />
+              {t.switchLanguage}
+            </Link>
+          )}
+          <WhatsAppButton message={whatsappMessage} size="sm" className="hidden xl:inline-flex" srText={common.opensWhatsApp}>
+            {common.whatsApp}
           </WhatsAppButton>
-          <ButtonLink href="/enquiry" size="sm" className="hidden sm:inline-flex">
-            Start Your Enquiry
+          <ButtonLink href={enquiryHref} size="sm" className="hidden sm:inline-flex">
+            {common.startEnquiry}
           </ButtonLink>
           <button
             type="button"
             aria-expanded={menuOpen}
             aria-controls="primary-nav"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
             onClick={() => setMenuOpen((o) => !o)}
             className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-forest lg:hidden"
           >

@@ -5,7 +5,7 @@
  * ../design concept/*.html. Keep these in step with the concepts.
  */
 @theme {
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-inter), var(--font-arabic), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   --color-page: #fafbf9;
   --color-card: #ffffff;
@@ -57,6 +57,14 @@ html {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Arabic letters join up: negative letter-spacing (used on headings) would break the words. */
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+[dir="rtl"] body {
+  line-height: 1.7;
 }
 
 body {

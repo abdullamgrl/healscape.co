@@ -1,5 +1,9 @@
+import type { Messages } from "@/i18n/messages";
+
 /**
  * Business details used across the site. Change contact details here only.
+ * Text shown to visitors (in English and Arabic) lives in src/i18n/messages; the English
+ * values below are for English-only places such as emails and the legal pages.
  */
 export const site = {
   name: "HealScape",
@@ -22,37 +26,36 @@ export const site = {
   // TODO: add the registered company name and office address once confirmed.
 } as const;
 
-export const whatsappMessages = {
-  general: "Hello HealScape, I'd like to enquire about treatment in Kerala.",
-  consultation: "Hello HealScape, I'd like to request a video consultation in my language.",
-  journey: "Hello HealScape, I'd like to start my patient journey.",
-  specialist: "Hello HealScape, I'd like help finding the right specialist.",
-  partner: "Hello HealScape, I'm contacting you about a hospital or specialist partnership.",
-} as const;
-
 export type NavItem = { label: string; href: string };
 
-export const mainNav: NavItem[] = [
-  { label: "Patient Journey", href: "/patient-journey" },
-  { label: "Specialists", href: "/specialists" },
-  { label: "Why Kerala", href: "/why-kerala" },
-  { label: "Fees", href: "/fees" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
-];
+export function mainNav(m: Messages): NavItem[] {
+  return [
+    { label: m.nav.patientJourney, href: "/patient-journey" },
+    { label: m.nav.specialists, href: "/specialists" },
+    { label: m.nav.whyKerala, href: "/why-kerala" },
+    { label: m.nav.fees, href: "/fees" },
+    { label: m.nav.faq, href: "/faq" },
+    { label: m.nav.contact, href: "/contact" },
+  ];
+}
 
-export const footerNav: NavItem[] = [
-  { label: "Specialities", href: "/specialities" },
-  { label: "Patient Journey", href: "/patient-journey" },
-  { label: "Specialists", href: "/specialists" },
-  { label: "Why Kerala", href: "/why-kerala" },
-  { label: "Fees & Transparency", href: "/fees" },
-  { label: "For Hospitals & Doctors", href: "/partners" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
-];
+export function footerNav(m: Messages): NavItem[] {
+  return [
+    { label: m.nav.specialities, href: "/specialities" },
+    { label: m.nav.patientJourney, href: "/patient-journey" },
+    { label: m.nav.specialists, href: "/specialists" },
+    { label: m.nav.whyKerala, href: "/why-kerala" },
+    { label: m.nav.feesLong, href: "/fees" },
+    { label: m.nav.partners, href: "/partners" },
+    { label: m.nav.faq, href: "/faq" },
+    { label: m.nav.contact, href: "/contact" },
+  ];
+}
 
-export const legalNav: NavItem[] = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Service", href: "/terms" },
-];
+/** Privacy and Terms are English-only for now (legal review), so these keep English addresses. */
+export function legalNav(m: Messages): NavItem[] {
+  return [
+    { label: m.nav.privacy, href: "/privacy" },
+    { label: m.nav.terms, href: "/terms" },
+  ];
+}

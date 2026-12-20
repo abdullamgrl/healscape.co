@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Check, ChevronRight } from "lucide-react";
+import { getI18n } from "@/i18n/server";
 
 /** Bulleted list with check marks, as in the concept's consultation and enquiry sections. */
 export function CheckList({
@@ -26,13 +27,16 @@ export function CheckList({
 
 export type Crumb = { label: string; href?: string };
 
-export function Breadcrumb({ items }: { items: Crumb[] }) {
+/** Breadcrumb that starts at the home page. `items` are the crumbs after "Home". */
+export async function Breadcrumb({ items }: { items: Crumb[] }) {
+  const { m, l } = await getI18n();
+  const all: Crumb[] = [{ label: m.common.home, href: l("/") }, ...items];
   return (
-    <nav aria-label="Breadcrumb" className="mb-5 text-sm text-ink-muted">
+    <nav aria-label={m.common.breadcrumb} className="mb-5 text-sm text-ink-muted">
       <ol className="flex flex-wrap items-center gap-1">
-        {items.map((item, i) => (
+        {all.map((item, i) => (
           <li key={item.label} className="flex items-center gap-1">
-            {i > 0 && <ChevronRight size={14} aria-hidden="true" />}
+            {i > 0 && <ChevronRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />}
             {item.href ? (
               <Link href={item.href} className="text-emerald-text no-underline hover:underline">
                 {item.label}
@@ -63,7 +67,7 @@ export function PageHero({
 }) {
   return (
     <>
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: crumb }]} />
+      <Breadcrumb items={[{ label: crumb }]} />
       <section className="max-w-[760px]">
         <div className="badge">{badge}</div>
         <h1 className="h1 h1-page mb-[18px]">{title}</h1>

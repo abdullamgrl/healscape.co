@@ -15,10 +15,26 @@ const RATE_LIMIT = { max: 5, windowMinutes: 10 };
  * input is validated here, bots are filtered by a honeypot field, and each IP address
  * is limited to a few enquiries every 10 minutes.
  */
+const errors = {
+  en: {
+    invalid: "Please check the form.",
+    rateLimited: "You've sent several enquiries in a short time. Please wait a few minutes, or contact us on WhatsApp.",
+    error: "We couldn't save your enquiry just now.",
+  },
+  ar: {
+    invalid: "يرجى التحقق من بيانات النموذج.",
+    rateLimited: "أرسلت عدة استفسارات خلال وقت قصير. يرجى الانتظار بضع دقائق، أو التواصل معنا عبر واتساب.",
+    error: "تعذّر حفظ استفسارك الآن.",
+  },
+};
+
 export async function saveEnquiry(input: EnquiryInput): Promise<SaveEnquiryResult> {
+  const t = typeof input?.pagePath === "string" && /^\/ar(\/|$)/.test(input.pagePath) ? errors.ar : errors.en;
   const parsed = enquirySchema.safeParse(input);
   if (!parsed.success) {
-    return { ok: false, reason: "invalid", message: parsed.error.issues[0]?.message ?? "Please check the form." };
+    // Field messages are English; Arabic visitors get a general one.
+    const first = parsed.error.issues[0]?.message;
+    return { ok: false, reason: "invalid", message: (t === errors.en && first) || t.invalid };
   }
   const { website, consent, ...data } = parsed.data;
   void consent;
@@ -36,7 +52,7 @@ export async function saveEnquiry(input: EnquiryInput): Promise<SaveEnquiryResul
         return {
           ok: false,
           reason: "rate_limited",
-          message: "You've sent several enquiries in a short time. Please wait a few minutes, or contact us on WhatsApp.",
+          message: t.rateLimited,
         };
       }
     }
@@ -46,7 +62,7 @@ export async function saveEnquiry(input: EnquiryInput): Promise<SaveEnquiryResul
     return { ok: true };
   } catch (err) {
     console.error("saveEnquiry failed", err);
-    return { ok: false, reason: "error", message: "We couldn't save your enquiry just now." };
+    return { ok: false, reason: "error", message: t.error };
   }
 }
 

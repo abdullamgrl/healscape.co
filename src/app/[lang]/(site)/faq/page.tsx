@@ -1,26 +1,29 @@
 import type { Metadata } from "next";
-import { faqGroups } from "@/content/faqs";
-import { whatsappMessages } from "@/content/site";
-import { ButtonLink, WhatsAppButton } from "@/components/ui/buttons";
+import { getFaqGroups } from "@/content/faqs";
+import { site } from "@/content/site";
+import { pageMetadata } from "@/i18n/metadata";
+import { getI18n } from "@/i18n/server";
+import { ButtonLink } from "@/components/ui/buttons";
+import { WhatsAppCta } from "@/components/ui/WhatsAppCta";
 import { CtaBand, PageHero } from "@/components/ui/blocks";
 import { FaqList } from "@/components/ui/FaqList";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/faq" },
-  title: "Frequently Asked Questions",
-  description:
-    "Answers about HealScape: how coordination works, which reports to send, consultations in your language, fees, travel, family support and privacy.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { m } = await getI18n();
+  return pageMetadata("/faq", m.pages.faq.metaTitle, m.pages.faq.metaDescription);
+}
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const { m, l } = await getI18n();
+  const t = m.pages.faq;
+  const faqGroups = getFaqGroups(m, { phone: site.phoneDisplay, email: site.email });
   return (
     <div className="wrap">
-      <PageHero crumb="FAQ" badge="FAQ" title="Frequently asked questions.">
-        Coordination, reports, consultations, fees, travel and privacy. Can&apos;t find your answer? Ask us on WhatsApp
-        or by email.
+      <PageHero crumb={t.crumb} badge={t.badge} title={t.title}>
+        {t.intro}
       </PageHero>
 
-      <nav aria-label="FAQ topics" className="mt-7 flex flex-wrap gap-2">
+      <nav aria-label={t.topics} className="mt-7 flex flex-wrap gap-2">
         {faqGroups.map((g) => (
           <a
             key={g.id}
@@ -49,17 +52,17 @@ export default function FaqPage() {
       </div>
 
       <CtaBand
-        title="Still have a question?"
+        title={t.ctaTitle}
         actions={
           <>
-            <ButtonLink href="/enquiry" variant="light" arrow>
-              Start Your Enquiry
+            <ButtonLink href={l("/enquiry")} variant="light" arrow>
+              {m.common.startEnquiry}
             </ButtonLink>
-            <WhatsAppButton message={whatsappMessages.general} />
+            <WhatsAppCta message={m.whatsappMessages.general} />
           </>
         }
       >
-        Message us and a coordinator will reply with clear next steps.
+        {t.ctaText}
       </CtaBand>
     </div>
   );

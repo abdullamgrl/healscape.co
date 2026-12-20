@@ -1,3 +1,7 @@
+/**
+ * Enquiry topics, in English: the value saved with each enquiry and used in links (?topic=…).
+ * The labels shown to visitors are in src/i18n/messages (enquiry.topics, same order).
+ */
 export const enquiryTopics = [
   "Treatment planning",
   "Request a video consultation",
@@ -8,14 +12,4 @@ export const enquiryTopics = [
   "Something else",
 ] as const;
 
-export const suggestedLanguages = [
-  "English",
-  "Arabic",
-  "Hindi",
-  "Bengali",
-  "Urdu",
-  "Swahili",
-  "French",
-  "Russian",
-  "Malayalam",
-];
+export type EnquiryTopic = (typeof enquiryTopics)[number];

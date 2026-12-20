@@ -5,9 +5,12 @@
  */
 
 export type ConfirmationEmailData = {
+  /** Language of the site the enquiry came from. Default English. */
+  locale?: "en" | "ar";
   /** Already checked by safeFirstName(); undefined means "Hello". */
   firstName?: string;
   reference: string;
+  /** Topic and speciality labels, already in the email's language. */
   topic: string;
   speciality?: string;
   reviewTime: string;
@@ -37,10 +40,87 @@ const c = {
 const esc = (v: string) =>
   v.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
 
+/** Text of the patient confirmation, per language. Values are plain text (escaped where used). */
+const confirmationStrings = {
+  en: {
+    subject: (ref: string) => `We've received your enquiry (${ref})`,
+    title: "We've received your enquiry",
+    preheader: (time: string, ref: string) => `A coordinator will reply within ${time}. Your reference is ${ref}.`,
+    received: "Enquiry received",
+    thanks: (name?: string) => (name ? `Thank you, ${name}.` : "Thank you."),
+    soon: "We'll be in touch soon.",
+    intro: (time: string) =>
+      `A care coordinator will review your enquiry and reply with next steps, usually within <b>${time}</b>. There's no obligation to travel.`,
+    introText: (ref: string, time: string) =>
+      `We've received your enquiry (reference ${ref}). A care coordinator will review it and reply with next steps, usually within ${time}. There's no obligation to travel.`,
+    step1: ["Enquiry received", "Today"],
+    step2: (time: string) => ["Specialist review", `Within ${time}`],
+    step3: ["Your plan & quote", "No obligation"],
+    reference: "Reference:",
+    topic: "Enquiring about:",
+    speciality: "Speciality:",
+    notSure: "Not sure yet",
+    reportsTitle: "Have medical reports?",
+    reports: "Reply to this email and attach them. It helps the specialist give you a faster, clearer answer.",
+    reportsText: "Have medical reports? Reply to this email and attach them.",
+    reportsButton: "Send your reports",
+    reportsSubject: (ref: string) => `Medical reports for ${ref}`,
+    whatsapp: "Prefer WhatsApp?",
+    quote: (ref: string) => `(please quote ${ref})`,
+    tagline: "Medical navigation & coordination",
+    emergency: "Not for emergencies: please contact your local emergency services.",
+    emergencyText: "HealScape does not provide emergency care. In an emergency, please contact your local emergency services.",
+    ignore: "If you didn't send this enquiry, you can ignore this email.",
+  },
+  // DRAFT translation: to be checked by a native Arabic speaker together with the website.
+  ar: {
+    subject: (ref: string) => `استلمنا استفسارك (\u2066${ref}\u2069)`,
+    title: "استلمنا استفسارك",
+    preheader: (time: string, ref: string) => `سيرد عليك أحد المنسّقين خلال ${time}. رقمك المرجعي \u2066${ref}\u2069.`,
+    received: "تم استلام الاستفسار",
+    thanks: (name?: string) => (name ? `شكرًا لك يا ${name}.` : "شكرًا لك."),
+    soon: "سنتواصل معك قريبًا.",
+    intro: (time: string) =>
+      `سيراجع أحد منسّقي الرعاية استفسارك ويرد عليك بالخطوات التالية، عادةً خلال <b>${time}</b>. لا يوجد أي التزام بالسفر.`,
+    introText: (ref: string, time: string) =>
+      `استلمنا استفسارك (الرقم المرجعي \u2066${ref}\u2069). سيراجعه أحد منسّقي الرعاية ويرد عليك بالخطوات التالية، عادةً خلال ${time}. لا يوجد أي التزام بالسفر.`,
+    step1: ["تم استلام الاستفسار", "اليوم"],
+    step2: (time: string) => ["مراجعة الطبيب المختص", `خلال ${time}`],
+    step3: ["خطتك وعرض السعر", "دون أي التزام"],
+    reference: "الرقم المرجعي:",
+    topic: "موضوع الاستفسار:",
+    speciality: "التخصص:",
+    notSure: "لست متأكدًا بعد",
+    reportsTitle: "هل لديك تقارير طبية؟",
+    reports: "رُدّ على هذه الرسالة وأرفقها. فذلك يساعد الطبيب المختص على إعطائك إجابة أسرع وأوضح.",
+    reportsText: "هل لديك تقارير طبية؟ رُدّ على هذه الرسالة وأرفقها.",
+    reportsButton: "أرسل تقاريرك",
+    reportsSubject: (ref: string) => `Medical reports for ${ref}`,
+    whatsapp: "تفضّل واتساب؟",
+    quote: (ref: string) => `(يرجى ذكر الرقم المرجعي \u2066${ref}\u2069)`,
+    tagline: "تنسيق وإرشاد طبي",
+    emergency: "ليست للحالات الطارئة: يرجى الاتصال بخدمات الطوارئ المحلية.",
+    emergencyText: "لا تقدّم HealScape رعاية الطوارئ. في حالة الطوارئ، يرجى الاتصال بخدمات الطوارئ المحلية.",
+    ignore: "إن لم تكن أنت من أرسل هذا الاستفسار، يمكنك تجاهل هذه الرسالة.",
+  },
+};
+
+export const confirmationEmailSubject = (d: Pick<ConfirmationEmailData, "locale" | "reference">) =>
+  confirmationStrings[d.locale ?? "en"].subject(d.reference);
+
+/** Keeps numbers, emails and references left-to-right inside Arabic text. */
+const ltr = (v: string) => `<span dir="ltr">${v}</span>`;
+
 export function confirmationEmailHtml(d: ConfirmationEmailData) {
+  const T = confirmationStrings[d.locale ?? "en"];
+  const rtl = d.locale === "ar";
+  const align = rtl ? "right" : "left";
   const host = d.siteUrl.replace(/^https?:\/\//, "");
-  const reportsLink = `mailto:${d.siteEmail}?subject=${encodeURIComponent(`Medical reports for ${d.reference}`)}`;
-  const greeting = d.firstName ? `Thank you, ${esc(d.firstName)}.` : "Thank you.";
+  const reportsLink = `mailto:${d.siteEmail}?subject=${encodeURIComponent(T.reportsSubject(d.reference))}`;
+  const greeting = esc(T.thanks(d.firstName));
+  const ref = ltr(esc(d.reference));
+  const time = esc(d.reviewTime);
+  const [s2title, s2sub] = T.step2(time);
   const step = (state: "done" | "next" | "later", label: string, title: string, sub: string) => {
     const circle =
       state === "done"
@@ -51,68 +131,69 @@ export function confirmationEmailHtml(d: ConfirmationEmailData) {
     const size = state === "done" ? 38 : 34;
     return `<td width="33%" valign="top" style="padding:0 4px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:${c.ink2};">
         <div style="width:${size}px;height:${size}px;line-height:${size}px;margin:0 auto 8px;border-radius:50%;${circle}font-weight:bold;font-size:15px;">${label}</div>
-        <b style="color:${c.ink};">${title}</b><br>${sub}
+        <b style="color:${c.ink};">${esc(title)}</b><br>${sub}
       </td>`;
   };
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${rtl ? "ar" : "en"}" dir="${rtl ? "rtl" : "ltr"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>We've received your enquiry</title>
+<title>${esc(T.title)}</title>
 </head>
 <body style="margin:0;padding:0;background:${c.page};">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">A coordinator will reply within ${esc(d.reviewTime)}. Your reference is ${esc(d.reference)}.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.page};padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(T.preheader(d.reviewTime, d.reference))}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="${rtl ? "rtl" : "ltr"}" style="background:${c.page};padding:28px 12px;font-family:Arial,Helvetica,sans-serif;text-align:${align};">
   <tr><td align="center">
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid ${c.line};">
 
       <tr><td style="background:${c.forest};padding:28px 32px 30px;">
-        <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+        <table role="presentation" cellpadding="0" cellspacing="0" dir="ltr" align="${align}"><tr>
           <td valign="middle" style="padding-right:10px;"><img src="${d.siteUrl}/images/email/healscape-mark.png" width="34" height="34" alt="" style="display:block;border:0;width:34px;height:34px;"></td>
           <td valign="middle" style="font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:bold;letter-spacing:-0.02em;color:#ffffff;">Heal<span style="color:${c.mint};">Scape</span></td>
         </tr></table>
-        <p style="margin:24px 0 6px;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:${c.mint};font-weight:bold;">Enquiry received &#10003;</p>
-        <p style="margin:0;font-size:28px;line-height:1.2;font-weight:bold;color:#ffffff;">${greeting}<br><span style="color:${c.amber};">We'll be in touch soon.</span></p>
+        <div style="clear:both;"></div>
+        <p style="margin:24px 0 6px;font-size:13px;letter-spacing:${rtl ? "0" : "0.1em"};text-transform:uppercase;color:${c.mint};font-weight:bold;">${esc(T.received)} &#10003;</p>
+        <p style="margin:0;font-size:28px;line-height:1.3;font-weight:bold;color:#ffffff;">${greeting}<br><span style="color:${c.amber};">${esc(T.soon)}</span></p>
       </td></tr>
 
       <tr><td style="padding:26px 32px 6px;font-size:16px;line-height:1.6;color:${c.ink};">
-        <p style="margin:0;">A care coordinator will review your enquiry and reply with next steps, usually within <b>${esc(d.reviewTime)}</b>. There's no obligation to travel.</p>
+        <p style="margin:0;">${T.intro(time)}</p>
       </td></tr>
 
       <tr><td style="padding:20px 32px 4px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-          ${step("done", "&#10003;", "Enquiry received", "Today")}
-          ${step("next", "2", "Specialist review", `Within ${esc(d.reviewTime)}`)}
-          ${step("later", "3", "Your plan &amp; quote", "No obligation")}
+          ${step("done", "&#10003;", T.step1[0], esc(T.step1[1]))}
+          ${step("next", "2", s2title, s2sub)}
+          ${step("later", "3", T.step3[0], esc(T.step3[1]))}
         </tr></table>
       </td></tr>
 
       <tr><td style="padding:22px 32px 4px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.sand};border-radius:12px;font-size:14px;color:${c.ink2};">
           <tr><td style="padding:16px 20px;line-height:1.75;">
-            <b style="color:${c.ink};">Reference:</b> ${esc(d.reference)}<br>
-            <b style="color:${c.ink};">Enquiring about:</b> ${esc(d.topic)}<br>
-            <b style="color:${c.ink};">Speciality:</b> ${esc(d.speciality ?? "Not sure yet")}
+            <b style="color:${c.ink};">${esc(T.reference)}</b> ${ref}<br>
+            <b style="color:${c.ink};">${esc(T.topic)}</b> ${esc(d.topic)}<br>
+            <b style="color:${c.ink};">${esc(T.speciality)}</b> ${esc(d.speciality ?? T.notSure)}
           </td></tr>
         </table>
       </td></tr>
 
       <tr><td style="padding:22px 32px 6px;font-size:15px;line-height:1.6;color:${c.ink2};">
-        <p style="margin:0 0 16px;"><b style="color:${c.ink};">Have medical reports?</b> Reply to this email and attach them. It helps the specialist give you a faster, clearer answer.</p>
-        <a href="${reportsLink}" style="display:inline-block;background:${c.amber};color:${c.forest};text-decoration:none;font-weight:bold;font-size:15px;padding:13px 24px;border-radius:10px;">Send your reports &rarr;</a>
-        <p style="margin:14px 0 0;font-size:14px;">Prefer WhatsApp? <a href="https://wa.me/${d.whatsappNumber}" style="color:${c.emeraldText};font-weight:bold;">${esc(d.phoneDisplay)}</a> (please quote ${esc(d.reference)})</p>
+        <p style="margin:0 0 16px;"><b style="color:${c.ink};">${esc(T.reportsTitle)}</b> ${esc(T.reports)}</p>
+        <a href="${reportsLink}" style="display:inline-block;background:${c.amber};color:${c.forest};text-decoration:none;font-weight:bold;font-size:15px;padding:13px 24px;border-radius:10px;">${esc(T.reportsButton)} ${rtl ? "&larr;" : "&rarr;"}</a>
+        <p style="margin:14px 0 0;font-size:14px;">${esc(T.whatsapp)} <a href="https://wa.me/${d.whatsappNumber}" dir="ltr" style="color:${c.emeraldText};font-weight:bold;">${esc(d.phoneDisplay)}</a> ${esc(T.quote(d.reference))}</p>
       </td></tr>
 
       <tr><td style="padding:26px 32px 24px;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${c.line};font-size:12.5px;line-height:1.6;color:${c.muted};">
           <tr><td style="padding-top:16px;">
-            <b style="color:${c.forest};">HealScape</b> &middot; Medical navigation &amp; coordination &middot; ${esc(d.location)}<br>
+            <b style="color:${c.forest};">HealScape</b> &middot; ${esc(T.tagline)} &middot; ${esc(d.location)}<br>
             <a href="${d.siteUrl}" style="color:${c.emeraldText};">${esc(host)}</a> &middot; <a href="mailto:${d.siteEmail}" style="color:${c.emeraldText};">${esc(d.siteEmail)}</a><br>
-            Not for emergencies: please contact your local emergency services.<br>
-            If you didn't send this enquiry, you can ignore this email.
+            ${esc(T.emergency)}<br>
+            ${esc(T.ignore)}
           </td></tr>
         </table>
       </td></tr>
@@ -125,19 +206,20 @@ export function confirmationEmailHtml(d: ConfirmationEmailData) {
 }
 
 export function confirmationEmailText(d: ConfirmationEmailData) {
+  const T = confirmationStrings[d.locale ?? "en"];
   return [
-    d.firstName ? `Thank you, ${d.firstName}.` : "Thank you.",
+    T.thanks(d.firstName),
     "",
-    `We've received your enquiry (reference ${d.reference}). A care coordinator will review it and reply with next steps, usually within ${d.reviewTime}. There's no obligation to travel.`,
+    T.introText(d.reference, d.reviewTime),
     "",
-    `Enquiring about: ${d.topic}`,
-    `Speciality: ${d.speciality ?? "Not sure yet"}`,
+    `${T.topic} ${d.topic}`,
+    `${T.speciality} ${d.speciality ?? T.notSure}`,
     "",
-    "Have medical reports? Reply to this email and attach them.",
-    `Prefer WhatsApp? ${d.phoneDisplay} (please quote ${d.reference}).`,
+    T.reportsText,
+    `${T.whatsapp} ${d.phoneDisplay} ${T.quote(d.reference)}`,
     "",
-    "HealScape does not provide emergency care. In an emergency, please contact your local emergency services.",
-    "If you didn't send this enquiry, you can ignore this email.",
+    T.emergencyText,
+    T.ignore,
     "",
     `HealScape, ${d.location}`,
     d.siteUrl,
@@ -163,6 +245,8 @@ export type TeamAlertData = {
   language?: string;
   message?: string;
   pagePath?: string;
+  /** Set when the enquiry came from a non-English version of the site. */
+  siteLanguage?: string;
   siteUrl: string;
   /** This enquiry in the admin section. */
   enquiryUrl: string;
@@ -232,6 +316,7 @@ export function teamAlertHtml(d: TeamAlertData) {
           ${row("Email", d.email, `<a href="mailto:${esc(d.email)}" style="color:${c.emeraldText};">${esc(d.email)}</a>`)}
           ${row("Phone / WhatsApp", d.phone)}
           ${row("Preferred language", d.language)}
+          ${row("Site language", d.siteLanguage)}
           ${row("Sent from page", d.pagePath, pageUrl ? `<a href="${esc(pageUrl)}" style="color:${c.emeraldText};font-weight:normal;">${esc(d.pagePath!)}</a>` : undefined)}
         </table>
       </td></tr>

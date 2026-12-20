@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import { Check, Info } from "lucide-react";
-import { specialities } from "@/content/specialities";
+import { getSpecialities } from "@/content/specialities";
 import { getSpecialist } from "@/content/specialists";
-import { whatsappMessages } from "@/content/site";
+import { fmt } from "@/i18n/messages";
+import { pageMetadata } from "@/i18n/metadata";
+import { getI18n } from "@/i18n/server";
 import { enquiryLink } from "@/lib/links";
-import { ButtonLink, WhatsAppButton } from "@/components/ui/buttons";
+import { ButtonLink } from "@/components/ui/buttons";
+import { WhatsAppCta } from "@/components/ui/WhatsAppCta";
 import { CtaBand, Note, PageHero } from "@/components/ui/blocks";
 import { SpecialityIcon } from "@/components/ui/icons";
 import { SpecialityTiles } from "@/components/specialities/SpecialityTiles";
 import { SpecialistMini } from "@/components/specialities/SpecialistCard";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/specialities" },
-  title: "Specialities",
-  description:
-    "HealScape coordinates care in Kerala, India for cancer, heart, orthopaedic and spine, neurological, kidney, liver and digestive, and women's health and fertility conditions, plus Ayurveda and wellness programmes.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { m } = await getI18n();
+  return pageMetadata("/specialities", m.pages.specialities.metaTitle, m.pages.specialities.metaDescription);
+}
 
 function ListColumn({ title, items, light }: { title: string; items: string[]; light?: boolean }) {
   return (
@@ -33,22 +34,22 @@ function ListColumn({ title, items, light }: { title: string; items: string[]; l
   );
 }
 
-export default function SpecialitiesPage() {
+export default async function SpecialitiesPage() {
+  const { m, l, locale } = await getI18n();
+  const t = m.pages.specialities;
   return (
     <div className="wrap">
-      <PageHero crumb="Specialities" badge="Specialities" title="Specialist care in Kerala, planned before you travel.">
-        We coordinate specialist reviews, treatment plans and travel for the areas below, plus Kerala&rsquo;s world-renowned
-        Ayurveda and wellness programmes. Choose a speciality to see what we commonly help with and which reports to send.
+      <PageHero crumb={t.crumb} badge={t.badge} title={t.title}>
+        {t.intro}
       </PageHero>
 
       <SpecialityTiles anchorsOnly className="mt-9" />
 
       <Note className="mt-[22px]" icon={<Info size={20} className="mt-0.5 shrink-0" aria-hidden="true" />}>
-        We match each case to specialists at accredited hospitals in Kerala, and confirm the doctor and hospital with you
-        before anything is booked. Don&apos;t see your condition? Ask us anyway.
+        {t.note}
       </Note>
 
-      {specialities.map((s) => {
+      {getSpecialities(m).map((s) => {
         const wellness = s.kind === "wellness";
         return (
         <section
@@ -68,42 +69,39 @@ export default function SpecialitiesPage() {
           </div>
           <p className="mb-[18px] max-w-[780px] text-ink-2">{s.description}</p>
           <div className="grid gap-4 md:grid-cols-2">
-            <ListColumn title="Commonly coordinated" items={s.coordinated} light={wellness} />
-            <ListColumn title="Reports that help us" items={s.reports} light={wellness} />
+            <ListColumn title={t.coordinated} items={s.coordinated} light={wellness} />
+            <ListColumn title={t.reports} items={s.reports} light={wellness} />
           </div>
           {s.specialistIds?.map((id) => {
-            const specialist = getSpecialist(id);
+            const specialist = getSpecialist(m, id);
             return specialist ? <SpecialistMini key={id} specialist={specialist} /> : null;
           })}
           <div className="mt-[18px] flex flex-wrap gap-2.5 max-sm:[&_.btn]:flex-[1_1_100%]">
-            <ButtonLink href={enquiryLink({ speciality: s.name })} arrow>
-              Enquire about {s.name}
+            <ButtonLink href={enquiryLink({ speciality: s.value, locale })} arrow>
+              {fmt(t.enquireAbout, { name: s.name })}
             </ButtonLink>
-            <WhatsAppButton message={`Hello HealScape, I'd like to enquire about ${s.name} in Kerala.`} outline>
-              Ask on WhatsApp
-            </WhatsAppButton>
+            <WhatsAppCta message={fmt(m.whatsappMessages.speciality, { name: s.name })} outline>
+              {m.common.askOnWhatsApp}
+            </WhatsAppCta>
           </div>
         </section>
         );
       })}
 
-      <p className="mt-3 text-[13.5px] text-ink-muted">
-        Lists show examples, not every condition or procedure. Suitability for any treatment is decided by the treating
-        specialist after reviewing your case. Organ transplants are not currently offered.
-      </p>
+      <p className="mt-3 text-[13.5px] text-ink-muted">{t.footnote}</p>
 
       <CtaBand
-        title="Not sure which speciality you need?"
+        title={t.ctaTitle}
         actions={
           <>
-            <ButtonLink href="/enquiry" variant="light" arrow>
-              Start Your Enquiry
+            <ButtonLink href={l("/enquiry")} variant="light" arrow>
+              {m.common.startEnquiry}
             </ButtonLink>
-            <WhatsAppButton message={whatsappMessages.specialist} />
+            <WhatsAppCta message={m.whatsappMessages.specialist} />
           </>
         }
       >
-        Send us your reports and we&apos;ll work out the right specialist for your case, with no obligation to travel.
+        {t.ctaText}
       </CtaBand>
     </div>
   );
