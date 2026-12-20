@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { site } from "@/content/site";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import "./globals.css";
 
 const inter = Inter({
@@ -40,14 +37,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
-      <body className="flex min-h-screen flex-col font-sans text-base">
-        <SiteHeader />
-        <main id="main" className="flex-1 pb-6 pt-8 md:pt-12">
-          {children}
-        </main>
-        <SiteFooter />
-        <FloatingWhatsApp />
-      </body>
+      {/* Page chrome lives in (site)/layout.tsx (public website) and admin/layout.tsx. */}
+      <body className="flex min-h-screen flex-col font-sans text-base">{children}</body>
     </html>
   );
 }

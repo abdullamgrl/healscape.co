@@ -1,9 +1,11 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import { site } from "@/content/site";
+import { enquiryReference } from "@/lib/admin/labels";
 import {
   confirmationEmailHtml,
   confirmationEmailText,
+  signInEmailHtml,
   teamAlertHtml,
   teamAlertText,
   type ConfirmationEmailData,
@@ -18,7 +20,6 @@ import {
  *   ENQUIRY_NOTIFY_TO    where team alerts go (comma-separated); defaults to site.email
  */
 
-const SUPABASE_TABLE_URL = "https://supabase.com/dashboard/project/gbqawhvincgrnbpvdjak/editor";
 
 export type EnquiryEmailData = {
   id: string;
@@ -55,8 +56,6 @@ export const isEmail = (v: string) => EMAIL_RE.test(v.trim());
 /** Keeps patient text on one line where it goes into a header (subject, names). */
 const oneLine = (v: string, max = 80) => v.replace(/[\r\n\t]+/g, " ").trim().slice(0, max);
 
-/** Short reference patients can quote, e.g. HS-7F3A2C (first 6 characters of the enquiry ID). */
-export const enquiryReference = (id: string) => `HS-${id.replace(/-/g, "").slice(0, 6).toUpperCase()}`;
 
 /**
  * First name for "Thank you, Ahmed." Only letters (any language), apostrophes, hyphens and
@@ -99,7 +98,8 @@ export async function sendTeamAlert(e: EnquiryEmailData) {
     message: e.message,
     pagePath: e.pagePath,
     siteUrl: site.url,
-    dashboardUrl: SUPABASE_TABLE_URL,
+    enquiryUrl: `${site.url}/admin/enquiries/${e.id}`,
+    adminUrl: `${site.url}/admin`,
   };
 
   const to = process.env.ENQUIRY_NOTIFY_TO || site.email;
@@ -143,4 +143,22 @@ export async function sendPatientConfirmation(e: EnquiryEmailData) {
     html: confirmationEmailHtml(data),
   });
   return true;
+}
+
+/** One-time sign-in link for the admin section. */
+export async function sendSignInLink(to: { email: string; name: string }, url: string, minutes: number) {
+  await transport().sendMail({
+    from: sender(),
+    to: to.email,
+    subject: "Your HealScape admin sign-in link",
+    text: [
+      `Hello ${to.name},`,
+      "",
+      `Sign in to the HealScape enquiries dashboard (the link works once and expires in ${minutes} minutes):`,
+      url,
+      "",
+      "If you didn't ask to sign in, you can ignore this email. Don't forward it.",
+    ].join("\n"),
+    html: signInEmailHtml({ name: to.name, url, minutes, siteUrl: site.url }),
+  });
 }

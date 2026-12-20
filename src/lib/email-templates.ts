@@ -164,7 +164,10 @@ export type TeamAlertData = {
   message?: string;
   pagePath?: string;
   siteUrl: string;
-  dashboardUrl: string;
+  /** This enquiry in the admin section. */
+  enquiryUrl: string;
+  /** The admin enquiries list. */
+  adminUrl: string;
 };
 
 export function teamAlertHtml(d: TeamAlertData) {
@@ -220,7 +223,7 @@ export function teamAlertHtml(d: TeamAlertData) {
       <tr><td style="padding:18px 28px 6px;">
         ${button(`mailto:${d.email}?subject=${replySubject}`, "Reply by email", c.forest, "#ffffff")}
         ${d.phoneDigits ? button(`https://wa.me/${d.phoneDigits}`, "Open WhatsApp chat", "#107f43", "#ffffff") : ""}
-        ${button(d.dashboardUrl, "All enquiries", c.strip, c.forest)}
+        ${button(d.enquiryUrl, "Open in admin", c.amber, c.forest)}
       </td></tr>
 
       <tr><td style="padding:10px 28px 0;">
@@ -242,6 +245,7 @@ export function teamAlertHtml(d: TeamAlertData) {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${c.line};font-size:12.5px;line-height:1.6;color:${c.muted};">
           <tr><td style="padding-top:14px;">
             <b style="color:${c.forest};">Tip:</b> clicking Reply in Gmail answers the patient directly. They've already received a confirmation with reference ${esc(d.reference)}.<br>
+            Set the status, assign it and add notes in the <a href="${esc(d.adminUrl)}" style="color:${c.emeraldText};">admin section</a>.<br>
             Internal alert from the enquiry form on ${esc(d.siteUrl.replace(/^https?:\/\//, ""))}. Contains medical information: please don't forward it outside the care team.
           </td></tr>
         </table>
@@ -270,9 +274,45 @@ export function teamAlertText(d: TeamAlertData) {
     "Message:",
     d.message ?? "(none)",
     "",
-    `All enquiries: ${d.dashboardUrl}`,
+    `Open in admin: ${d.enquiryUrl}`,
     "Reply to this email to answer the patient directly.",
   ]
     .filter((l): l is string => typeof l === "string")
     .join("\n");
+}
+
+/* ------------------------------------------------------------------------------------------
+ * Admin sign-in link.
+ * ---------------------------------------------------------------------------------------- */
+
+export type SignInEmailData = { name: string; url: string; minutes: number; siteUrl: string };
+
+export function signInEmailHtml(d: SignInEmailData) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Sign in to HealScape admin</title></head>
+<body style="margin:0;padding:0;background:${c.page};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.page};padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
+  <tr><td align="center">
+    <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid ${c.line};">
+      <tr><td style="background:${c.forest};padding:22px 28px;">
+        <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+          <td valign="middle" style="padding-right:8px;"><img src="${d.siteUrl}/images/email/healscape-mark.png" width="26" height="26" alt="" style="display:block;border:0;width:26px;height:26px;"></td>
+          <td valign="middle" style="font-size:18px;font-weight:bold;color:#ffffff;">Heal<span style="color:${c.mint};">Scape</span> <span style="font-weight:normal;color:${c.mist};font-size:15px;">&middot; Admin</span></td>
+        </tr></table>
+      </td></tr>
+      <tr><td style="padding:26px 28px 8px;font-size:16px;line-height:1.6;color:${c.ink};">
+        <p style="margin:0 0 12px;">Hello ${esc(d.name)},</p>
+        <p style="margin:0 0 20px;">Use the button below to sign in to the HealScape enquiries dashboard. The link works once and expires in <b>${d.minutes} minutes</b>.</p>
+        <a href="${esc(d.url)}" style="display:inline-block;background:${c.amber};color:${c.forest};text-decoration:none;font-weight:bold;font-size:15px;padding:13px 24px;border-radius:10px;">Sign in to admin &rarr;</a>
+      </td></tr>
+      <tr><td style="padding:20px 28px 24px;font-size:12.5px;line-height:1.6;color:${c.muted};">
+        If you didn't ask to sign in, you can ignore this email: nobody can sign in without this link.<br>
+        Don't forward this email. Anyone with the link can sign in as you until it expires.
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>`;
 }

@@ -1,8 +1,7 @@
 "use server";
 
-import { createHash } from "node:crypto";
-import { headers } from "next/headers";
 import { getDb } from "@/lib/db";
+import { getIpHash } from "@/lib/request";
 import { emailConfigured, sendPatientConfirmation, sendTeamAlert } from "@/lib/email";
 import { enquirySchema, type EnquiryInput } from "@/lib/enquiry-schema";
 import type { EnquiryEmailData } from "@/lib/email";
@@ -10,12 +9,6 @@ import type { EnquiryEmailData } from "@/lib/email";
 export type SaveEnquiryResult = { ok: true } | { ok: false; reason: "invalid" | "rate_limited" | "error"; message: string };
 
 const RATE_LIMIT = { max: 5, windowMinutes: 10 };
-
-function hashIp(ip: string | null) {
-  if (!ip) return null;
-  const salt = process.env.ENQUIRY_IP_SALT ?? "";
-  return createHash("sha256").update(`${salt}:${ip}`).digest("hex");
-}
 
 /**
  * Saves an enquiry from the public form. No login is needed (anyone may enquire), so the
@@ -33,9 +26,7 @@ export async function saveEnquiry(input: EnquiryInput): Promise<SaveEnquiryResul
   if (website) return { ok: true };
 
   try {
-    const h = await headers();
-    const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip");
-    const ipHash = hashIp(ip);
+    const ipHash = await getIpHash();
     const db = getDb();
 
     if (ipHash) {

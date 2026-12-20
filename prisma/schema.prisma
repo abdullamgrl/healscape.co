@@ -17,31 +17,112 @@ enum EnquiryStatus {
 
 /// One enquiry sent from the website form.
 model Enquiry {
-  id         String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  createdAt  DateTime      @default(now()) @map("created_at") @db.Timestamptz
-  status     EnquiryStatus @default(NEW)
-  name       String
-  country    String
+  id           String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  status       EnquiryStatus     @default(NEW)
+  name         String
+  country      String
   /// Required on the form since Dec 2026; empty only on a few older enquiries.
-  email      String?
+  email        String?
   /// Phone or WhatsApp number, optional.
-  phone      String?
-  topic      String
-  speciality String?
-  language   String?
-  message    String?
+  phone        String?
+  topic        String
+  speciality   String?
+  language     String?
+  message      String?
   /// Page the form was sent from, e.g. "/" or "/enquiry".
-  pagePath   String?       @map("page_path")
+  pagePath     String?           @map("page_path")
   /// Consent to the Privacy Policy was ticked; stored with the time.
-  consentAt  DateTime      @map("consent_at") @db.Timestamptz
+  consentAt    DateTime          @map("consent_at") @db.Timestamptz
   /// Salted hash of the sender's IP address, only for rate limiting. Never the raw IP.
-  ipHash     String?       @map("ip_hash")
+  ipHash       String?           @map("ip_hash")
   /// When the team alert email was sent. Empty means it failed or email isn't set up: check these.
-  notifiedAt DateTime?     @map("notified_at") @db.Timestamptz
+  notifiedAt   DateTime?         @map("notified_at") @db.Timestamptz
   /// When the confirmation email went to the patient (only if they gave an email address).
-  confirmedAt DateTime?    @map("confirmed_at") @db.Timestamptz
+  confirmedAt  DateTime?         @map("confirmed_at") @db.Timestamptz
+  /// Team member looking after this enquiry (set in the admin section).
+  assignedToId String?           @map("assigned_to_id") @db.Uuid
+  assignedTo   TeamMember?       @relation("AssignedEnquiries", fields: [assignedToId], references: [id], onDelete: SetNull)
+  activity     EnquiryActivity[]
 
   @@index([createdAt])
+  @@index([status, createdAt])
   @@index([ipHash, createdAt])
   @@map("enquiries")
+}
+
+enum TeamRole {
+  /// Can manage the team as well as enquiries.
+  ADMIN
+  /// Can view and manage enquiries.
+  COORDINATOR
+}
+
+/// People who can sign in to /admin. Sign-in is by a one-time link sent to this email.
+model TeamMember {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email       String    @unique
+  name        String
+  role        TeamRole  @default(COORDINATOR)
+  /// Switched off members can't sign in; their past notes stay.
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  lastLoginAt DateTime? @map("last_login_at") @db.Timestamptz
+
+  sessions AdminSession[]
+  assigned Enquiry[]         @relation("AssignedEnquiries")
+  activity EnquiryActivity[]
+
+  @@map("team_members")
+}
+
+/// One-time sign-in links. Only a SHA-256 hash of the token is stored.
+model LoginToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  email     String
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz
+  usedAt    DateTime? @map("used_at") @db.Timestamptz
+  /// Salted hash of the requester's IP, only for rate limiting.
+  ipHash    String?   @map("ip_hash")
+
+  @@index([email, createdAt])
+  @@index([ipHash, createdAt])
+  @@map("login_tokens")
+}
+
+/// Signed-in browsers. The cookie holds a random token; only its SHA-256 hash is stored.
+model AdminSession {
+  id        String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tokenHash String     @unique @map("token_hash")
+  memberId  String     @map("member_id") @db.Uuid
+  member    TeamMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  expiresAt DateTime   @map("expires_at") @db.Timestamptz
+
+  @@index([memberId])
+  @@map("admin_sessions")
+}
+
+enum ActivityKind {
+  NOTE
+  STATUS
+  ASSIGN
+}
+
+/// History of an enquiry: internal notes, status changes and assignments.
+model EnquiryActivity {
+  id        String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  enquiryId String       @map("enquiry_id") @db.Uuid
+  enquiry   Enquiry      @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  memberId  String?      @map("member_id") @db.Uuid
+  member    TeamMember?  @relation(fields: [memberId], references: [id], onDelete: SetNull)
+  kind      ActivityKind
+  /// Note text, or a short description for status / assignment changes.
+  body      String
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([enquiryId, createdAt])
+  @@map("enquiry_activity")
 }
