@@ -13,8 +13,8 @@ export type Specialist = {
 
 /*
  * Only list specialists who have agreed in writing to be named.
- * VERIFY each credential with the specialist before publishing, and keep
- * their written consent (name, photo, credentials) on file.
+ * Keep each one's written consent (name, photo, credentials) on file, and check the
+ * credentials with them before publishing. Dr. Varma: consent on file (confirmed Dec 2026).
  */
 export const specialists: Specialist[] = [
   {
