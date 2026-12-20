@@ -65,7 +65,7 @@ export function SiteHeader({
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const navLink =
-    "border-b border-[#eef2f0] py-3 text-base font-medium text-ink-2 no-underline hover:text-forest lg:border-0 lg:py-0 lg:text-[14.5px] aria-[current=page]:font-semibold aria-[current=page]:text-forest";
+    "whitespace-nowrap border-b border-[#eef2f0] py-3 text-base font-medium text-ink-2 no-underline hover:text-forest lg:border-0 lg:py-0 lg:text-[14.5px] aria-[current=page]:font-semibold aria-[current=page]:text-forest";
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-[6px] backdrop-saturate-[1.4]">
@@ -75,13 +75,13 @@ export function SiteHeader({
       >
         {common.skipToContent}
       </a>
-      <div className="wrap flex min-h-[var(--header-h)] items-center justify-between gap-5">
+      <div className="wrap flex min-h-[var(--header-h)] max-w-[1280px] items-center justify-between gap-5">
         <Logo href={homeHref} label={common.homeLink} />
 
         <nav
           id="primary-nav"
           aria-label={t.primaryNav}
-          className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-line bg-white px-5 pb-3.5 pt-1.5 shadow-[0_12px_24px_rgba(11,51,45,0.08)] lg:static lg:flex lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
+          className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-line bg-white px-5 pb-3.5 pt-1.5 shadow-[0_12px_24px_rgba(11,51,45,0.08)] lg:static lg:flex lg:flex-row lg:items-center lg:gap-4 lg:border-0 xl:gap-6 lg:bg-transparent lg:p-0 lg:shadow-none`}
         >
           {/* Specialities dropdown */}
           <div
@@ -94,7 +94,7 @@ export function SiteHeader({
               aria-expanded={ddOpen}
               aria-controls="spec-menu"
               onClick={() => setDdOpen((o) => !o)}
-              className={`flex w-full items-center justify-between gap-1.5 py-3 text-base font-medium hover:text-forest lg:w-auto lg:py-2 lg:text-[14.5px] ${
+              className={`flex w-full items-center justify-between gap-1.5 whitespace-nowrap py-3 text-base font-medium hover:text-forest lg:w-auto lg:py-2 lg:text-[14.5px] ${
                 isActive(specialitiesHref) ? "font-semibold text-forest" : "text-ink-2"
               }`}
             >
@@ -172,23 +172,24 @@ export function SiteHeader({
           </div>
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5">
           {otherLocale && (
             <Link
               href={switchLocalePath(pathname, otherLocale)}
               hrefLang={otherLocale}
               lang={otherLocale}
               title={t.switchLanguageLabel}
-              className="hidden items-center gap-1.5 rounded-[10px] px-2 py-2 text-[14.5px] font-semibold text-forest no-underline hover:bg-strip lg:inline-flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-[10px] px-2 py-2 text-[14.5px] font-semibold text-forest no-underline hover:bg-strip lg:inline-flex"
             >
               <Languages size={17} aria-hidden="true" />
-              {t.switchLanguage}
+              {/* Icon only on smaller laptops, where the full row would not fit. */}
+              <span className="sr-only xl:not-sr-only">{t.switchLanguage}</span>
             </Link>
           )}
-          <WhatsAppButton message={whatsappMessage} size="sm" className="hidden xl:inline-flex" srText={common.opensWhatsApp}>
+          <WhatsAppButton message={whatsappMessage} size="sm" className="hidden whitespace-nowrap 2xl:inline-flex" srText={common.opensWhatsApp}>
             {common.whatsApp}
           </WhatsAppButton>
-          <ButtonLink href={enquiryHref} size="sm" className="hidden sm:inline-flex">
+          <ButtonLink href={enquiryHref} size="sm" className="hidden whitespace-nowrap sm:inline-flex">
             {common.startEnquiry}
           </ButtonLink>
           <button
