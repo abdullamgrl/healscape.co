@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { site, whatsappMessages } from "@/content/site";
 import { whatsappLink } from "@/lib/links";
 import { PageHero } from "@/components/ui/blocks";
@@ -9,7 +9,7 @@ import { EnquirySection } from "@/components/enquiry/EnquirySection";
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   title: "Contact",
-  description: `Contact HealScape by WhatsApp, phone or email (${site.email}). Patients and partners: send a written enquiry first, then we arrange a call once the case is clear.`,
+  description: `Contact HealScape, based in Kochi, Kerala, by WhatsApp, phone or email (${site.email}). Patients and partners: send a written enquiry first, then we arrange a call once the case is clear.`,
 };
 
 const channels = [
@@ -61,6 +61,10 @@ export default function ContactPage() {
           </a>
         ))}
       </div>
+      <p className="mt-4 flex items-center gap-2 text-[15px] text-ink-2">
+        <MapPin size={18} aria-hidden="true" className="shrink-0 text-emerald-text" />
+        Based in <strong className="font-semibold text-forest">{site.location}</strong>
+      </p>
 
       <EnquirySection />
     </div>

@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     <LegalPage crumb="Privacy Policy" title="Privacy Policy" updated="December 2026 (draft)">
       <p>
         HealScape (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a medical navigation and coordination service based in{" "}
-        {site.base}. This policy explains what information we collect when you contact us or use our services, why we
+        {site.location}. This policy explains what information we collect when you contact us or use our services, why we
         collect it, who we share it with, and the choices you have. We do not diagnose or treat, and we do not sell your
         information.
       </p>

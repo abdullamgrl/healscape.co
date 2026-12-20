@@ -12,6 +12,8 @@ export const site = {
   phoneE164: "+917591955666",
   whatsappNumber: "917591955666",
   base: "Kerala, India",
+  /** Where HealScape is based (city). The full registered address is still to come. */
+  location: "Kochi, Kerala, India",
   /** Initial review promise shown in the hero and journey. Confirm before launch. */
   reviewTime: "48–72 hours",
   /** ISO country codes of the main markets (Gulf states). */

@@ -20,6 +20,9 @@ export async function SiteFooter() {
               Medical navigation and coordination for international patients seeking care in {site.base}.
             </p>
             <p>
+              Based in: <strong className="font-semibold">{site.location}</strong>
+            </p>
+            <p>
               Email:{" "}
               <a href={`mailto:${site.email}`} className="font-semibold no-underline hover:underline">
                 {site.email}

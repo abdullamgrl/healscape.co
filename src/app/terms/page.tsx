@@ -21,7 +21,7 @@ export default function TermsPage() {
 
       <h2>1. What HealScape does</h2>
       <p>
-        HealScape is a medical navigation and coordination service based in {site.base}. We review enquiries, tell you
+        HealScape is a medical navigation and coordination service based in {site.location}. We review enquiries, tell you
         which reports to send, match your case to suitable specialists and accredited hospitals, arrange video
         consultations, share treatment plans and preliminary cost estimates, and help with travel, visas, admission and
         accommodation.
