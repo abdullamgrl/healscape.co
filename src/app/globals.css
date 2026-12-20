@@ -47,6 +47,50 @@ html {
   scroll-padding-top: calc(var(--header-h) + 14px);
 }
 
+/* Gentle movement in the Kerala scenes (off when the visitor prefers less motion). */
+@media (prefers-reduced-motion: no-preference) {
+  .hs-sunglow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hs-breathe 6s ease-in-out infinite;
+  }
+  .hs-ripple {
+    animation: hs-drift 7s ease-in-out infinite alternate;
+  }
+  .hs-ripple.slow {
+    animation-duration: 11s;
+    animation-direction: alternate-reverse;
+  }
+  .hs-flow {
+    animation: hs-flow 3s linear infinite;
+  }
+  .hs-star,
+  .hs-fly {
+    animation: hs-blink 4s ease-in-out infinite;
+  }
+  .hs-fly.b {
+    animation-delay: 1.2s;
+  }
+  .hs-fly.c {
+    animation-delay: 2.1s;
+  }
+}
+@keyframes hs-drift {
+  from { transform: translateX(-12px); }
+  to { transform: translateX(12px); }
+}
+@keyframes hs-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes hs-flow {
+  to { stroke-dashoffset: -32; }
+}
+@keyframes hs-blink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -198,28 +242,38 @@ body {
     border-radius: var(--radius-card);
   }
 
+  /* Headings use the Fraunces serif; Arabic pages keep the sans (Fraunces has no Arabic). */
+  .h1,
+  .h2,
+  .section-title {
+    font-family: var(--font-display), var(--font-arabic), Georgia, serif;
+  }
+  [dir="rtl"] :is(.h1, .h2, .section-title) {
+    font-family: var(--font-sans);
+    font-weight: 700;
+  }
   .h1 {
     font-size: clamp(36px, 4.8vw, 56px);
     line-height: 1.05;
-    letter-spacing: -0.035em;
-    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-weight: 500;
     color: var(--color-forest);
   }
   .h1-page {
     font-size: clamp(34px, 4.4vw, 52px);
   }
   .h2 {
-    font-size: 26px;
+    font-size: 28px;
     line-height: 1.2;
-    letter-spacing: -0.02em;
-    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-weight: 500;
     color: var(--color-forest);
   }
   .section-title {
-    font-size: 24px;
+    font-size: 28px;
     line-height: 1.2;
-    letter-spacing: -0.02em;
-    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-weight: 500;
     color: var(--color-forest);
   }
   .lede {

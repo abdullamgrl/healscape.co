@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Arabic } from "next/font/google";
+import { Fraunces, Inter, Noto_Sans_Arabic } from "next/font/google";
 import { site } from "@/content/site";
 import { localeInfo, locales } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
@@ -8,6 +8,14 @@ import "../globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Headings (Latin only).
+const display = Fraunces({
+  variable: "--font-display",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -54,7 +62,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const { locale } = await getI18n();
   const { htmlLang, dir } = localeInfo[locale];
   return (
-    <html lang={htmlLang} dir={dir} className={`${inter.variable} ${arabic.variable}`} data-scroll-behavior="smooth">
+    <html lang={htmlLang} dir={dir} className={`${inter.variable} ${display.variable} ${arabic.variable}`} data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col font-sans text-base">{children}</body>
     </html>
   );

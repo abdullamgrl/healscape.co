@@ -558,6 +558,15 @@ export const en = {
       lede: "Share your reports, review specialist options and receive a preliminary cost estimate before you decide. Then we take care of everything else: medical visa, travel and accommodation, in one complete package.",
       heroNote: "Video consultations in your language • Initial review usually within {reviewTime}",
       howItWorks: "How It Works",
+      /** Heading over the river of steps; the second part is set in italics. */
+      journeyTitle: ["Your journey, as calm as ", "the backwaters"],
+      trustLabel: "Why patients choose HealScape",
+      trust: [
+        "JCI & NABH accredited hospitals",
+        "Video consultations in your language",
+        "One package: treatment, visa, stay",
+        "No obligation to travel",
+      ],
       fullJourney: "See the full 9-step patient journey",
       consultBadge: "Live translation",
       consultTitle: "Talk to the doctor in your own language",
@@ -620,6 +629,10 @@ export const en = {
     },
     keralaSection: {
       title: "Why Kerala",
+      /** The second part is set in italics. */
+      careTitle: ["Where modern medicine meets Kerala’s ", "healing traditions"],
+      bannerAlt:
+        "Illustration: a hospital’s heartbeat line flows into a river and ends in a brass uruli of floating flowers.",
       more: "More about Kerala",
       ayurvedaTitle: "The home of Ayurveda",
       ayurvedaText:

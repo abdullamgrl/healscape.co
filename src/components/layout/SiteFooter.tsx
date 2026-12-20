@@ -4,6 +4,7 @@ import { fmt } from "@/i18n/messages";
 import { getI18n } from "@/i18n/server";
 import { whatsappLink } from "@/lib/links";
 import { Logo } from "@/components/ui/Logo";
+import { NightScene } from "@/components/scenery/Scenery";
 
 async function copyrightYear() {
   "use cache";
@@ -15,18 +16,22 @@ export async function SiteFooter() {
   const { m, l, locale } = await getI18n();
   const t = m.footer;
   return (
-    <footer className="mt-12 border-t border-line bg-sand">
-      <div className="wrap">
-        <div className="grid gap-8 py-8 md:grid-cols-[1.2fr_2fr]">
-          <div className="grid content-start gap-3 text-[14.5px] text-forest">
-            <Logo href={l("/")} label={m.common.homeLink} />
-            <p className="max-w-[340px] text-ink-2">{fmt(t.blurb, { base: m.site.base })}</p>
+    // Night on the backwaters: the scene fills the footer behind the text.
+    <footer className="relative mt-12 overflow-hidden bg-[#0a2430] text-[#cfe3da]">
+      {/* Phones and tablets: a band under the text. Desktop: behind it, end side kept clear. */}
+      <NightScene className="absolute inset-x-0 bottom-0 h-[230px] w-full lg:inset-0 lg:h-full" />
+      <div className="wrap relative">
+        {/* The end side stays clear for the moon and palms. */}
+        <div className="grid gap-8 pb-10 pt-14 md:grid-cols-[1.2fr_2fr] lg:pe-[260px]">
+          <div className="grid content-start gap-3 text-[14.5px]">
+            <Logo href={l("/")} label={m.common.homeLink} light />
+            <p className="max-w-[340px] text-[#a9c6ba]">{fmt(t.blurb, { base: m.site.base })}</p>
             <p>
-              {t.basedIn} <strong className="font-semibold">{m.site.location}</strong>
+              {t.basedIn} <strong className="font-semibold text-white">{m.site.location}</strong>
             </p>
             <p>
               {t.email}{" "}
-              <a href={`mailto:${site.email}`} className="font-semibold no-underline hover:underline">
+              <a href={`mailto:${site.email}`} className="font-semibold text-white no-underline hover:underline">
                 {site.email}
               </a>
             </p>
@@ -37,7 +42,7 @@ export async function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 dir="ltr"
-                className="font-semibold no-underline hover:underline"
+                className="font-semibold text-white no-underline hover:underline"
               >
                 {site.phoneDisplay}
               </a>
@@ -46,7 +51,7 @@ export async function SiteFooter() {
           </div>
           <nav aria-label={t.navLabel} className="grid content-start gap-x-6 gap-y-2.5 text-[14.5px] sm:grid-cols-2 md:grid-cols-3">
             {footerNav(m).map((item) => (
-              <Link key={item.href} href={l(item.href)} className="font-medium text-forest no-underline hover:underline">
+              <Link key={item.href} href={l(item.href)} className="font-medium text-[#e4f0e9] no-underline hover:text-white hover:underline">
                 {item.label}
               </Link>
             ))}
@@ -56,17 +61,17 @@ export async function SiteFooter() {
                 key={item.href}
                 href={item.href}
                 hrefLang={locale === "en" ? undefined : "en"}
-                className="font-medium text-forest no-underline hover:underline"
+                className="font-medium text-[#e4f0e9] no-underline hover:text-white hover:underline"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
         </div>
-        <div className="border-t border-[#e2dbcf] pb-6 pt-4 text-center text-[13.5px] text-ink-2">
+        <div className="mx-auto max-w-[780px] border-t border-white/15 pb-[230px] pt-4 lg:pb-6 text-center text-[13.5px] text-[#a9c6ba]">
           {t.englishOnly && <p className="mb-1.5">{t.englishOnly}</p>}
           <p>
-            <strong className="text-forest">{t.notForEmergencies}</strong> {t.emergencyText}
+            <strong className="text-white">{t.notForEmergencies}</strong> {t.emergencyText}
           </p>
           <p className="mt-1.5">{t.disclaimer}</p>
           <p className="mt-1.5">
