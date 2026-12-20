@@ -38,7 +38,7 @@ export function WhyKeralaSection() {
           },
           {
             title: "Calm recovery, easy access",
-            text: "Coastal and backwater surroundings for recovery, and direct flights from across the world.",
+            text: "Coastal and backwater surroundings for recovery, and direct flights from the Gulf.",
             Icon: Plane,
           },
         ].map(({ title, text, Icon }) => (

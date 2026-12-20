@@ -27,6 +27,7 @@ export const metadata: Metadata = {
       "Medical navigation and coordination for international patients in Kerala, India. Share your reports, review specialist options and get a preliminary cost estimate.",
     url: "/",
   },
+  twitter: { card: "summary_large_image" },
   // Pre-launch: keep the site out of search results (draft legal pages, unconfirmed details).
   // At launch, set SITE_INDEXABLE=true in Vercel's environment variables and redeploy.
   robots: process.env.SITE_INDEXABLE === "true" ? { index: true, follow: true } : { index: false, follow: false },
