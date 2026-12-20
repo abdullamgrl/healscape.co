@@ -1,6 +1,7 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import { site } from "@/content/site";
+import { confirmationEmailHtml, confirmationEmailText, type ConfirmationEmailData } from "@/lib/email-templates";
 
 /*
  * Sends enquiry emails through the Google Workspace mailbox (smtp.gmail.com) using an
@@ -50,6 +51,20 @@ const oneLine = (v: string, max = 80) => v.replace(/[\r\n\t]+/g, " ").trim().sli
 const escapeHtml = (v: string) =>
   v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+/** Short reference patients can quote, e.g. HS-7F3A2C (first 6 characters of the enquiry ID). */
+export const enquiryReference = (id: string) => `HS-${id.replace(/-/g, "").slice(0, 6).toUpperCase()}`;
+
+/**
+ * First name for "Thank you, Ahmed." Only letters (any language), apostrophes, hyphens and
+ * dots, at most 40 characters; anything else (links, numbers, symbols) gives no name.
+ */
+export function safeFirstName(name: string) {
+  // Skip a leading title, so "Dr. Ravi Menon" gives "Ravi".
+  const words = name.trim().split(/\s+/);
+  const first = (/^(dr|mr|mrs|ms|miss|prof|sheikh|sh)\.?$/i.test(words[0] ?? "") ? words[1] : words[0]) ?? "";
+  return /^[\p{L}\p{M}][\p{L}\p{M}'’.-]{0,39}$/u.test(first) ? first : undefined;
+}
+
 function sender() {
   return { name: site.name, address: process.env.SMTP_USER! };
 }
@@ -65,7 +80,7 @@ export async function sendTeamAlert(e: EnquiryEmailData) {
     ["Speciality", e.speciality ?? "Not sure yet"],
     ["Preferred language", e.language],
     ["Page", e.pagePath],
-    ["Enquiry ID", e.id],
+    ["Reference", enquiryReference(e.id)],
   ];
   const filled = rows.filter((r): r is [string, string] => Boolean(r[1]));
   const text = [
@@ -103,50 +118,39 @@ export async function sendTeamAlert(e: EnquiryEmailData) {
     to,
     // "Reply" in Gmail goes straight to the patient.
     replyTo: { name: oneLine(e.name), address: e.email.trim() },
-    subject: `New enquiry: ${oneLine(e.name, 60)} (${oneLine(e.country, 40)}), ${oneLine(e.topic, 60)}`,
+    subject: `New enquiry ${enquiryReference(e.id)}: ${oneLine(e.name, 60)} (${oneLine(e.country, 40)}), ${oneLine(e.topic, 60)}`,
     text,
     html,
   });
 }
 
 /*
- * Short confirmation to the patient's email address. It deliberately
- * repeats none of the text typed into the form, so the form can't be used to send
- * someone else a message of the sender's choosing.
+ * Confirmation to the patient's email address (design: src/lib/email-templates.ts). Of what
+ * was typed into the form it repeats only a checked first name; topic and speciality come
+ * from fixed lists. So nobody can use the form to send a stranger a message of their own.
  */
 export async function sendPatientConfirmation(e: EnquiryEmailData) {
   if (!isEmail(e.email)) return false;
-  const text = [
-    "Hello,",
-    "",
-    "Thank you for contacting HealScape. We've received your enquiry and a coordinator will reply with next steps, usually within " +
-      `${site.reviewTime}.`,
-    "",
-    "If you have medical reports, you can reply to this email and attach them, or send them on WhatsApp: " +
-      `${site.phoneDisplay}.`,
-    "",
-    "HealScape does not provide emergency care. In an emergency, please contact your local emergency services.",
-    "",
-    "If you didn't send this enquiry, you can ignore this email.",
-    "",
-    "HealScape",
-    site.url,
-  ].join("\n");
-  const html = `
-    <div style="font-family:Arial,sans-serif;font-size:15px;color:#0b332d;line-height:1.55;max-width:560px">
-      <p>Hello,</p>
-      <p>Thank you for contacting <strong>HealScape</strong>. We've received your enquiry and a coordinator will reply with next steps, usually within ${site.reviewTime}.</p>
-      <p>If you have medical reports, you can reply to this email and attach them, or send them on WhatsApp: <a href="https://wa.me/${site.whatsappNumber}">${site.phoneDisplay}</a>.</p>
-      <p style="font-size:13.5px;color:#5c6b67">HealScape does not provide emergency care. In an emergency, please contact your local emergency services.<br>If you didn't send this enquiry, you can ignore this email.</p>
-      <p>HealScape<br><a href="${site.url}">${site.url.replace("https://", "")}</a></p>
-    </div>`;
+  const reference = enquiryReference(e.id);
+  const data: ConfirmationEmailData = {
+    firstName: safeFirstName(e.name),
+    reference,
+    topic: e.topic,
+    speciality: e.speciality,
+    reviewTime: site.reviewTime,
+    siteUrl: site.url,
+    siteEmail: process.env.ENQUIRY_NOTIFY_TO?.split(",")[0]?.trim() || site.email,
+    phoneDisplay: site.phoneDisplay,
+    whatsappNumber: site.whatsappNumber,
+    location: site.location,
+  };
   await transport().sendMail({
     from: sender(),
     to: e.email.trim(),
-    replyTo: process.env.ENQUIRY_NOTIFY_TO?.split(",")[0]?.trim() || site.email,
-    subject: "We've received your enquiry - HealScape",
-    text,
-    html,
+    replyTo: data.siteEmail,
+    subject: `We've received your enquiry (${reference})`,
+    text: confirmationEmailText(data),
+    html: confirmationEmailHtml(data),
   });
   return true;
 }
