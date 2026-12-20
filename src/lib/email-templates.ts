@@ -143,3 +143,136 @@ export function confirmationEmailText(d: ConfirmationEmailData) {
     d.siteUrl,
   ].join("\n");
 }
+
+/* ------------------------------------------------------------------------------------------
+ * Team alert (internal). Shows everything the patient typed, so every value is escaped and
+ * no patient text is ever used as a link except their email and phone, which are checked.
+ * ---------------------------------------------------------------------------------------- */
+
+export type TeamAlertData = {
+  reference: string;
+  receivedAt: string;
+  name: string;
+  country: string;
+  email: string;
+  phone?: string;
+  /** Digits only, for wa.me; undefined when the phone isn't usable. */
+  phoneDigits?: string;
+  topic: string;
+  speciality?: string;
+  language?: string;
+  message?: string;
+  pagePath?: string;
+  siteUrl: string;
+  dashboardUrl: string;
+};
+
+export function teamAlertHtml(d: TeamAlertData) {
+  const button = (href: string, label: string, bg: string, fg: string) =>
+    `<a href="${esc(href)}" style="display:inline-block;background:${bg};color:${fg};text-decoration:none;font-weight:bold;font-size:14px;padding:11px 18px;border-radius:10px;margin:0 8px 8px 0;">${label}</a>`;
+  const row = (label: string, value: string | undefined, html?: string) =>
+    value
+      ? `<tr>
+          <td valign="top" style="padding:9px 0;width:38%;border-bottom:1px solid ${c.line};color:${c.muted};font-size:13.5px;">${label}</td>
+          <td valign="top" style="padding:9px 0;border-bottom:1px solid ${c.line};color:${c.ink};font-size:14.5px;font-weight:bold;word-break:break-word;">${html ?? esc(value)}</td>
+        </tr>`
+      : "";
+  const replySubject = encodeURIComponent(`Re: your HealScape enquiry (${d.reference})`);
+  const pageUrl = d.pagePath ? `${d.siteUrl}${d.pagePath}` : undefined;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>New enquiry ${esc(d.reference)}</title>
+</head>
+<body style="margin:0;padding:0;background:${c.page};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(d.name)} (${esc(d.country)}): ${esc(d.topic)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.page};padding:24px 12px;font-family:Arial,Helvetica,sans-serif;">
+  <tr><td align="center">
+    <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid ${c.line};">
+
+      <tr><td style="background:${c.forest};padding:22px 28px 24px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td valign="middle">
+            <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+              <td valign="middle" style="padding-right:8px;"><img src="${d.siteUrl}/images/email/healscape-mark.png" width="26" height="26" alt="" style="display:block;border:0;width:26px;height:26px;"></td>
+              <td valign="middle" style="font-size:18px;font-weight:bold;color:#ffffff;">Heal<span style="color:${c.mint};">Scape</span></td>
+            </tr></table>
+          </td>
+          <td valign="middle" align="right"><span style="display:inline-block;background:${c.amber};color:${c.forest};font-size:12px;font-weight:bold;letter-spacing:0.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px;">New enquiry</span></td>
+        </tr></table>
+        <p style="margin:20px 0 4px;font-size:24px;line-height:1.25;font-weight:bold;color:#ffffff;">${esc(d.name)}</p>
+        <p style="margin:0;font-size:15px;color:${c.mist};">${esc(d.country)} &middot; <span style="color:${c.mint};font-weight:bold;">${esc(d.reference)}</span> &middot; ${esc(d.receivedAt)}</p>
+      </td></tr>
+
+      <tr><td style="padding:20px 28px 0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.sand};border-radius:12px;">
+          <tr><td style="padding:14px 18px;font-size:15px;line-height:1.5;color:${c.ink};">
+            <span style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${c.muted};font-weight:bold;">Enquiring about</span><br>
+            <b>${esc(d.topic)}</b> &middot; ${esc(d.speciality ?? "Speciality not sure yet")}
+          </td></tr>
+        </table>
+      </td></tr>
+
+      <tr><td style="padding:18px 28px 6px;">
+        ${button(`mailto:${d.email}?subject=${replySubject}`, "Reply by email", c.forest, "#ffffff")}
+        ${d.phoneDigits ? button(`https://wa.me/${d.phoneDigits}`, "Open WhatsApp chat", "#107f43", "#ffffff") : ""}
+        ${button(d.dashboardUrl, "All enquiries", c.strip, c.forest)}
+      </td></tr>
+
+      <tr><td style="padding:10px 28px 0;">
+        <p style="margin:0 0 4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${c.emeraldText};font-weight:bold;">Patient details</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          ${row("Email", d.email, `<a href="mailto:${esc(d.email)}" style="color:${c.emeraldText};">${esc(d.email)}</a>`)}
+          ${row("Phone / WhatsApp", d.phone)}
+          ${row("Preferred language", d.language)}
+          ${row("Sent from page", d.pagePath, pageUrl ? `<a href="${esc(pageUrl)}" style="color:${c.emeraldText};font-weight:normal;">${esc(d.pagePath!)}</a>` : undefined)}
+        </table>
+      </td></tr>
+
+      <tr><td style="padding:20px 28px 6px;">
+        <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:${c.emeraldText};font-weight:bold;">Message</p>
+        <div style="background:${c.strip};border-left:4px solid ${c.emerald};border-radius:0 10px 10px 0;padding:14px 16px;font-size:15px;line-height:1.6;color:${c.ink};white-space:pre-wrap;word-break:break-word;">${d.message ? esc(d.message) : `<span style="color:${c.muted};">No message.</span>`}</div>
+      </td></tr>
+
+      <tr><td style="padding:22px 28px 22px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${c.line};font-size:12.5px;line-height:1.6;color:${c.muted};">
+          <tr><td style="padding-top:14px;">
+            <b style="color:${c.forest};">Tip:</b> clicking Reply in Gmail answers the patient directly. They've already received a confirmation with reference ${esc(d.reference)}.<br>
+            Internal alert from the enquiry form on ${esc(d.siteUrl.replace(/^https?:\/\//, ""))}. Contains medical information: please don't forward it outside the care team.
+          </td></tr>
+        </table>
+      </td></tr>
+
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>`;
+}
+
+export function teamAlertText(d: TeamAlertData) {
+  return [
+    `New enquiry ${d.reference} (${d.receivedAt})`,
+    "",
+    `Name: ${d.name}`,
+    `Country: ${d.country}`,
+    `Email: ${d.email}`,
+    d.phone && `Phone / WhatsApp: ${d.phone}`,
+    `Enquiring about: ${d.topic}`,
+    `Speciality: ${d.speciality ?? "Not sure yet"}`,
+    d.language && `Preferred language: ${d.language}`,
+    d.pagePath && `Sent from page: ${d.pagePath}`,
+    "",
+    "Message:",
+    d.message ?? "(none)",
+    "",
+    `All enquiries: ${d.dashboardUrl}`,
+    "Reply to this email to answer the patient directly.",
+  ]
+    .filter((l): l is string => typeof l === "string")
+    .join("\n");
+}
