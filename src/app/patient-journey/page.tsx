@@ -7,6 +7,7 @@ import { ButtonLink, WhatsAppButton } from "@/components/ui/buttons";
 import { CtaBand, Note, PageHero } from "@/components/ui/blocks";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/patient-journey" },
   title: "Patient Journey",
   description:
     "What happens when you contact HealScape: 9 clear steps in 3 phases, from your first message to follow-up at home. Plan and estimate before you decide to travel.",

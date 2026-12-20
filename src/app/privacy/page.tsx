@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { LegalPage } from "@/components/ui/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
   description:
     "How HealScape collects, uses, shares and protects your personal and medical information, and your rights over it.",

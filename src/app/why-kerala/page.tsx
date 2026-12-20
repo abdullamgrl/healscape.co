@@ -5,6 +5,7 @@ import { ArrowLink, ButtonLink, WhatsAppButton } from "@/components/ui/buttons";
 import { CheckList, CtaBand, PageHero } from "@/components/ui/blocks";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/why-kerala" },
   title: "Why Kerala",
   description:
     "Why international patients choose Kerala, India: the home of Ayurveda, JCI- and NABH-accredited hospitals, a highly trained nursing workforce, a calm setting for recovery and direct flights from the Gulf.",

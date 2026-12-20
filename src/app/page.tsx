@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ClipboardCheck, Hospital, Luggage, Plane, Send, Video } from "lucide-react";
 import { howItWorks } from "@/content/journey";
 import { homeFaqs } from "@/content/faqs";
@@ -12,6 +13,8 @@ import { SpecialistCard } from "@/components/specialities/SpecialistCard";
 import { EnquirySection } from "@/components/enquiry/EnquirySection";
 import { PackageSection } from "@/components/home/PackageSection";
 import { WhyKeralaSection } from "@/components/home/WhyKeralaSection";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const stepIcons = { send: Send, video: Video, plan: ClipboardCheck, plane: Plane };
 

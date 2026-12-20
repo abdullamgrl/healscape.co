@@ -3,6 +3,7 @@ import { Breadcrumb } from "@/components/ui/blocks";
 import { EnquirySection } from "@/components/enquiry/EnquirySection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/enquiry" },
   title: "Start Your Enquiry",
   description:
     "Tell HealScape about your case and preferred language. We'll reply with next steps and which reports to send, with no obligation to travel.",

@@ -6,6 +6,7 @@ import { ButtonLink, WhatsAppButton } from "@/components/ui/buttons";
 import { CtaBand, PageHero } from "@/components/ui/blocks";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/fees" },
   title: "Fees & Transparency",
   description:
     "How HealScape handles fees, cost estimates, medical records and translation, and what we do and do not do. Every fee is explained before you commit.",

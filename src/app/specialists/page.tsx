@@ -7,6 +7,7 @@ import { CtaBand, Note, PageHero } from "@/components/ui/blocks";
 import { SpecialistCard } from "@/components/specialities/SpecialistCard";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/specialists" },
   title: "Our Specialists",
   description:
     "The consulting specialists HealScape works with for first opinions and online consultations, including our consulting medical oncologist.",

@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { LegalPage } from "@/components/ui/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Service",
   description: "The terms that apply when you use the HealScape website and medical navigation and coordination services.",
 };

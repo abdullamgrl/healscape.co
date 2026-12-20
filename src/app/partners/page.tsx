@@ -5,6 +5,7 @@ import { ButtonLink, WhatsAppButton } from "@/components/ui/buttons";
 import { CheckList, CtaBand, PageHero } from "@/components/ui/blocks";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/partners" },
   title: "For Hospitals & Doctors",
   description:
     "Partner with HealScape: receive prepared international patients with organised case files, a clear plan, and travel and family logistics handled.",

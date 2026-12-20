@@ -11,6 +11,7 @@ import { SpecialityTiles } from "@/components/specialities/SpecialityTiles";
 import { SpecialistMini } from "@/components/specialities/SpecialistCard";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/specialities" },
   title: "Specialities",
   description:
     "HealScape coordinates care in Kerala, India for cancer, heart, orthopaedic and spine, neurological, kidney, liver and digestive, and women's health and fertility conditions, plus Ayurveda and wellness programmes.",

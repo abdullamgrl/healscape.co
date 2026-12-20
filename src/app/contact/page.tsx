@@ -7,6 +7,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { EnquirySection } from "@/components/enquiry/EnquirySection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description: `Contact HealScape by WhatsApp, phone or email (${site.email}). Patients and partners: send a written enquiry first, then we arrange a call once the case is clear.`,
 };

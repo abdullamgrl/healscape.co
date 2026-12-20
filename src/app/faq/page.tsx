@@ -6,6 +6,7 @@ import { CtaBand, PageHero } from "@/components/ui/blocks";
 import { FaqList } from "@/components/ui/FaqList";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faq" },
   title: "Frequently Asked Questions",
   description:
     "Answers about HealScape: how coordination works, which reports to send, consultations in your language, fees, travel, family support and privacy.",
