@@ -1,26 +1,325 @@
 @import "tailwindcss";
 
+/*
+ * HealScape design tokens, taken from the design concepts in
+ * ../design concept/*.html. Keep these in step with the concepts.
+ */
+@theme {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --color-page: #fafbf9;
+  --color-card: #ffffff;
+  --color-strip: #eef5f1;
+  --color-sand: #f3efe8;
+  --color-ink: #0b332d;
+  --color-ink-2: #435752;
+  --color-ink-muted: #5c6b67;
+  --color-forest: #0d3b34;
+  --color-forest-dark: #0a2f29;
+  /* Decorative use only: not enough contrast for text. */
+  --color-emerald: #1f8a64;
+  /* Passes WCAG AA as text. */
+  --color-emerald-text: #187052;
+  --color-mint: #74d3a8;
+  --color-amber: #f2b441;
+  --color-amber-text: #b7801a;
+  --color-whatsapp: #128c4a;
+  --color-whatsapp-dark: #0f7a40;
+  --color-line: #dce6e1;
+  --color-line-strong: #c9d8d1;
+  --color-mist: #cfe3da;
+  /* Ayurveda / wellness highlight (warm amber) */
+  --color-ayur: #fdf5e4;
+  --color-ayur-line: #efd8a3;
+  --color-ayur-ink: #9a6a10;
+
+  --radius-btn: 10px;
+  --radius-card: 14px;
+  --radius-panel: 18px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --header-h: 70px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 14px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: var(--color-ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 3px solid var(--color-emerald);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .wrap {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 900px) {
+    .wrap {
+      padding-inline: 32px;
+    }
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 20px;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-btn);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn-sm {
+    min-height: 40px;
+    padding: 9px 14px;
+    font-size: 14px;
+  }
+  .btn-primary {
+    background: var(--color-forest);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-forest-dark);
+  }
+  .btn-light {
+    background: #fff;
+    color: var(--color-forest);
+  }
+  .btn-light:hover {
+    background: var(--color-strip);
+  }
+  .btn-whatsapp {
+    background: var(--color-whatsapp);
+    color: #fff;
+  }
+  .btn-whatsapp:hover {
+    background: var(--color-whatsapp-dark);
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--color-forest);
+    border-color: #b9cfc5;
+  }
+  .btn-outline:hover {
+    border-color: var(--color-forest);
+  }
+
+  /* Small uppercase pill above headings */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 6px 13px;
+    border: 1px solid #cce2d7;
+    border-radius: 999px;
+    background: var(--color-strip);
+    color: var(--color-forest);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-emerald-text);
+  }
+
+  .icon-tile {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--color-strip);
+    color: var(--color-emerald-text);
+  }
+
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+
+  .h1 {
+    font-size: clamp(36px, 4.8vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    color: var(--color-forest);
+  }
+  .h1-page {
+    font-size: clamp(34px, 4.4vw, 52px);
+  }
+  .h2 {
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--color-forest);
+  }
+  .section-title {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--color-forest);
+  }
+  .lede {
+    font-size: 17px;
+    color: var(--color-ink-2);
+  }
+
+  .text-link {
+    font-weight: 600;
+    color: var(--color-forest);
+    text-decoration: none;
+  }
+  .text-link:hover {
+    color: var(--color-emerald-text);
+    text-decoration: underline;
+  }
+  .inline-link {
+    color: var(--color-emerald-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Form fields */
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+  .field label,
+  .field .label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-forest);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--color-line-strong);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 15px;
+  }
+  .field textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  /* FAQ accordion built on <details> */
+  .faq-item {
+    border-top: 1px solid var(--color-line);
+    padding: 15px 2px;
+  }
+  .faq-item:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-forest);
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-emerald-text);
+  }
+  .faq-item[open] summary::after {
+    content: "\2212";
+  }
+
+  /* Long-form text: privacy, terms */
+  .prose-legal {
+    color: var(--color-ink-2);
+    font-size: 16px;
+  }
+  .prose-legal h2 {
+    margin: 32px 0 10px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-forest);
+  }
+  .prose-legal h3 {
+    margin: 20px 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-forest);
+  }
+  .prose-legal p + p {
+    margin-top: 10px;
+  }
+  .prose-legal ul {
+    margin: 8px 0 0 20px;
+    list-style: disc;
+    display: grid;
+    gap: 6px;
+  }
+  .prose-legal a {
+    color: var(--color-emerald-text);
+    text-decoration: underline;
+  }
 }
