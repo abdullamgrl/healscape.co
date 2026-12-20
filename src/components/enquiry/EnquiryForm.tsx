@@ -7,7 +7,7 @@ import { CheckCircle2 } from "lucide-react";
 import { saveEnquiry } from "@/app/actions/enquiry";
 import { enquiryTopics, type EnquiryTopic } from "@/content/enquiry";
 import { fmt, type Messages } from "@/i18n/messages";
-import { NOT_SURE } from "@/lib/enquiry-schema";
+import { NOT_SURE, PHONE_RE } from "@/lib/enquiry-schema";
 
 type Option = { value: string; label: string };
 
@@ -60,18 +60,26 @@ export function EnquiryForm({
     if (!value("name")) missing.push(t.missingName);
     if (!value("country")) missing.push(t.missingCountry);
     if (!value("email")) missing.push(t.missingEmail);
+    if (!value("phone")) missing.push(t.missingPhone);
     if (missing.length) {
-      return setStatus({ kind: "failed", message: `${t.missingPrefix}${missing.join(t.listJoin)}${t.missingSuffix}` });
+      return setStatus({
+        kind: "failed",
+        message: `${t.missingPrefix}${missing.join(t.listJoin)}${t.missingSuffix}`,
+      });
     }
-    if (!EMAIL_RE.test(value("email"))) return setStatus({ kind: "failed", message: t.badEmail });
-    if (data.get("consent") !== "on") return setStatus({ kind: "failed", message: t.needConsent });
+    if (!EMAIL_RE.test(value("email")))
+      return setStatus({ kind: "failed", message: t.badEmail });
+    if (!PHONE_RE.test(value("phone")))
+      return setStatus({ kind: "failed", message: t.badPhone });
+    if (data.get("consent") !== "on")
+      return setStatus({ kind: "failed", message: t.needConsent });
 
     setStatus({ kind: "sending" });
     const result = await saveEnquiry({
       name: value("name"),
       country: value("country"),
       email: value("email"),
-      phone: value("phone") || undefined,
+      phone: value("phone"),
       topic: value("topic") as EnquiryTopic,
       speciality: value("speciality") || undefined,
       message: value("message") || undefined,
@@ -99,7 +107,9 @@ export function EnquiryForm({
         <span className="icon-tile">
           <CheckCircle2 size={22} aria-hidden="true" />
         </span>
-        <h3 className="text-[20px] font-bold text-forest">{fmt(t.thanksTitle, { name: status.name })}</h3>
+        <h3 className="text-[20px] font-bold text-forest">
+          {fmt(t.thanksTitle, { name: status.name })}
+        </h3>
         <p className="text-[15px] text-ink-2">
           {t.thanksSentTo}{" "}
           <strong className="text-forest" dir="ltr">
@@ -108,7 +118,11 @@ export function EnquiryForm({
           . {fmt(t.thanksReply, { reviewTime })}
         </p>
         <p className="text-[15px] text-ink-2">{t.thanksReports}</p>
-        <button type="button" onClick={() => setStatus({ kind: "idle" })} className="text-link mt-1 font-semibold">
+        <button
+          type="button"
+          onClick={() => setStatus({ kind: "idle" })}
+          className="text-link mt-1 font-semibold"
+        >
           {t.sendAnother}
         </button>
       </div>
@@ -126,25 +140,56 @@ export function EnquiryForm({
     >
       <div className="field">
         <label htmlFor="f-name">{t.name}</label>
-        <input id="f-name" name="name" type="text" autoComplete="name" required />
+        <input
+          id="f-name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          required
+        />
       </div>
       <div className="field">
         <label htmlFor="f-country">{t.country}</label>
-        <input id="f-country" name="country" type="text" autoComplete="country-name" required />
+        <input
+          id="f-country"
+          name="country"
+          type="text"
+          autoComplete="country-name"
+          required
+        />
       </div>
       <div className="field">
         <label htmlFor="f-email">{t.email}</label>
-        <input id="f-email" name="email" type="email" autoComplete="email" inputMode="email" dir="ltr" required />
+        <input
+          id="f-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          dir="ltr"
+          required
+        />
       </div>
       <div className="field">
-        <label htmlFor="f-phone">
-          {t.phone} <span className="font-normal text-ink-muted">{t.optional}</span>
-        </label>
-        <input id="f-phone" name="phone" type="tel" autoComplete="tel" dir="ltr" placeholder={t.phonePlaceholder} />
+        <label htmlFor="f-phone">{t.phone}</label>
+        <input
+          id="f-phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          inputMode="tel"
+          dir="ltr"
+          placeholder={t.phonePlaceholder}
+          required
+        />
       </div>
       <div className="field">
         <label htmlFor="f-topic">{t.topic}</label>
-        <select id="f-topic" name="topic" defaultValue={defaultTopic ?? enquiryTopics[0]}>
+        <select
+          id="f-topic"
+          name="topic"
+          defaultValue={defaultTopic ?? enquiryTopics[0]}
+        >
           {topics.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
@@ -154,7 +199,11 @@ export function EnquiryForm({
       </div>
       <div className="field">
         <label htmlFor="f-speciality">{t.speciality}</label>
-        <select id="f-speciality" name="speciality" defaultValue={defaultSpeciality ?? NOT_SURE}>
+        <select
+          id="f-speciality"
+          name="speciality"
+          defaultValue={defaultSpeciality ?? NOT_SURE}
+        >
           <option value={NOT_SURE}>{t.notSure}</option>
           {specialities.map((o) => (
             <option key={o.value} value={o.value}>
@@ -165,12 +214,22 @@ export function EnquiryForm({
       </div>
       <div className="field sm:col-span-2">
         <label htmlFor="f-message">
-          {t.message} <span className="font-normal text-ink-muted">{t.optional}</span>
+          {t.message}{" "}
+          <span className="font-normal text-ink-muted">{t.optional}</span>
         </label>
-        <textarea id="f-message" name="message" placeholder={t.messagePlaceholder} />
+        <textarea
+          id="f-message"
+          name="message"
+          placeholder={t.messagePlaceholder}
+        />
       </div>
       <label className="flex items-start gap-2.5 text-[13.5px] text-ink-2 sm:col-span-2">
-        <input type="checkbox" name="consent" required className="mt-[3px] h-[18px] w-[18px] shrink-0 accent-forest" />
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          className="mt-[3px] h-[18px] w-[18px] shrink-0 accent-forest"
+        />
         <span>
           {t.consentBefore}{" "}
           <Link href={privacyHref} className="inline-link">
@@ -180,21 +239,39 @@ export function EnquiryForm({
         </span>
       </label>
       {/* Honeypot for bots: hidden from people and screen readers. */}
-      <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute -start-[9999px] h-px w-px overflow-hidden"
+      >
         <label htmlFor="f-website">Website</label>
-        <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <input
+          id="f-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
-      <p role="alert" className="text-sm text-[#a2321f] empty:hidden sm:col-span-2">
+      <p
+        role="alert"
+        className="text-sm text-[#a2321f] empty:hidden sm:col-span-2"
+      >
         {status.kind === "failed" ? status.message : ""}
       </p>
       <div className="sm:col-span-2">
-        <button type="submit" className="btn btn-primary w-full sm:w-auto sm:min-w-[220px]" disabled={sending}>
+        <button
+          type="submit"
+          className="btn btn-primary w-full sm:w-auto sm:min-w-[220px]"
+          disabled={sending}
+        >
           {sending ? t.sending : t.send}
         </button>
       </div>
       <p className="text-[13px] text-ink-muted sm:col-span-2">
         {t.footer}
-        <strong className="mt-1 block font-semibold text-ink-2">{t.emergency}</strong>
+        <strong className="mt-1 block font-semibold text-ink-2">
+          {t.emergency}
+        </strong>
       </p>
     </form>
   );
@@ -205,8 +282,14 @@ export function EnquiryFormFromUrl(text: EnquiryFormText) {
   const params = useSearchParams();
   const speciality = params.get("speciality") ?? undefined;
   const topic = params.get("topic") ?? undefined;
-  const validSpeciality = speciality && text.specialities.some((s) => s.value === speciality) ? speciality : undefined;
-  const validTopic = topic && (enquiryTopics as readonly string[]).includes(topic) ? topic : undefined;
+  const validSpeciality =
+    speciality && text.specialities.some((s) => s.value === speciality)
+      ? speciality
+      : undefined;
+  const validTopic =
+    topic && (enquiryTopics as readonly string[]).includes(topic)
+      ? topic
+      : undefined;
   // The key remounts the form when the presets change, so the new defaults apply.
   return (
     <EnquiryForm
