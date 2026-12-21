@@ -16,7 +16,7 @@ type SpecialistBase = {
 const specialistBase: SpecialistBase[] = [
   {
     id: "prem-ravi-varma",
-    photoSrc: "/images/dr-prem-ravi-varma.jpg",
+    photoSrc: "/images/dr-prem-ravi-varma-portrait.jpg",
     enquiryTopic: "Pre-travel consultation with Dr. Varma",
   },
 ];

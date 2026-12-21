@@ -234,7 +234,7 @@ export const en = {
       summary:
         "Our consulting medical oncologist, available for first opinions and online consultations.",
       credentials: [
-        "Senior Medical Oncologist, Cochin Cancer Research Centre",
+        "Former Head of Department, Department of Medical Oncology, Cochin Cancer Research Centre, Government Medical College, Ernakulam",
         "MBBS (Calicut); Clinical Oncology, Royal Cancer Hospital, London",
         "Master's in Acute & Molecular Oncology (Liverpool & Madrid)",
         "30+ years' clinical experience • Member, ESMO & ASCO",
