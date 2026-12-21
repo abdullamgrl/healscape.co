@@ -1,4 +1,4 @@
-import { careBanner, dawnScene, nightScene, sceneDefs } from "./markup";
+import { careBanner, nightScene, sceneDefs } from "./markup";
 
 /*
  * The site's Kerala illustrations. The markup is our own static SVG (see markup.ts), so
@@ -15,31 +15,6 @@ export function SceneDefs() {
       height="0"
       className="pointer-events-none absolute"
       dangerouslySetInnerHTML={{ __html: `<defs>${sceneDefs}</defs>` }}
-    />
-  );
-}
-
-/**
- * Dawn on the backwaters: fishing net, houseboat, palms. "wide" fills a hero behind the text
- * (anchored to the bottom, cropping the sides on narrow screens); "crop" is a framed close-up
- * shown under the text on phones.
- */
-export function DawnScene({
-  variant,
-  className = "",
-}: {
-  variant: "wide" | "crop";
-  className?: string;
-}) {
-  const wide = variant === "wide";
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      viewBox={wide ? "-320 0 1920 780" : "360 270 800 510"}
-      preserveAspectRatio={wide ? "xMidYMax slice" : "xMidYMid meet"}
-      className={`rtl:-scale-x-100 ${className}`}
-      dangerouslySetInnerHTML={{ __html: dawnScene }}
     />
   );
 }

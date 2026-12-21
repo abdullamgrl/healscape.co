@@ -2,8 +2,7 @@
  * Hand-drawn Kerala scenery for the website, as SVG markup (static, written by us).
  * Shared shapes (palm, fishing net, houseboat, flower) and gradients live in sceneDefs,
  * which the site layout renders once; the scenes reference them with <use href="#...">.
- * Coordinates: dawn scene x -320..1600 (the 1280-wide design plus room for wide screens),
- * care banner 1152 x 320, night scene x -640..1280.
+ * Coordinates: care banner 1152 x 320, night scene x -640..1280.
  */
 
 export const sceneDefs = String.raw`<g id="hsFrond"><path d="M0 0 C 34 -30 92 -34 132 4 C 118 -6 104 -9 94 -7 C 70 -17 34 -13 0 0 Z"></path><path d="M6 -2 C 40 -20 84 -22 124 0" fill="none" stroke="#0d3b34" stroke-opacity=".25" stroke-width="1.5"></path></g>
@@ -53,38 +52,6 @@ export const sceneDefs = String.raw`<g id="hsFrond"><path d="M0 0 C 34 -30 92 -3
 <radialGradient id="ftMoonGlow"><stop offset="0" stop-color="#fdf0c8" stop-opacity=".35"></stop><stop offset="1" stop-color="#fdf0c8" stop-opacity="0"></stop></radialGradient>
 <mask id="ftMoonMask"><rect x="-640" width="1920" height="470" fill="#ffffff"></rect><circle cx="1144" cy="68" r="30" fill="#000000"></circle></mask>
 <filter id="ftBlur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.5"></feGaussianBlur></filter>`;
-
-export const dawnScene = String.raw`<rect x="-320" width="1920" height="500" fill="url(#hsSky)"></rect>
-<g class="hs-sunglow"><circle cx="880" cy="392" r="250" fill="url(#hsSunGlow)"></circle></g>
-<circle cx="880" cy="392" r="64" fill="#fbbf4f"></circle>
-<circle cx="870" cy="382" r="50" fill="#fde3a0" opacity=".35"></circle>
-<path d="M-320 440 C -220 428 -110 466 0 452 C 90 420 170 428 250 442 C 330 456 400 414 500 418 C 600 422 650 450 740 440 C 840 430 900 398 1000 410 C 1100 422 1180 436 1280 424 C 1390 414 1500 442 1600 430 L1600 500 L-320 500 Z" fill="#d7e0c6" opacity=".95"></path>
-<path d="M-320 470 C -210 476 -100 482 0 478 C 110 462 200 470 300 474 C 420 478 480 458 600 462 C 720 466 800 480 900 470 C 1000 460 1120 474 1280 466 C 1400 460 1500 472 1600 468 L1600 500 L-320 500 Z" fill="#b5ccb0"></path>
-<g style="color: #6c9a80">
-<path d="M-320 492 C -200 488 -100 496 0 494 C 200 486 400 497 640 491 C 900 486 1100 497 1280 491 C 1400 488 1500 494 1600 492 L1600 504 L-320 504 Z" fill="currentColor"></path>
-<ellipse cx="120" cy="492" rx="40" ry="7" fill="currentColor"></ellipse><ellipse cx="350" cy="490" rx="50" ry="8" fill="currentColor"></ellipse><ellipse cx="560" cy="490" rx="44" ry="7" fill="currentColor"></ellipse><ellipse cx="1150" cy="490" rx="60" ry="8" fill="currentColor"></ellipse>
-<use href="#hsTiny" x="-286" y="493"></use><use href="#hsTiny" transform="translate(-232 492) scale(1.2)"></use><use href="#hsTiny" x="-150" y="494"></use><use href="#hsTiny" transform="translate(-80 492) scale(1.3)"></use><use href="#hsTiny" transform="translate(1330 492) scale(1.1)"></use><use href="#hsTiny" x="1470" y="493"></use><use href="#hsTiny" transform="translate(1540 492) scale(1.25)"></use><use href="#hsTiny" x="40" y="494"></use><use href="#hsTiny" transform="translate(64 494) scale(1.2)"></use><use href="#hsTiny" x="96" y="492"></use><use href="#hsTiny" transform="translate(150 494) scale(.8)"></use><use href="#hsTiny" transform="translate(178 492) scale(1.3)"></use><use href="#hsTiny" x="236" y="494"></use><use href="#hsTiny" transform="translate(300 492) scale(1.1)"></use><use href="#hsTiny" transform="translate(322 491) scale(1.35)"></use><use href="#hsTiny" x="392" y="493"></use><use href="#hsTiny" transform="translate(462 492) scale(1.2)"></use><use href="#hsTiny" transform="translate(484 493) scale(.85)"></use><use href="#hsTiny" transform="translate(546 491) scale(1.25)"></use><use href="#hsTiny" x="612" y="492"></use><use href="#hsTiny" transform="translate(790 493) scale(1.1)"></use><use href="#hsTiny" transform="translate(1000 492) scale(1.2)"></use><use href="#hsTiny" x="1040" y="493"></use><use href="#hsTiny" transform="translate(1120 492) scale(1.3)"></use><use href="#hsTiny" transform="translate(1146 491) scale(.9)"></use>
-</g>
-<rect x="-320" y="500" width="1920" height="280" fill="url(#hsWater)"></rect>
-<g stroke="#fde7b0" stroke-linecap="round" opacity=".85"><path d="M818 516 H 942" stroke-width="4"></path><path d="M834 534 H 926" stroke-width="3.5"></path><path d="M848 554 H 912" stroke-width="3"></path><path d="M858 578 H 902" stroke-width="2.5"></path><path d="M866 606 H 894" stroke-width="2"></path></g>
-<use href="#hsNet" transform="translate(720 506)" style="color: #10392f"></use>
-<g opacity=".1"><use href="#hsNet" transform="translate(720 534) scale(1 -.5)" style="color: #10392f"></use></g>
-<g class="hs-ripple" stroke="#ffffff" stroke-linecap="round" stroke-width="2" opacity=".35"><path d="M90 560 H 170 M300 548 H 360 M520 572 H 600 M1000 560 H 1060 M140 620 H 250 M640 660 H 720 M60 700 H 120 M420 720 H 520 M-260 580 H -180 M-200 690 H -120 M1340 560 H 1420 M1420 700 H 1500"></path></g>
-<g class="hs-ripple slow" stroke="#ffffff" stroke-linecap="round" stroke-width="1.5" opacity=".25"><path d="M220 590 H 270 M720 610 H 790 M960 640 H 1010 M300 680 H 380 M780 740 H 860"></path></g>
-<use href="#hsBoat" transform="translate(372 592)"></use>
-<g opacity=".2"><use href="#hsBoat" transform="translate(372 652) scale(1 -1)"></use></g>
-<g transform="translate(150 664)"><path d="M0 0 Q 60 14 124 0 Q 118 10 102 13 L 22 13 Q 6 10 0 0 Z" fill="#3b2617"></path><circle cx="62" cy="-34" r="6" fill="#1f2c26"></circle><path d="M55 -26 L 69 -26 L 73 1 L 51 1 Z" fill="#1f2c26"></path><path d="M40 -22 L 94 22" stroke="#1f2c26" stroke-width="3" stroke-linecap="round"></path></g>
-<g opacity=".18"><path d="M150 678 Q 210 692 274 678" stroke="#0d3b34" stroke-width="10" fill="none"></path></g>
-<g><ellipse cx="70" cy="742" rx="34" ry="9" fill="#2a7a5e"></ellipse><ellipse cx="128" cy="756" rx="26" ry="7" fill="#24705a"></ellipse><ellipse cx="40" cy="764" rx="22" ry="6" fill="#2f8566"></ellipse><g transform="translate(78 736)"><use href="#hsFlower" fill="#fbeff1" transform="scale(1.2)"></use><circle r="3.5" fill="#f2b441"></circle></g><g transform="translate(132 750) scale(.8)"><use href="#hsFlower" fill="#f6c9d2"></use><circle r="3" fill="#f2b441"></circle></g></g>
-<path d="M1600 536 L1280 548 C 1200 560 1120 596 1066 640 C 1028 672 1008 724 998 780 L1600 780 Z" fill="#123f36"></path>
-<path d="M1600 590 L1280 600 C 1220 610 1160 640 1120 680 C 1090 712 1080 750 1078 780 L1600 780 Z" fill="#0d3530"></path>
-<g stroke="#2b7d5e" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M1060 660 q 4 -18 12 -26 M1068 660 q 0 -16 -8 -24 M1100 630 q 4 -16 12 -22 M1108 630 q -2 -14 -10 -20 M1022 712 q 4 -18 12 -24 M1030 712 q 0 -16 -8 -22"></path></g>
-<path d="M1141 612 Q 1112 410 1058 236 L1068 234 Q 1130 410 1161 612 Z" fill="#4a3424"></path>
-<g stroke="#2e2015" stroke-width="1.4" opacity=".55"><path d="M1144 560 h 14 M1136 500 h 13 M1126 440 h 12 M1114 390 h 11 M1100 340 h 10 M1086 292 h 9 M1076 260 h 8"></path></g>
-<use href="#hsCrown" transform="translate(1063 236) scale(1.1)"></use>
-<path d="M1220 604 Q 1250 380 1224 176 L1234 176 Q 1264 380 1240 604 Z" fill="#3f2c1e"></path>
-<use href="#hsCrown" transform="translate(1229 176) rotate(8) scale(.95)"></use>
-<path d="M1330 600 Q 1360 420 1420 262 L1430 264 Q 1374 420 1350 600 Z" fill="#4a3424"></path><use href="#hsCrown" transform="translate(1425 262) scale(1.05)"></use><path d="M-320 610 C -260 618 -204 652 -176 700 C -158 732 -150 760 -148 780 L-320 780 Z" fill="#123f36"></path><path d="M-246 650 Q -236 470 -196 312 L-186 314 Q -222 470 -228 650 Z" fill="#4a3424"></path><use href="#hsCrown" transform="translate(-191 312)"></use><g transform="translate(150 -40)" stroke="#0d3b34" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"><path d="M690 210 q 7 -7 14 0 q 7 -7 14 0"></path><path d="M726 192 q 6 -6 12 0 q 6 -6 12 0"></path><path d="M752 222 q 5 -5 10 0 q 5 -5 10 0"></path></g>`;
 
 export const careBanner = String.raw`<rect width="1152" height="320" rx="28" fill="url(#hmBlend)"></rect>
 <ellipse cx="190" cy="284" rx="160" ry="12" fill="#cfe3d6"></ellipse>

@@ -47,7 +47,8 @@ export function SiteHeader({
   whatsappMessage,
   otherLocale,
 }: HeaderProps) {
-  const pathname = usePathname();
+  // English pages are pre-built at their internal /en address (see proxy.ts) but served without it.
+  const pathname = usePathname().replace(/^\/en(?=\/|$)/, "") || "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [ddOpen, setDdOpen] = useState(false);
   const ddRef = useRef<HTMLDivElement>(null);
@@ -74,7 +75,7 @@ export function SiteHeader({
     setDdOpen(false);
   }
 
-  // On the home page the header is see-through over the dawn sky until the visitor scrolls.
+  // On the home page the header is see-through over the painted sky until the visitor scrolls.
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 8);

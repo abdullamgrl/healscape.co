@@ -594,7 +594,7 @@ export const en = {
 
   pages: {
     home: {
-      badge: "Kerala, India • Medical Navigation & Coordination",
+      badge: "Kerala, India • Modern Hospitals & Ayurveda",
       titleLines: ["Right Care.", "Clear Plan.", "Before You Travel."],
       lede: "Share your reports, review specialist options and receive a preliminary cost estimate before you decide. Then we take care of everything else: medical visa, travel and accommodation, in one complete package.",
       howItWorks: "How It Works",

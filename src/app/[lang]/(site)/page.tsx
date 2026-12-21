@@ -16,10 +16,10 @@ import { EnquirySection } from "@/components/enquiry/EnquirySection";
 import { PackageSection } from "@/components/home/PackageSection";
 import { WhyKeralaSection } from "@/components/home/WhyKeralaSection";
 import { JourneyRiver } from "@/components/home/JourneyRiver";
-import { DawnScene } from "@/components/scenery/Scenery";
+import { HeroPainting } from "@/components/home/HeroPainting";
 
-// Phone browsers tint their toolbar to match the dawn sky at the top of the home page.
-export const viewport: Viewport = { themeColor: "#e4f0e9" };
+// Phone browsers tint their toolbar to match the painted sky at the top of the home page.
+export const viewport: Viewport = { themeColor: "#e4eee4" };
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/", undefined, undefined);
@@ -32,28 +32,25 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: dawn on the Kerala backwaters */}
+      {/* Hero: painted Kerala backwaters with a hospital and an Ayurvedic treatment bed */}
       <section
         aria-labelledby="hero-heading"
-        className="relative -mt-[calc(var(--header-h)+2rem)] overflow-hidden bg-[linear-gradient(#e4f0e9,#fbeacb_75%,#fae4bf)] md:-mt-[calc(var(--header-h)+3rem)] lg:min-h-[850px]"
+        className="relative -mt-[calc(var(--header-h)+2rem)] overflow-hidden bg-[#e4eee4] md:-mt-[calc(var(--header-h)+3rem)] lg:min-h-[max(850px,calc(520px+22.5vw))]"
       >
-        <DawnScene
-          variant="wide"
-          className="absolute inset-0 hidden h-full w-full lg:block"
-        />
-        <div className="wrap relative pb-2 pt-[calc(var(--header-h)+2.5rem)] md:pt-[calc(var(--header-h)+3.5rem)] lg:pt-[calc(var(--header-h)+4rem)]">
-          <div className="max-w-[680px]">
-            <div className="badge border-transparent bg-white/75">
+        <HeroPainting />
+        <div className="wrap relative pb-[calc(72vw+1.5rem)] pt-[calc(var(--header-h)+1.75rem)] md:pb-[calc(36vw+2rem)] md:pt-[calc(var(--header-h)+3rem)] lg:pb-0">
+          <div className="max-w-[720px]">
+            <p className="mb-4 text-[clamp(10px,2.75vw,14px)] font-semibold text-forest ltr:uppercase ltr:tracking-[0.12em] rtl:text-[14px]">
               {t.badge}
-            </div>
-            <h1 id="hero-heading" className="h1 mb-[18px] lg:text-[58px]">
+            </p>
+            <h1 id="hero-heading" className="h1 mb-[18px] max-md:text-[clamp(27px,8.6vw,46px)] lg:text-[62px]">
               {t.titleLines.slice(0, -1).join(" ")}
               <br />
               <span className="text-emerald-text ltr:italic">
                 {t.titleLines.at(-1)}
               </span>
             </h1>
-            <p className="lede mb-[26px] max-w-[540px] text-[#34504a]">
+            <p className="lede mb-[26px] max-w-[580px] text-[#2b443d] lg:text-[18px]">
               {t.lede}
             </p>
             <div className="flex flex-wrap items-center gap-3 max-sm:[&_.btn]:flex-[1_1_100%]">
@@ -64,10 +61,6 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-        <DawnScene
-          variant="crop"
-          className="relative block h-auto w-full lg:hidden"
-        />
       </section>
 
       {/* Promises, on the water */}
