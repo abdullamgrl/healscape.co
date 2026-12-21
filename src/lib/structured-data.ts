@@ -34,7 +34,10 @@ export function organizationData(locale: Locale, description: string) {
           addressRegion: "Kerala",
           addressCountry: "IN",
         },
-        areaServed: site.areaServed.map((code) => ({ "@type": "Country", name: code })),
+        areaServed: [
+          ...site.areaServed.map((code) => ({ "@type": "Country", name: code })),
+          ...site.continentsServed.map((name) => ({ "@type": "Continent", name })),
+        ],
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer support",

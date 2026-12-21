@@ -20,8 +20,10 @@ export const site = {
   location: "Kochi, Kerala, India",
   /** Initial review promise shown in the hero and journey. Confirm before launch. */
   reviewTime: "48–72 hours",
-  /** ISO country codes of the main markets (Gulf states). */
-  areaServed: ["AE", "SA", "OM", "QA", "KW", "BH"],
+  /** Main markets, for the structured data Google reads: ISO country codes (Gulf states and the US)… */
+  areaServed: ["AE", "SA", "OM", "QA", "KW", "BH", "US"],
+  /** …and whole continents. */
+  continentsServed: ["Africa", "Europe"],
   languages: ["English", "Malayalam"],
   /**
    * Social media pages: paste the full address (https://…) between the quotes. Empty ones are
