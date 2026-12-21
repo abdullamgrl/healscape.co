@@ -6,8 +6,10 @@ import { site } from "@/content/site";
  * This is a medical site, so both get as little as possible: page views, "enquiry sent" and
  * "WhatsApp clicked". Page addresses are cut down to the path plus advert tags, because
  * enquiry links (?speciality=…) and anchors (#heart) say which treatment someone looked at.
- * Meta's own script always sends the full address, so events go to its pixel address directly
- * and the script is not loaded.
+ *
+ * Neither company's script is loaded; events are sent to their collection addresses from here.
+ * Meta's script always sends the full address, and Google's obeys switches in the Analytics
+ * account (enhanced measurement, automatic email and phone collection) that ignore our cleaning.
  */
 
 const { googleAnalytics: gaId, metaPixel: metaId } = site.tracking;
@@ -16,12 +18,6 @@ const KEY = "hs-cookie-choice";
 
 export type Choice = "accepted" | "declined" | null;
 export type TrackedEvent = "page" | "enquiry" | "whatsapp";
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-  }
-}
 
 // --- The visitor's choice -------------------------------------------------------------------
 
@@ -68,7 +64,6 @@ export function choose(next: "accepted" | "declined") {
   notify();
   if (before === "accepted" && next === "declined") {
     removeCookies();
-    window.location.reload(); // unloads Google's script
   }
 }
 
@@ -112,41 +107,62 @@ function cleanReferrer() {
   }
 }
 
-// Google's script expects the arguments object itself, not an array.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function gtag(..._args: unknown[]) {
-  // eslint-disable-next-line prefer-rest-params
-  (window.dataLayer ??= []).push(arguments);
+function readCookie(name: string) {
+  return document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]+)`))?.[1];
 }
 
-function start() {
-  started = true;
-  if (!gaId) return;
-  gtag("js", new Date());
-  gtag("config", gaId, {
-    send_page_view: false,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-    page_location: cleanAddress(true),
-    page_referrer: cleanReferrer(),
+function writeCookie(name: string, value: string, days: number) {
+  document.cookie = `${name}=${value}; path=/; max-age=${days * 86400}; samesite=lax; secure`;
+}
+
+const randomNumber = () => crypto.getRandomValues(new Uint32Array(1))[0];
+
+let hits = 0;
+
+/** One Google Analytics 4 event. A visit ends after 30 minutes without activity, as in Google's own script. */
+function sendToGoogle(event: string, page: string, referrer: string) {
+  const now = Math.floor(Date.now() / 1000);
+  const savedVisitor = readCookie("_ga")?.match(/^GA1\.1\.(\d+\.\d+)$/)?.[1];
+  const visitor = savedVisitor ?? `${randomNumber()}.${now}`;
+  writeCookie("_ga", `GA1.1.${visitor}`, 395);
+
+  // Visit cookie: start time, visit number, last activity, events so far.
+  const [start = 0, number = 0, last = 0, count = 0] = (readCookie("_ga_visit") ?? "").split(".").map(Number);
+  const isNew = !start || now - last > 30 * 60;
+  const visit = isNew ? { start: now, number: number + 1, count: 1 } : { start, number, count: count + 1 };
+  writeCookie("_ga_visit", [visit.start, visit.number, now, visit.count].join("."), 395);
+
+  const query = new URLSearchParams({
+    v: "2",
+    tid: gaId,
+    cid: visitor,
+    sid: String(visit.start),
+    sct: String(visit.number),
+    seg: visit.count > 1 ? "1" : "0",
+    _s: String(++hits),
+    npa: "1", // not for personalised ads
+    ul: navigator.language.toLowerCase(),
+    sr: `${window.screen.width}x${window.screen.height}`,
+    en: event,
+    dl: page,
+    dr: referrer,
+    _et: String(isNew ? 1 : Math.max(1, now - last) * 1000),
   });
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
-  document.head.append(script);
+  if (isNew) query.set("_ss", "1");
+  if (!savedVisitor) query.set("_fv", "1");
+  void fetch(`https://www.google-analytics.com/g/collect?${query}`, { method: "POST", mode: "no-cors", keepalive: true }).catch(() => {});
 }
 
 /** Meta's first-party cookies: a random visitor number, and the ad click if there was one. */
 function metaCookie(name: "_fbp" | "_fbc", make: () => string | null) {
-  const saved = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]+)`))?.[1];
-  const value = saved ?? make();
-  if (value) document.cookie = `${name}=${value}; path=/; max-age=${90 * 86400}; samesite=lax; secure`;
+  const value = readCookie(name) ?? make();
+  if (value) writeCookie(name, value, 90);
   return value;
 }
 
 function sendToMeta(event: string, page: string, referrer: string) {
   const now = Date.now();
-  const fbp = metaCookie("_fbp", () => `fb.1.${now}.${crypto.getRandomValues(new Uint32Array(1))[0]}`);
+  const fbp = metaCookie("_fbp", () => `fb.1.${now}.${randomNumber()}`);
   const fbc = metaCookie("_fbc", () => {
     const click = new URLSearchParams(landing).get("fbclid");
     return click ? `fb.1.${now}.${click}` : null;
@@ -167,10 +183,10 @@ const names: Record<TrackedEvent, { ga: string; meta: string }> = {
 export function track(event: TrackedEvent) {
   if (getChoice() !== "accepted" || window.location.hostname !== LIVE_HOST) return;
   const first = !started;
-  if (first) start();
+  started = true;
   const page = cleanAddress(first);
   const referrer = cleanReferrer();
-  if (gaId) gtag("event", names[event].ga, { page_location: page, page_referrer: referrer });
+  if (gaId) sendToGoogle(names[event].ga, page, referrer);
   if (metaId) sendToMeta(names[event].meta, page, referrer);
   if (event === "page") previousPage = cleanAddress(false);
 }
