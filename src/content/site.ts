@@ -33,8 +33,19 @@ export const site = {
     linkedin: "",
     youtube: "",
   },
+  /**
+   * Google Analytics Measurement ID ("G-…") and Meta Pixel / Dataset ID (digits). Not secret.
+   * While both are empty there is no cookie banner and nothing is loaded.
+   */
+  tracking: {
+    googleAnalytics: "",
+    metaPixel: "",
+  },
   // TODO: add the registered company name and office address once confirmed.
 } as const;
+
+/** True once Google Analytics or Meta is set up: turns on the cookie banner and its settings link. */
+export const trackingOn = Object.values<string>(site.tracking).some(Boolean);
 
 export type SocialId = keyof typeof site.social;
 

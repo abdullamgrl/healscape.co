@@ -13,7 +13,6 @@ export function HeroPainting() {
         width={760}
         height={1645}
       />
-      {/* eslint-disable-next-line @next/next/no-img-element -- two art-directed crops, already compressed */}
       <img
         src="/images/hero/kerala-desktop.webp"
         alt=""

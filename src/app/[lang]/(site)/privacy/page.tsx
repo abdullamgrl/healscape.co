@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site } from "@/content/site";
+import { site, trackingOn } from "@/content/site";
 import { LegalPage } from "@/components/ui/LegalPage";
 
 export const metadata: Metadata = {
@@ -120,11 +120,29 @@ export default function PrivacyPage() {
         instead.
       </p>
 
-      <h2>10. Cookies and visit statistics</h2>
+      <h2 id="cookies">10. Cookies and visit statistics</h2>
+      {trackingOn ? (
+        <>
+          <p>
+            If you accept cookies, we use <strong>Google Analytics</strong> to understand how the website is used and{" "}
+            <strong>Meta</strong> (Facebook and Instagram) to measure our advertising. They receive the pages you view,
+            whether an enquiry was sent or our WhatsApp link was opened, the advert that brought you here, a random
+            visitor number, and technical information such as your IP address and browser type. We do not send them your
+            name, contact details, messages, medical information or the treatment you selected. They may process this
+            information outside your country under their own privacy policies.
+          </p>
+          <p>
+            If you decline, neither is used. You can change your choice at any time with{" "}
+            <strong>Cookie settings</strong> at the bottom of every page.
+          </p>
+        </>
+      ) : (
+        <p>Our public website does not use cookies or advertising trackers.</p>
+      )}
       <p>
-        Our public website does not use cookies or advertising trackers. We may count visits with Vercel Web
-        Analytics, which works without cookies and gives us totals only, such as the pages viewed and the visitor&rsquo;s
-        country. If you close the language suggestion, your browser remembers that choice; it is not sent to us.
+        We also count visits with Vercel Web Analytics, which works without cookies and gives us totals only, such as
+        the pages viewed and the visitor&rsquo;s country. Your browser remembers your cookie choice and whether you closed
+        the language suggestion.
       </p>
 
       <h2>11. Changes and contact</h2>

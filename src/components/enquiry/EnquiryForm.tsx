@@ -8,6 +8,7 @@ import { saveEnquiry } from "@/app/actions/enquiry";
 import { enquiryTopics, type EnquiryTopic } from "@/content/enquiry";
 import { fmt, type Messages } from "@/i18n/messages";
 import { NOT_SURE, PHONE_RE } from "@/lib/enquiry-schema";
+import { track } from "@/lib/tracking";
 
 type Option = { value: string; label: string };
 
@@ -88,6 +89,7 @@ export function EnquiryForm({
       website: value("website") || undefined,
     }).catch(() => ({ ok: false as const, message: "" }));
 
+    if (result.ok) track("enquiry"); // counts it only: no details from the form are sent
     setStatus(
       result.ok
         ? { kind: "sent", name: value("name"), email: value("email") }

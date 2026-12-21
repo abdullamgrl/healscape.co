@@ -4,6 +4,8 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { SceneDefs } from "@/components/scenery/Scenery";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { VisitCounter } from "@/components/layout/VisitCounter";
+import { CookieConsent } from "@/components/layout/CookieConsent";
+import { trackingOn } from "@/content/site";
 import { getI18n } from "@/i18n/server";
 import { organizationData } from "@/lib/structured-data";
 
@@ -21,6 +23,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
       <SiteFooter />
       <FloatingWhatsApp />
       <VisitCounter />
+      {trackingOn && <CookieConsent t={m.cookies} />}
     </>
   );
 }

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { footerNav, legalNav, site } from "@/content/site";
+import { footerNav, legalNav, site, trackingOn } from "@/content/site";
 import { getI18n } from "@/i18n/server";
 import { whatsappLink } from "@/lib/links";
+import { CookieSettingsButton } from "./CookieConsent";
 import { Logo } from "@/components/ui/Logo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { NightScene } from "@/components/scenery/Scenery";
@@ -81,6 +82,9 @@ export async function SiteFooter() {
                 {item.label}
               </Link>
             ))}
+            {trackingOn && (
+              <CookieSettingsButton label={m.cookies.settings} className={linkClass} />
+            )}
           </nav>
           <div className="flex flex-col gap-1.5 border-t border-[#cfe3da]/15 pb-16 pt-4 text-[13px] text-[#8fb1a4] md:flex-row md:justify-between md:gap-6 lg:pb-0">
             <p className="md:shrink-0">

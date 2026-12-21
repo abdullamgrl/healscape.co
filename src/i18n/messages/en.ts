@@ -87,6 +87,15 @@ export const en = {
     emergency: "Not an emergency service. For urgent medical help, call local emergency services.",
   },
 
+  cookies: {
+    label: "Cookies",
+    text: "We use cookies to understand visits and measure our ads. We never share your medical details with them.",
+    more: "Learn more",
+    accept: "Accept",
+    decline: "Decline",
+    settings: "Cookie settings",
+  },
+
   floatingWhatsApp: "Chat with HealScape on WhatsApp",
 
   specialities: {
