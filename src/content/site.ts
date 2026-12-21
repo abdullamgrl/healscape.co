@@ -39,7 +39,7 @@ export const site = {
    */
   tracking: {
     googleAnalytics: "G-7LK1HP7BHC",
-    metaPixel: "",
+    metaPixel: "1177936284644597",
   },
   // TODO: add the registered company name and office address once confirmed.
 } as const;
