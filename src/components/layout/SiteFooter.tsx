@@ -3,6 +3,7 @@ import { footerNav, legalNav, site } from "@/content/site";
 import { getI18n } from "@/i18n/server";
 import { whatsappLink } from "@/lib/links";
 import { Logo } from "@/components/ui/Logo";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { NightScene } from "@/components/scenery/Scenery";
 
 async function copyrightYear() {
@@ -55,6 +56,7 @@ export async function SiteFooter() {
             >
               {m.common.startEnquiry}
             </Link>
+            <SocialLinks label={t.social} />
           </div>
         </div>
         {/* Phones and tablets leave room for the scene band; links and fine print sit on the water. */}

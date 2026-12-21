@@ -120,7 +120,14 @@ export default function PrivacyPage() {
         instead.
       </p>
 
-      <h2>10. Changes and contact</h2>
+      <h2>10. Cookies and visit statistics</h2>
+      <p>
+        Our public website does not use cookies or advertising trackers. We may count visits with Vercel Web
+        Analytics, which works without cookies and gives us totals only, such as the pages viewed and the visitor&rsquo;s
+        country. If you close the language suggestion, your browser remembers that choice; it is not sent to us.
+      </p>
+
+      <h2>11. Changes and contact</h2>
       <p>
         We may update this policy and will show the date of the latest version above. For questions, email{" "}
         <a href={`mailto:${site.email}`}>{site.email}</a> or see our <Link href="/contact">contact page</Link>.

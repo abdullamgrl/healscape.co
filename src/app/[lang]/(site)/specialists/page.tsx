@@ -6,6 +6,8 @@ import { getI18n } from "@/i18n/server";
 import { ButtonLink } from "@/components/ui/buttons";
 import { WhatsAppCta } from "@/components/ui/WhatsAppCta";
 import { CtaBand, Note, PageHero } from "@/components/ui/blocks";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { specialistsData } from "@/lib/structured-data";
 import { SpecialistCard } from "@/components/specialities/SpecialistCard";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,6 +20,7 @@ export default async function SpecialistsPage() {
   const t = m.pages.specialists;
   return (
     <div className="wrap">
+      <JsonLd data={specialistsData(getSpecialists(m))} />
       <PageHero crumb={t.crumb} badge={t.badge} title={t.title}>
         {t.intro}
       </PageHero>

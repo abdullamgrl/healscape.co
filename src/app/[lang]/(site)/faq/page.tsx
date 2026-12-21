@@ -7,6 +7,8 @@ import { ButtonLink } from "@/components/ui/buttons";
 import { WhatsAppCta } from "@/components/ui/WhatsAppCta";
 import { CtaBand, PageHero } from "@/components/ui/blocks";
 import { FaqList } from "@/components/ui/FaqList";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { faqData } from "@/lib/structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { m } = await getI18n();
@@ -19,6 +21,7 @@ export default async function FaqPage() {
   const faqGroups = getFaqGroups(m, { phone: site.phoneDisplay, email: site.email });
   return (
     <div className="wrap">
+      <JsonLd data={faqData(faqGroups.flatMap((g) => g.faqs))} />
       <PageHero crumb={t.crumb} badge={t.badge} title={t.title}>
         {t.intro}
       </PageHero>

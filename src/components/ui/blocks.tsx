@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Check, ChevronRight } from "lucide-react";
 import { getI18n } from "@/i18n/server";
+import { breadcrumbData } from "@/lib/structured-data";
+import { JsonLd } from "./JsonLd";
 
 /** Bulleted list with check marks, as in the concept's consultation and enquiry sections. */
 export function CheckList({
@@ -33,6 +35,7 @@ export async function Breadcrumb({ items }: { items: Crumb[] }) {
   const all: Crumb[] = [{ label: m.common.home, href: l("/") }, ...items];
   return (
     <nav aria-label={m.common.breadcrumb} className="mb-5 text-sm text-ink-muted">
+      <JsonLd data={breadcrumbData(all)} />
       <ol className="flex flex-wrap items-center gap-1">
         {all.map((item, i) => (
           <li key={item.label} className="flex items-center gap-1">

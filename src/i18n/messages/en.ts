@@ -79,6 +79,7 @@ export const en = {
 
   footer: {
     navLabel: "Footer",
+    social: "Social media",
     tagline: "Right care. Clear plan. Before you travel.",
     basedIn: "Based in:",
     whatsApp: "Phone:",

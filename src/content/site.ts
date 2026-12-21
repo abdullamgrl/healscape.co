@@ -23,8 +23,27 @@ export const site = {
   /** ISO country codes of the main markets (Gulf states). */
   areaServed: ["AE", "SA", "OM", "QA", "KW", "BH"],
   languages: ["English", "Malayalam"],
+  /**
+   * Social media pages: paste the full address (https://…) between the quotes. Empty ones are
+   * hidden; filled ones appear as icons in the footer and in the structured data for Google.
+   */
+  social: {
+    instagram: "",
+    facebook: "",
+    linkedin: "",
+    youtube: "",
+  },
   // TODO: add the registered company name and office address once confirmed.
 } as const;
+
+export type SocialId = keyof typeof site.social;
+
+/** The social pages that have an address. */
+export function socialLinks(): { id: SocialId; href: string }[] {
+  return (Object.entries(site.social) as [SocialId, string][])
+    .filter(([, href]) => href.startsWith("https://"))
+    .map(([id, href]) => ({ id, href }));
+}
 
 export type NavItem = { label: string; href: string };
 

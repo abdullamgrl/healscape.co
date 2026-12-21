@@ -79,6 +79,7 @@ export const ar: Messages = {
 
   footer: {
     navLabel: "روابط الموقع",
+    social: "وسائل التواصل الاجتماعي",
     tagline: "الرعاية المناسبة. خطة واضحة. قبل أن تسافر.",
     basedIn: "مقرّنا:",
     whatsApp: "الهاتف:",
