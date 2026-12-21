@@ -611,7 +611,7 @@ export const en = {
       consultBadge: "Live translation",
       consultTitle: "Talk to the doctor by video call",
       consultText:
-        "Your video consultation is a video call with the specialist, with live speech translation if you need it.",
+        "Speak with our specialist from wherever you are.",
       consultPoints: [
         "After your reports are reviewed, we schedule the call with the specialist and send you the link.",
         "Join from your phone or computer. No special software needed.",
