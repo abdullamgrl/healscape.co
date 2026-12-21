@@ -38,7 +38,7 @@ export const site = {
    * While both are empty there is no cookie banner and nothing is loaded.
    */
   tracking: {
-    googleAnalytics: "G-7LK1HP7BHC",
+    googleAnalytics: "",
     metaPixel: "",
   },
   // TODO: add the registered company name and office address once confirmed.
