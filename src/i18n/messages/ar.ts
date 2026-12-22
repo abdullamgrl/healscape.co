@@ -9,7 +9,7 @@ import type { Messages } from "./en";
  */
 export const ar: Messages = {
   meta: {
-    defaultTitle: "HealScape — تنسيق وإرشاد طبي في كيرالا، الهند",
+    defaultTitle: "HealScape — شركة سياحة علاجية في كيرالا",
     titleTemplate: "%s — HealScape",
     description:
       "HealScape شركة سياحة علاجية تساعد المرضى الدوليين على التخطيط للعلاج والعافية والتعافي في الهند. نرتّب رحلتك كاملة في باقة واحدة: التأشيرة الطبية والرحلات الجوية والإقامة ومواعيد المستشفى.",
@@ -221,7 +221,7 @@ export const ar: Messages = {
   specialists: {
     "prem-ravi-varma": {
       name: "د. بي. كيه. بريم رافي فارما",
-      eyebrow: "استشاري الأورام لدينا",
+      eyebrow: "شريك سريري أول، رئيس الهيئة الاستشارية السريرية",
       role: "آراء طبية أولى واستشارات عن بُعد — الأورام والحالات المعقدة",
       summary: "استشاري علاج الأورام لدينا، متاح لتقديم الرأي الطبي الأول والاستشارات عن بُعد.",
       credentials: [

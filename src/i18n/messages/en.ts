@@ -6,7 +6,7 @@
 export const en = {
   meta: {
     defaultTitle:
-      "HealScape — Medical Navigation & Coordination in Kerala, India",
+      "HealScape — Medical Tourism Company in Kerala",
     titleTemplate: "%s — HealScape",
     description:
       "HealScape is a medical tourism company helping international patients plan treatment, wellness and recovery in India. We arrange your whole trip in one package: medical visa, flights, accommodation and hospital appointments.",
@@ -230,13 +230,13 @@ export const en = {
   specialists: {
     "prem-ravi-varma": {
       name: "Dr. P. K. Prem Ravi Varma",
-      eyebrow: "Our consulting oncologist",
+      eyebrow: "Senior Clinical Partner, Chair of Clinical Advisory",
       role: "First Opinions & Online Consultations — Oncology & Complex Care",
       summary:
         "Our consulting medical oncologist, available for first opinions and online consultations.",
       credentials: [
         "Former Head of Department, Department of Medical Oncology, Cochin Cancer Research Centre, Government Medical College, Ernakulam",
-        "MBBS (Calicut); Clinical Oncology, Royal Cancer Hospital, London",
+        "MBBS (Calicut), Clinical Oncology - Royal Cancer Hospital, London",
         "Master's in Acute & Molecular Oncology (Liverpool & Madrid)",
         "Member of ESMO (European Society for Medical Oncology) and ASCO (American Society of Clinical Oncology)",
       ],
@@ -713,7 +713,7 @@ export const en = {
         },
         {
           title: "Easy Access",
-          text: "Flights from around the World to Kerala, and Calm Coastal and Backwater surroundings for Recovery",
+          text: "Flights from around the World to Kerala and Calm Coastal and Backwater surroundings for Recovery.",
         },
       ],
     },
