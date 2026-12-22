@@ -30,9 +30,9 @@ export const site = {
    * hidden; filled ones appear as icons in the footer and in the structured data for Google.
    */
   social: {
-    instagram: "",
-    facebook: "",
-    linkedin: "",
+    instagram: "https://www.instagram.com/heal.scape.co",
+    facebook: "https://www.facebook.com/healscape.kerala",
+    linkedin: "https://www.linkedin.com/company/healscape/",
     youtube: "",
   },
   /**

@@ -84,7 +84,8 @@ export const en = {
     basedIn: "Based in:",
     whatsApp: "Phone:",
     rights: "HealScape. All rights reserved.",
-    emergency: "Not an emergency service. For urgent medical help, call local emergency services.",
+    emergency:
+      "Not an emergency service. For urgent medical help, call local emergency services.",
   },
 
   cookies: {
@@ -230,14 +231,14 @@ export const en = {
     "prem-ravi-varma": {
       name: "Dr. P. K. Prem Ravi Varma",
       eyebrow: "Our consulting oncologist",
-      role: "First opinions & online consultations — oncology & complex care",
+      role: "First opinions & online consultations — Oncology & Complex Care",
       summary:
         "Our consulting medical oncologist, available for first opinions and online consultations.",
       credentials: [
         "Former Head of Department, Department of Medical Oncology, Cochin Cancer Research Centre, Government Medical College, Ernakulam",
         "MBBS (Calicut); Clinical Oncology, Royal Cancer Hospital, London",
         "Master's in Acute & Molecular Oncology (Liverpool & Madrid)",
-        "30+ years' clinical experience • Member, ESMO & ASCO",
+        "Member of ESMO (European Society for Medical Oncology) and ASCO (American Society of Clinical Oncology)",
       ],
       photoAlt: "Portrait of Dr. P. K. Prem Ravi Varma",
     },
@@ -588,7 +589,8 @@ export const en = {
       listJoin: ", ",
       missingSuffix: ".",
       badEmail: "Please check your email address.",
-      badPhone: "Please check your mobile/WhatsApp number, including the country code.",
+      badPhone:
+        "Please check your mobile/WhatsApp number, including the country code.",
       needConsent: "Please tick the consent box to continue.",
       failed: "We couldn't send your enquiry just now.",
       retry: "Please try again, or email us at {email}.",
@@ -620,8 +622,7 @@ export const en = {
       fullJourney: "See the full 9-step patient journey",
       consultBadge: "Live translation",
       consultTitle: "Talk to the doctor by video call",
-      consultText:
-        "Speak with our specialist from wherever you are.",
+      consultText: "Speak with our specialist from wherever you are.",
       consultPoints: [
         "After your reports are reviewed, we schedule the call with the specialist and send you the link.",
         "Join from your phone or computer. No special software needed.",
