@@ -712,8 +712,8 @@ export const en = {
           text: "A deep, highly trained nursing workforce known around the world.",
         },
         {
-          title: "Calm Recovery, Easy Access",
-          text: "Coastal and backwater surroundings for recovery, and direct flights from the Gulf.",
+          title: "Easy Access",
+          text: "Flights from around the World to Kerala, and Calm Coastal and Backwater surroundings for Recovery",
         },
       ],
     },
