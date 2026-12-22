@@ -20,7 +20,7 @@ export function shareMetadata(
     description,
     url: localePath(locale, path),
     locale: localeInfo[locale].ogLocale,
-    images: [{ url: `/images/share-${locale}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: m.meta.ogImageAlt }],
+    images: [{ url: `/images/share-${locale}-2.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: m.meta.ogImageAlt }],
   };
 }
 

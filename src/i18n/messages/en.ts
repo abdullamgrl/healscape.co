@@ -9,12 +9,12 @@ export const en = {
       "HealScape — Medical Navigation & Coordination in Kerala, India",
     titleTemplate: "%s — HealScape",
     description:
-      "HealScape helps international patients plan treatment and Ayurveda wellness in Kerala, India: specialist review, video consultation and one complete package covering hospital, medical visa, travel and accommodation.",
-    ogTitle: "HealScape — Right Care. Clear Plan. Before You Travel.",
+      "HealScape is a medical tourism company helping international patients plan treatment, wellness and recovery in India. We arrange your whole trip in one package: medical visa, flights, accommodation and hospital appointments.",
+    ogTitle: "HealScape — Your Healing Escape, Planned Before You Travel.",
     ogDescription:
-      "Medical navigation and coordination for international patients in Kerala, India. Share your reports, review specialist options and get a preliminary cost estimate.",
+      "HealScape is a medical tourism company helping international patients plan treatment, wellness and recovery in India. We arrange your whole trip in one package: medical visa, flights, accommodation and hospital appointments.",
     ogImageAlt:
-      "HealScape: Right Care. Clear Plan. Before You Travel. Medical navigation and coordination in Kerala, India.",
+      "HealScape: Your Healing Escape, Planned Before You Travel. Medical and wellness tourism in Kerala, India.",
   },
 
   site: {
@@ -80,7 +80,7 @@ export const en = {
   footer: {
     navLabel: "Footer",
     social: "Social media",
-    tagline: "Right care. Clear plan. Before you travel.",
+    tagline: "Your healing escape, planned before you travel.",
     basedIn: "Based in:",
     whatsApp: "Phone:",
     rights: "HealScape. All rights reserved.",
@@ -604,9 +604,9 @@ export const en = {
 
   pages: {
     home: {
-      badge: "Kerala, India • Modern Hospitals & Ayurveda",
-      titleLines: ["Right Care.", "Clear Plan.", "Before You Travel."],
-      lede: "Share your reports, review specialist options and receive a preliminary cost estimate before you decide. Then we take care of everything else: medical visa, travel and accommodation, in one complete package.",
+      badge: "Medical & Wellness Tourism • Kerala, India",
+      titleLines: ["Your Healing Escape,", "Planned Before You Travel."],
+      lede: "HealScape is a medical tourism company helping international patients plan treatment, wellness and recovery in India. We arrange your whole trip in one package: medical visa, flights, accommodation and hospital appointments.",
       howItWorks: "How It Works",
       /** Heading over the river of steps; the second part is set in italics. */
       journeyTitle: ["Your journey, as calm as ", "the backwaters"],

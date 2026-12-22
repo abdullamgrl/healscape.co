@@ -39,11 +39,11 @@ export default async function HomePage() {
       >
         <HeroPainting />
         <div className="wrap relative pb-[calc(72vw+1.5rem)] pt-[calc(var(--header-h)+1.75rem)] md:pb-[calc(36vw+2rem)] md:pt-[calc(var(--header-h)+3rem)] lg:pb-0">
-          <div className="max-w-[720px]">
+          <div className="max-w-[800px]">
             <p className="mb-4 text-[clamp(10px,2.75vw,14px)] font-semibold text-forest ltr:uppercase ltr:tracking-[0.12em] rtl:text-[14px]">
               {t.badge}
             </p>
-            <h1 id="hero-heading" className="h1 mb-[18px] max-md:text-[clamp(27px,8.6vw,46px)] lg:text-[62px]">
+            <h1 id="hero-heading" className="h1 mb-[18px] max-md:text-[clamp(23px,7.3vw,46px)] lg:text-[62px]">
               {t.titleLines.slice(0, -1).join(" ")}
               <br />
               <span className="text-emerald-text ltr:italic">

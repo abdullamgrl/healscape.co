@@ -8,9 +8,9 @@ import type { Messages } from "@/i18n/messages";
 export const site = {
   name: "HealScape",
   url: "https://healscape.co",
-  tagline: "Right Care. Clear Plan. Before You Travel.",
+  tagline: "Your Healing Escape, Planned Before You Travel.",
   description:
-    "HealScape helps international patients plan treatment and Ayurveda wellness in Kerala, India: specialist review, video consultation and one complete package covering hospital, medical visa, travel and accommodation.",
+    "HealScape is a medical tourism company helping international patients plan treatment, wellness and recovery in India. We arrange your whole trip in one package: medical visa, flights, accommodation and hospital appointments.",
   email: "care@healscape.co",
   phoneDisplay: "+91 75919 55666",
   phoneE164: "+917591955666",
