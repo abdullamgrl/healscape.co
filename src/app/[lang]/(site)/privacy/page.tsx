@@ -133,7 +133,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             If you decline, neither is used. You can change your choice at any time with{" "}
-            <strong>Cookie settings</strong> at the bottom of every page.
+            <strong>Cookie Settings</strong> at the bottom of every page.
           </p>
         </>
       ) : (

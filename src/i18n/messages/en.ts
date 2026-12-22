@@ -91,10 +91,10 @@ export const en = {
   cookies: {
     label: "Cookies",
     text: "We use cookies to understand visits and measure our ads. We never share your medical details with them.",
-    more: "Learn more",
+    more: "Learn More",
     accept: "Accept",
     decline: "Decline",
-    settings: "Cookie settings",
+    settings: "Cookie Settings",
   },
 
   floatingWhatsApp: "Chat with HealScape on WhatsApp",
@@ -102,7 +102,7 @@ export const en = {
   specialities: {
     "cancer-care": {
       name: "Cancer Care",
-      covers: "Medical, surgical & radiation oncology",
+      covers: "Medical, Surgical & Radiation Oncology",
       description:
         "Second opinions and treatment planning for adult cancers, coordinated with oncology teams at accredited hospitals in Kerala.",
       coordinated: [
@@ -121,7 +121,7 @@ export const en = {
     },
     heart: {
       name: "Heart & Vascular",
-      covers: "Cardiology, cardiac surgery & interventions",
+      covers: "Cardiology, Cardiac Surgery & Interventions",
       description:
         "Assessment and treatment planning for heart and blood-vessel conditions, from diagnostic tests to complex cardiac surgery.",
       coordinated: [
@@ -140,7 +140,7 @@ export const en = {
     },
     orthopaedics: {
       name: "Bone, Joint & Spine",
-      covers: "Orthopaedics, joint replacement & spine",
+      covers: "Orthopaedics, Joint Replacement & Spine",
       description:
         "Planning for joint, bone and spine problems, including replacement surgery and recovery support during your stay.",
       coordinated: [
@@ -157,7 +157,7 @@ export const en = {
     },
     neuro: {
       name: "Brain & Nervous System",
-      covers: "Neurology & neurosurgery",
+      covers: "Neurology & Neurosurgery",
       description:
         "Specialist review for conditions of the brain, spine and nerves, from diagnosis through to surgery and rehabilitation.",
       coordinated: [
@@ -174,7 +174,7 @@ export const en = {
     },
     "kidney-liver-digestive": {
       name: "Kidney, Liver & Digestive",
-      covers: "Nephrology, urology & gastroenterology",
+      covers: "Nephrology, Urology & Gastroenterology",
       description:
         "Care planning for kidney, urinary, liver and digestive conditions, including procedures and dialysis arrangements during your visit.",
       coordinated: [
@@ -192,7 +192,7 @@ export const en = {
     },
     "womens-health": {
       name: "Women's Health & Fertility",
-      covers: "Gynaecology, fertility & IVF",
+      covers: "Gynaecology, Fertility & IVF",
       description:
         "Gynaecology and fertility care planning. Eligibility for some fertility treatments depends on Indian regulations, and we'll confirm what applies to you.",
       coordinated: [
@@ -209,7 +209,7 @@ export const en = {
     },
     "wellness-ayurveda": {
       name: "Wellness & Ayurveda",
-      covers: "Ayurveda, Panchakarma & rejuvenation",
+      covers: "Ayurveda, Panchakarma & Rejuvenation",
       description:
         "Kerala is known worldwide as the home of Ayurveda. We coordinate traditional Ayurveda and wellness programmes at centres run by qualified Ayurveda doctors, including centres classified by Kerala Tourism. Ayurveda complements medical care; it does not replace treatment for serious conditions. International guests can travel on India's e-Ayush visa.",
       coordinated: [
@@ -231,7 +231,7 @@ export const en = {
     "prem-ravi-varma": {
       name: "Dr. P. K. Prem Ravi Varma",
       eyebrow: "Our consulting oncologist",
-      role: "First opinions & online consultations — Oncology & Complex Care",
+      role: "First Opinions & Online Consultations — Oncology & Complex Care",
       summary:
         "Our consulting medical oncologist, available for first opinions and online consultations.",
       credentials: [
@@ -246,7 +246,7 @@ export const en = {
 
   specialistCard: {
     requestConsultation: "Request a Pre-Travel Consultation",
-    viewProfile: "View profile",
+    viewProfile: "View Profile",
   },
 
   journey: {
@@ -383,10 +383,10 @@ export const en = {
 
   faqGroups: {
     about: "About HealScape",
-    reports: "Reports & review",
+    reports: "Reports & Review",
     consultations: "Consultations",
-    fees: "Fees & costs",
-    travel: "Travel, family & privacy",
+    fees: "Fees & Costs",
+    travel: "Travel, Family & Privacy",
   },
 
   /** `links` are the labels of each FAQ's links, in the order set in content/faqs.ts. */
@@ -413,7 +413,7 @@ export const en = {
       question: "My condition isn't listed. Can you still help?",
       answer:
         "Ask us anyway. Our speciality pages show examples, not every condition. We'll tell you honestly whether we can coordinate care for your case. Organ transplants are not currently offered.",
-      links: ["See specialities"],
+      links: ["See Specialities"],
     },
     ayurveda: {
       question: "Do you coordinate Ayurveda and wellness programmes?",
@@ -426,7 +426,7 @@ export const en = {
         "What medical records should I share, and how long does a review take?",
       answer:
         "Doctor summaries, lab results, biopsy reports, ECGs and imaging reports, plus CD/DICOM files where available. Once we have complete records, an initial review and proposal usually takes {reviewTime}, depending on case complexity and specialist availability.",
-      links: ["What to prepare"],
+      links: ["What to Prepare"],
     },
     "which-hospital": {
       question: "Which doctor and hospital will I be matched with?",
@@ -477,23 +477,23 @@ export const en = {
   fees: {
     policies: [
       {
-        area: "Coordination fees",
+        area: "Coordination Fees",
         how: "Explained to you in advance, before you commit to anything.",
       },
       {
-        area: "Consultation fees",
+        area: "Consultation Fees",
         how: "Shared with you before you book a video consultation.",
       },
       {
-        area: "Package quote",
+        area: "Package Quote",
         how: "One quote for visa assistance, flights, transfers, accommodation and coordination, alongside the hospital's preliminary treatment estimate.",
       },
       {
-        area: "Treatment costs",
+        area: "Treatment Costs",
         how: "Given as a preliminary estimate. The treating hospital confirms the final cost after examining you in person.",
       },
       {
-        area: "Medical records",
+        area: "Medical Records",
         how: "Kept confidential and shared only with the specialists and hospitals involved in your case, with your consent.",
       },
       {
@@ -501,7 +501,7 @@ export const en = {
         how: "You're told before AI translation is used. We recommend a human interpreter for consent and major decisions.",
       },
       {
-        area: "Clinical decisions",
+        area: "Clinical Decisions",
         how: "Made only by qualified specialists and hospitals, never by HealScape.",
       },
       {
@@ -513,7 +513,7 @@ export const en = {
         how: "Out of scope. Please contact your local emergency services.",
       },
       {
-        area: "Pressure to travel",
+        area: "Pressure to Travel",
         how: "None. You can stop at any point before travel.",
       },
     ],
@@ -538,13 +538,13 @@ export const en = {
   enquiry: {
     /** Same order as enquiryTopics in content/enquiry.ts (those English values are what gets saved). */
     topics: [
-      "Treatment planning",
-      "Request a video consultation",
-      "Pre-travel consultation with Dr. Varma",
-      "Hospital & specialist options",
-      "Complete package quote",
-      "Travel, visa & stay support",
-      "Something else",
+      "Treatment Planning",
+      "Request a Video Consultation",
+      "Pre-Travel Consultation with Dr. Varma",
+      "Hospital & Specialist Options",
+      "Complete Package Quote",
+      "Travel, Visa & Stay Support",
+      "Something Else",
     ],
     section: {
       title: "Start Your Enquiry",
@@ -614,12 +614,12 @@ export const en = {
       journeyTitle: ["Your Journey, as Calm as ", "the Backwaters"],
       trustLabel: "Why patients choose HealScape",
       trust: [
-        "JCI & NABH accredited hospitals",
-        "Video consultations with specialists",
+        "JCI & NABH Accredited Hospitals",
+        "Video Consultations with Specialists",
         "One package: Visa, Stay & Treatment",
-        "No obligation to travel",
+        "No Obligation to Travel",
       ],
-      fullJourney: "See the full 9-step patient journey",
+      fullJourney: "See the Full 9-Step Patient Journey",
       consultBadge: "Live translation",
       consultTitle: "Talk to the Doctor by Video Call",
       consultText: "Speak with our specialist from wherever you are.",
@@ -647,13 +647,13 @@ export const en = {
       hospitalTitle: "Hospital & Specialist Coordination",
       hospitalText:
         "We match your case to suitable JCI- and NABH-accredited hospitals and specialists in Kerala, and arrange multidisciplinary opinions where needed.",
-      hospitalLink: "Ask about hospital options",
+      hospitalLink: "Ask About Hospital Options",
       travelTitle: "Visa, Travel & Accommodation",
       travelText:
         "Part of one complete package: medical visa assistance, flights, airport transfers and accommodation near your hospital, for you and your family.",
-      travelLink: "See what's included",
+      travelLink: "See What's Included",
       faqTitle: "Frequently Asked Questions",
-      allQuestions: "All questions",
+      allQuestions: "All Questions",
     },
     package: {
       badge: "One complete package",
@@ -697,7 +697,7 @@ export const en = {
       ],
       bannerAlt:
         "Illustration: a hospital’s heartbeat line flows into a river and ends in a brass uruli of floating flowers.",
-      more: "More about Kerala",
+      more: "More About Kerala",
       ayurvedaTitle: "The Home of Ayurveda",
       ayurvedaText:
         "Kerala is known worldwide for authentic Ayurveda and wellness, with healing traditions passed down for centuries and Ayurveda centres classified by Kerala Tourism.",
