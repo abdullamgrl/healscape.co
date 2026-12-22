@@ -1,5 +1,6 @@
 import type { Messages } from "@/i18n/messages";
 import { fmt } from "@/i18n/messages";
+import { feesPageShown } from "./site";
 
 type FaqId = keyof Messages["faqs"];
 type GroupId = keyof Messages["faqGroups"];
@@ -46,7 +47,9 @@ function getFaq(m: Messages, id: FaqId, contact: { phone: string; email: string 
     id,
     question: f.question,
     answer: fmt(f.answer, { reviewTime: m.site.reviewTime, ...contact }),
-    links: hrefs?.map((href, i) => ({ href, label: f.links[i] ?? "" })),
+    links: hrefs
+      ?.map((href, i) => ({ href, label: f.links[i] ?? "" }))
+      .filter(({ href }) => feesPageShown || href !== "/fees"),
   };
 }
 

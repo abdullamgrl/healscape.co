@@ -58,6 +58,12 @@ export function socialLinks(): { id: SocialId; href: string }[] {
     .map(([id, href]) => ({ id, href }));
 }
 
+/**
+ * The Fees page is hidden until hospitals and doctors are onboarded. Set this to true to bring back
+ * its links (menu and FAQ answers), its sitemap entry and its place in search engines.
+ */
+export const feesPageShown: boolean = false;
+
 export type NavItem = { label: string; href: string };
 
 export function mainNav(m: Messages): NavItem[] {
@@ -65,7 +71,7 @@ export function mainNav(m: Messages): NavItem[] {
     { label: m.nav.patientJourney, href: "/patient-journey" },
     { label: m.nav.specialists, href: "/specialists" },
     { label: m.nav.whyKerala, href: "/why-kerala" },
-    { label: m.nav.fees, href: "/fees" },
+    ...(feesPageShown ? [{ label: m.nav.fees, href: "/fees" }] : []),
     { label: m.nav.faq, href: "/faq" },
   ];
 }

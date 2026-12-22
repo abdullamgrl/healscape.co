@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { feesPageShown, site } from "@/content/site";
 import { isPublic, localePath, locales } from "@/i18n/config";
 
 const pages: { path: string; priority: number; englishOnly?: boolean }[] = [
@@ -8,7 +8,7 @@ const pages: { path: string; priority: number; englishOnly?: boolean }[] = [
   { path: "/specialities", priority: 0.9 },
   { path: "/specialists", priority: 0.8 },
   { path: "/why-kerala", priority: 0.8 },
-  { path: "/fees", priority: 0.8 },
+  ...(feesPageShown ? [{ path: "/fees", priority: 0.8 }] : []),
   { path: "/faq", priority: 0.7 },
   { path: "/enquiry", priority: 0.7 },
   { path: "/contact", priority: 0.6 },

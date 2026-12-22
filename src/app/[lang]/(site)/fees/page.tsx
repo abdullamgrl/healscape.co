@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Check, X } from "lucide-react";
+import { feesPageShown } from "@/content/site";
 import { pageMetadata } from "@/i18n/metadata";
 import { getI18n } from "@/i18n/server";
 import { ButtonLink } from "@/components/ui/buttons";
@@ -8,7 +9,10 @@ import { CtaBand, PageHero } from "@/components/ui/blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { m } = await getI18n();
-  return pageMetadata("/fees", m.pages.fees.metaTitle, m.pages.fees.metaDescription);
+  return {
+    ...(await pageMetadata("/fees", m.pages.fees.metaTitle, m.pages.fees.metaDescription)),
+    ...(feesPageShown ? {} : { robots: { index: false, follow: true } }),
+  };
 }
 
 export default async function FeesPage() {
