@@ -29,7 +29,7 @@ export async function SpecialistCard({
         className="h-[136px] w-[112px] rounded-[10px] border border-line bg-strip object-cover object-top sm:h-[146px] sm:w-[120px]"
       />
       <div>
-        <div className="eyebrow mb-1">{specialist.eyebrow}</div>
+        <div className="eyebrow mb-1.5 text-[14px] leading-snug whitespace-pre-line">{specialist.eyebrow}</div>
         <h3 className="mb-0.5 text-[17px] font-bold text-forest">{specialist.name}</h3>
         <div className="mb-2.5 text-sm text-ink-muted">{specialist.role}</div>
         <ul className="mb-3.5 grid gap-[5px] text-sm text-ink-2">

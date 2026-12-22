@@ -230,7 +230,7 @@ export const en = {
   specialists: {
     "prem-ravi-varma": {
       name: "Dr. P. K. Prem Ravi Varma",
-      eyebrow: "Senior Clinical Partner, Chair of Clinical Advisory",
+      eyebrow: "Senior Clinical Partner\nChair of Clinical Advisory",
       role: "First Opinions & Online Consultations — Oncology & Complex Care",
       summary:
         "Our consulting medical oncologist, available for first opinions and online consultations.",
