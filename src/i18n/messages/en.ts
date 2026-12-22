@@ -62,7 +62,7 @@ export const en = {
   header: {
     primaryNav: "Primary",
     specialities: "Specialities",
-    viewAllSpecialities: "View all specialities",
+    viewAllSpecialities: "View All Specialities",
     coordinatedWith: "Coordinated with accredited hospitals in Kerala",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -245,7 +245,7 @@ export const en = {
   },
 
   specialistCard: {
-    requestConsultation: "Request a pre-travel consultation",
+    requestConsultation: "Request a Pre-Travel Consultation",
     viewProfile: "View profile",
   },
 
@@ -253,68 +253,68 @@ export const en = {
     phases: {
       "phase-1": {
         label: "Phase 1",
-        title: "Share your case",
+        title: "Share Your Case",
         summary: "Before you decide anything",
         stepRange: "Steps 01–03",
       },
       "phase-2": {
         label: "Phase 2",
-        title: "Get a clear plan",
+        title: "Get a Clear Plan",
         summary: "Options and costs, explained",
         stepRange: "Steps 04–06",
       },
       "phase-3": {
         label: "Phase 3",
-        title: "Travel & treatment",
+        title: "Travel & Treatment",
         summary: "Only if you choose to go ahead",
         stepRange: "Steps 07–09",
       },
     },
     steps: {
       "01": {
-        title: "Send your enquiry",
+        title: "Send Your Enquiry",
         chip: "",
         text: "Fill in the enquiry form, email us or send a WhatsApp message. Tell us about the condition, and what you're looking for.",
         you: "Share your contact details, and a short summary of your situation.",
         us: "Reply, explain how we work and tell you exactly which reports we need.",
       },
       "02": {
-        title: "Send your medical reports",
+        title: "Send Your Medical Reports",
         chip: "",
         text: "Send what you have: doctor's summaries, lab results, biopsy reports, ECGs and imaging reports, plus CD/DICOM scan files where available.",
         you: "Send reports by WhatsApp or email.",
         us: "Confirm what we've received and let you know if anything important is missing.",
       },
       "03": {
-        title: "Specialist review",
+        title: "Specialist Review",
         chip: "Usually {reviewTime}",
         text: "Once your records are complete, we match your case to the right specialist in Kerala, who reviews your reports.",
         you: "Wait for the review, and answer any follow-up questions.",
         us: "Coordinate the review and keep you updated.",
       },
       "04": {
-        title: "Video consultation with the specialist",
+        title: "Video Consultation with the Specialist",
         chip: "Live translation • fee shared first",
         text: "Speak with the specialist by video call, with live speech translation if you need it. Any fee is shared with you before you book.",
         you: "Choose whether you want a consultation, join from your phone or computer, and ask your questions.",
         us: "Book the time, join the call to help it go smoothly, and send you a written summary afterwards.",
       },
       "05": {
-        title: "Treatment plan & package quote",
+        title: "Treatment Plan & Package Quote",
         chip: "",
         text: "You receive the suggested treatment, hospital options, expected length of stay and one package quote: the hospital's preliminary estimate plus visa, travel and accommodation.",
         you: "Review the plan, ideally with your own doctor at home.",
         us: "Explain the plan in plain language and answer your questions.",
       },
       "06": {
-        title: "Your decision",
+        title: "Your Decision",
         chip: "No obligation",
         text: "Take the time you need. Compare options, ask questions, or stop here. You only travel if and when you decide to.",
         you: "Decide whether to go ahead, and when.",
         us: "Put no pressure on you, and help you plan dates if you go ahead.",
       },
       "07": {
-        title: "Visa, travel & accommodation",
+        title: "Visa, Travel & Accommodation",
         chip: "All in your package",
         text: "We handle the arrangements: medical visa assistance for you and your attendants, flights, airport pickup and accommodation near your hospital. Visa decisions are made by the Indian authorities.",
         you: "Share your passport details and pack your reports.",
@@ -328,7 +328,7 @@ export const en = {
         us: "Manage your package on the ground, help with communication and keep your family informed.",
       },
       "09": {
-        title: "Going home & follow-up",
+        title: "Going Home & Follow-Up",
         chip: "",
         text: "Before you leave, we make sure you have your discharge summary and reports, and that follow-up arrangements with your treating team are clear.",
         you: "Travel home with your records and follow your doctor's advice.",
@@ -355,27 +355,27 @@ export const en = {
     },
     prepare: {
       passport: {
-        title: "Valid passport",
+        title: "Valid Passport",
         text: "Check your passport's expiry date early. We'll need passport details for you and anyone travelling with you to prepare visa applications.",
       },
       reports: {
-        title: "Recent medical reports",
+        title: "Recent Medical Reports",
         text: "Doctor's summaries, lab results and biopsy reports. Recent reports help the specialist give a more accurate opinion.",
       },
       scan: {
-        title: "Scans & imaging files",
+        title: "Scans & Imaging Files",
         text: "MRI, CT and PET scans on CD or as DICOM files, not just the written report, where available.",
       },
       pill: {
-        title: "Current medications",
+        title: "Current Medications",
         text: "A list of every medicine you take, with doses. Bring enough supply for your whole stay.",
       },
       history: {
-        title: "Treatment history",
+        title: "Treatment History",
         text: "Any past surgeries, treatments and allergies, with dates if you have them.",
       },
       companion: {
-        title: "A companion",
+        title: "A Companion",
         text: "We recommend travelling with a family member or friend. Their visa, travel and stay can be included in your package.",
       },
     },
@@ -401,7 +401,7 @@ export const en = {
       question: "How do I start, and do I have to travel?",
       answer:
         "Message us on WhatsApp ({phone}), email {email} or use the enquiry form. We'll reply with next steps and tell you which reports to send. After a specialist review, you can have a video consultation with the specialist and receive a preliminary cost estimate. There is no obligation to travel.",
-      links: ["Start your enquiry"],
+      links: ["Start Your Enquiry"],
     },
     emergencies: {
       question: "Can HealScape help in a medical emergency?",
@@ -445,13 +445,13 @@ export const en = {
         "Are online consultations free, and are cost estimates guaranteed?",
       answer:
         "Online specialist consultations depend on availability and carry a fee, which we share before you book. Our coordination fees are explained in advance. Cost estimates are preliminary; the treating hospital confirms the final cost after an in-person examination.",
-      links: ["Fees & transparency"],
+      links: ["Fees & Transparency"],
     },
     package: {
       question: "What does the HealScape package include?",
       answer:
         "One package covers specialist review and video consultation, hospital and treatment coordination, medical visa assistance for you and your attendants, flights and airport transfers, accommodation near your hospital for you and your family, and a coordinator throughout your stay. Ayurveda recovery programmes can be added. Your package quote includes the treating hospital's preliminary estimate, and the hospital confirms final treatment costs after examining you. Visa decisions are made by the Indian authorities.",
-      links: ["Fees & transparency"],
+      links: ["Fees & Transparency"],
     },
     "travel-support": {
       question: "What travel, family and data-privacy support is available?",
@@ -547,7 +547,7 @@ export const en = {
       "Something else",
     ],
     section: {
-      title: "Start your enquiry",
+      title: "Start Your Enquiry",
       intro:
         "Tell us a little about your concerns. We'll reply with next steps and let you know which reports to send.",
       points: [
@@ -559,23 +559,23 @@ export const en = {
       phone: "Phone:",
     },
     form: {
-      name: "Full name",
-      country: "Country of residence",
-      email: "Email address",
+      name: "Full Name",
+      country: "Country of Residence",
+      email: "Email Address",
       phone: "Mobile/WhatsApp Number",
       optional: "(optional)",
       phonePlaceholder: "e.g. +968 9123 4567",
       topic: "I'm enquiring about",
       speciality: "Speciality",
       notSure: "Not sure yet",
-      message: "Brief description",
+      message: "Brief Description",
       messagePlaceholder:
         "e.g. Diagnosis so far, treatment you're considering, preferred travel dates",
       consentBefore:
         "I agree that HealScape may use these details, and any medical reports I send, to coordinate my enquiry, as described in the",
       consentLink: "Privacy Policy",
       consentAfter: ".",
-      send: "Send enquiry",
+      send: "Send Enquiry",
       sending: "Sending…",
       footer:
         "We'll email you a confirmation. You can reply to it with your medical reports.",
@@ -600,7 +600,7 @@ export const en = {
         "A coordinator will reply with next steps, usually within {reviewTime}.",
       thanksReports:
         "If you have medical reports, you can reply to that email and attach them. Can't see it? Please check your spam folder.",
-      sendAnother: "Send another enquiry",
+      sendAnother: "Send Another Enquiry",
     },
   },
 
@@ -611,7 +611,7 @@ export const en = {
       lede: "HealScape is a medical tourism company helping international patients plan treatment, wellness and recovery in India. We arrange your whole trip in one package: medical visa, flights, accommodation and hospital appointments.",
       howItWorks: "How It Works",
       /** Heading over the river of steps; the second part is set in italics. */
-      journeyTitle: ["Your journey, as calm as ", "the backwaters"],
+      journeyTitle: ["Your Journey, as Calm as ", "the Backwaters"],
       trustLabel: "Why patients choose HealScape",
       trust: [
         "JCI & NABH accredited hospitals",
@@ -621,7 +621,7 @@ export const en = {
       ],
       fullJourney: "See the full 9-step patient journey",
       consultBadge: "Live translation",
-      consultTitle: "Talk to the doctor by video call",
+      consultTitle: "Talk to the Doctor by Video Call",
       consultText: "Speak with our specialist from wherever you are.",
       consultPoints: [
         "After your reports are reviewed, we schedule the call with the specialist and send you the link.",
@@ -629,7 +629,7 @@ export const en = {
         "A HealScape coordinator joins every call to help the conversation go smoothly.",
         "You receive a written summary of the key points afterwards, to check and keep.",
       ],
-      requestConsultation: "Request a video consultation",
+      requestConsultation: "Request a Video Consultation",
       consultNote:
         "Translation is automatic and can make mistakes. For important decisions, such as consent to treatment, we recommend a professional interpreter and can help arrange one.",
       demoLive: "Live translation on",
@@ -639,11 +639,11 @@ export const en = {
       demoDoctor: "Doctor · speaking English",
       demoDoctorSays: "“How long have you had this pain?”",
       demoExample: "Example conversation",
-      specTitle: "Specialities and wellness we coordinate",
+      specTitle: "Specialities and Wellness We Coordinate",
       specText:
         "Six major medical specialities, plus Kerala’s world-renowned Ayurveda and wellness.",
-      viewAllSpecialities: "View all specialities",
-      helpTitle: "How we help",
+      viewAllSpecialities: "View All Specialities",
+      helpTitle: "How We Help",
       hospitalTitle: "Hospital & Specialist Coordination",
       hospitalText:
         "We match your case to suitable JCI- and NABH-accredited hospitals and specialists in Kerala, and arrange multidisciplinary opinions where needed.",
@@ -657,24 +657,24 @@ export const en = {
     },
     package: {
       badge: "One complete package",
-      title: "Treatment, visa, travel and stay, all arranged by one team",
+      title: "Treatment, Visa, Travel and Stay, All Arranged by One Team",
       text: "You get one plan, one package quote and one coordinator, from your first message until you’re back home.",
-      cta: "Get your package quote",
+      cta: "Get Your Package Quote",
       items: [
         {
-          title: "Specialist review & consultation",
+          title: "Specialist Review & Consultation",
           text: "Your reports reviewed by a specialist, and a video consultation.",
         },
         {
-          title: "Hospital & treatment coordination",
+          title: "Hospital & Treatment Coordination",
           text: "Hospital choice, admission and appointments arranged for you.",
         },
         {
-          title: "Medical visa assistance",
+          title: "Medical Visa Assistance",
           text: "Help with your e-Medical or e-Ayush visa application, for you and your attendants.",
         },
         {
-          title: "Flights & airport transfers",
+          title: "Flights & Airport Transfers",
           text: "Flight bookings, plus pickup and drop at Kochi airport.",
         },
         {
@@ -682,7 +682,7 @@ export const en = {
           text: "Hotels, serviced apartments or recovery stays near your hospital, for you and your family.",
         },
         {
-          title: "On-ground support",
+          title: "On-Ground Support",
           text: "A coordinator throughout your stay, plus optional Ayurveda recovery programmes.",
         },
       ],
@@ -692,27 +692,27 @@ export const en = {
       title: "Why Kerala",
       /** The second part is set in italics. */
       careTitle: [
-        "Where modern medicine meets Kerala’s ",
-        "healing traditions",
+        "Where Modern Medicine Meets Kerala’s ",
+        "Healing Traditions",
       ],
       bannerAlt:
         "Illustration: a hospital’s heartbeat line flows into a river and ends in a brass uruli of floating flowers.",
       more: "More about Kerala",
-      ayurvedaTitle: "The home of Ayurveda",
+      ayurvedaTitle: "The Home of Ayurveda",
       ayurvedaText:
         "Kerala is known worldwide for authentic Ayurveda and wellness, with healing traditions passed down for centuries and Ayurveda centres classified by Kerala Tourism.",
       ayurvedaLink: "Explore Wellness & Ayurveda",
       cards: [
         {
-          title: "Accredited hospitals",
+          title: "Accredited Hospitals",
           text: "JCI- and NABH-accredited hospitals with experienced specialists.",
         },
         {
-          title: "Skilled nursing",
+          title: "Skilled Nursing",
           text: "A deep, highly trained nursing workforce known around the world.",
         },
         {
-          title: "Calm recovery, easy access",
+          title: "Calm Recovery, Easy Access",
           text: "Coastal and backwater surroundings for recovery, and direct flights from the Gulf.",
         },
       ],
@@ -723,13 +723,13 @@ export const en = {
         "HealScape coordinates care in Kerala, India for cancer, heart, orthopaedic and spine, neurological, kidney, liver and digestive, and women's health and fertility conditions, plus Ayurveda and wellness programmes.",
       crumb: "Specialities",
       badge: "Specialities",
-      title: "Specialist care in Kerala, planned before you travel.",
+      title: "Specialist Care in Kerala, Planned Before You Travel.",
       intro:
         "We coordinate specialist reviews, treatment plans and travel for the areas below, plus Kerala’s world-renowned Ayurveda and wellness programmes. Choose a speciality to see what we commonly help with and which reports to send.",
       note: "We match each case to specialists at accredited hospitals in Kerala, and confirm the doctor and hospital with you before anything is booked. Don't see your condition? Ask us anyway.",
       coordinated: "Commonly coordinated",
       reports: "Reports that help us",
-      enquireAbout: "Enquire about {name}",
+      enquireAbout: "Enquire About {name}",
       footnote:
         "Lists show examples, not every condition or procedure. Suitability for any treatment is decided by the treating specialist after reviewing your case. Organ transplants are not currently offered.",
       ctaTitle: "Not sure which speciality you need?",
@@ -742,7 +742,7 @@ export const en = {
         "What happens when you contact HealScape: 9 clear steps in 3 phases, from your first message to follow-up at home. Plan and estimate before you decide to travel.",
       crumb: "Patient Journey",
       badge: "Your Patient Journey",
-      title: "From your first message to follow-up at home.",
+      title: "From Your First Message to Follow-Up at Home.",
       intro:
         "Here's exactly what happens when you contact HealScape: what you do, what we do, and when. The first two phases happen from home, so you have a clear plan and a package quote before deciding to travel. If you go ahead, we arrange your visa, travel and accommodation.",
       stats: [
@@ -756,7 +756,7 @@ export const en = {
       stepLabel: "Step {number}: ",
       you: "You",
       us: "HealScape",
-      prepareTitle: "What to prepare",
+      prepareTitle: "What to Prepare",
       prepareText:
         "Having these ready speeds up your review and makes travel smoother. Don't worry if something's missing; we'll tell you what matters for your case.",
       ctaTitle: "Ready to start with step 01?",
@@ -769,7 +769,7 @@ export const en = {
         "The consulting specialists HealScape works with for first opinions and online consultations, including our consulting medical oncologist.",
       crumb: "Specialists",
       badge: "Our Specialists",
-      title: "Specialists who review your case.",
+      title: "Specialists Who Review Your Case.",
       intro:
         "Your reports are reviewed by qualified specialists in Kerala. We only name a specialist here once they have agreed to work with HealScape.",
       noteTitle: "More specialists are joining.",
@@ -785,32 +785,32 @@ export const en = {
         "Why international patients choose Kerala, India: the home of Ayurveda, JCI- and NABH-accredited hospitals, a highly trained nursing workforce, a calm setting for recovery and direct flights from the Gulf.",
       crumb: "Why Kerala",
       badge: "Why Kerala",
-      title: "Accredited care, in a calm place to recover.",
+      title: "Accredited Care, in a Calm Place to Recover.",
       intro:
         "Kerala combines internationally accredited hospitals, centuries of Ayurveda tradition and a peaceful setting for recovery. That suits patients who need weeks rather than days of care, and the families who travel with them.",
-      ayurvedaTitle: "The home of Ayurveda",
+      ayurvedaTitle: "The Home of Ayurveda",
       ayurvedaText:
         "Kerala is known worldwide for authentic Ayurveda and wellness, with healing traditions passed down for centuries and Ayurveda centres classified by Kerala Tourism. We coordinate Panchakarma, rejuvenation and wellness programmes at centres run by qualified Ayurveda doctors, and recovery stays after hospital treatment with your doctor's approval. Ayurveda complements medical care; it does not replace treatment for serious conditions.",
       ayurvedaLink: "Explore Wellness & Ayurveda",
       reasons: [
         {
-          title: "Accredited hospitals",
+          title: "Accredited Hospitals",
           text: "HealScape works with JCI- and NABH-accredited hospitals, so your care follows recognised international and national quality standards.",
         },
         {
-          title: "Nursing depth",
+          title: "Nursing Depth",
           text: "Kerala is known for its large, highly trained nursing workforce, which matters most when treatment and recovery take weeks rather than days.",
         },
         {
-          title: "A calm place to recover",
+          title: "A Calm Place to Recover",
           text: "Coastal and backwater surroundings offer a quieter stay for patients and families than a busy metropolitan city.",
         },
         {
-          title: "Easy to reach",
+          title: "Easy to Reach",
           text: "Cochin International Airport connects Kerala directly to the Gulf and the wider world, with short transfers to hospitals in and around Kochi.",
         },
       ],
-      familyTitle: "Planned around you and your family",
+      familyTitle: "Planned Around You and Your Family",
       familyText:
         "Travelling for treatment is a big step. We plan the practical side so you can focus on getting better, and so the people with you are looked after too.",
       familyPoints: [
@@ -831,19 +831,19 @@ export const en = {
         "How HealScape handles fees, cost estimates, medical records and translation, and what we do and do not do. Every fee is explained before you commit.",
       crumb: "Fees & Transparency",
       badge: "Fees & Transparency",
-      title: "Every fee explained before you commit.",
+      title: "Every Fee Explained Before You Commit.",
       intro:
         "You see every fee before you commit to anything, and your records go only to the doctors involved in your case. Here is how we handle fees, privacy and ethics.",
-      tableTitle: "How we handle fees, records and decisions",
+      tableTitle: "How We Handle Fees, Records and Decisions",
       colArea: "Area",
       colHow: "How HealScape handles it",
       tableNote:
         "The treating hospital confirms the final plan and cost after examining you in person.",
-      scopeTitle: "What HealScape does, and does not do",
+      scopeTitle: "What HealScape Does, and Does Not Do",
       scopeText:
         "HealScape coordinates care; doctors and hospitals provide it. Every clinical decision is made by qualified specialists and accredited hospitals.",
-      does: "HealScape does",
-      doesNot: "HealScape does not",
+      does: "HealScape Does",
+      doesNot: "HealScape Does Not",
       ctaTitle: "Questions about fees?",
       ctaText:
         "Ask us anything before you commit. We'll explain the fees that apply to your case in advance.",
@@ -854,7 +854,7 @@ export const en = {
         "Answers about HealScape: how coordination works, which reports to send, video consultations, fees, travel, family support and privacy.",
       crumb: "FAQ",
       badge: "FAQ",
-      title: "Frequently asked questions.",
+      title: "Frequently Asked Questions.",
       intro:
         "Coordination, reports, consultations, fees, travel and privacy. Can't find your answer? Ask us on WhatsApp or by email.",
       topics: "FAQ topics",
@@ -873,7 +873,7 @@ export const en = {
         "Contact HealScape, based in Kochi, Kerala, by WhatsApp, phone or email ({email}). Patients and partners: send a written enquiry first, then we arrange a call once the case is clear.",
       crumb: "Contact",
       badge: "Contact",
-      title: "Talk to a HealScape coordinator.",
+      title: "Talk to a HealScape Coordinator.",
       intro:
         "Patients and partners reach us the same way: a written enquiry first, then a call once the case is clear.",
       whatsApp: "WhatsApp",
@@ -890,19 +890,19 @@ export const en = {
         "Partner with HealScape: receive prepared international patients with organised case files, a clear plan, and travel and family logistics handled.",
       crumb: "For Hospitals & Doctors",
       badge: "For Hospitals & Doctors",
-      title: "Prepared international patients, ready for your team.",
+      title: "Prepared International Patients, Ready for Your Team.",
       intro:
         "HealScape brings hospitals and specialists international patients who arrive prepared: reports collected and organised, the case already discussed, and travel and family logistics handled.",
       emailSubject: "Partnership enquiry: hospital or specialist",
-      emailUs: "Email us about partnering",
-      receiveTitle: "What partners receive",
+      emailUs: "Email Us About Partnering",
+      receiveTitle: "What Partners Receive",
       receive: [
         "Complete, organised case files before any consultation",
         "Patients who arrive with a clear plan, visa and accommodation arranged",
         "A coordinator who handles communication, translation support and family needs",
         "Follow-up support for the patient after discharge",
       ],
-      askTitle: "What we ask of partners",
+      askTitle: "What We Ask of Partners",
       ask: [
         "A named specialist or team for case reviews, with typical response times",
         "Availability for scheduled video consultations",
@@ -919,9 +919,9 @@ export const en = {
       badge: "Page not found",
       title: "We couldn't find that page.",
       text: "The link may be old or mistyped. These pages might help:",
-      home: "Go to the home page",
+      home: "Go to the Home Page",
       specialities: "Specialities",
-      enquiry: "Start your enquiry",
+      enquiry: "Start Your Enquiry",
     },
   },
 };
